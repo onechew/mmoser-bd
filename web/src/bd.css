@@ -42,3 +42,10 @@ canvas,canvas:active{cursor:pointer!important}canvas.bd-drag{cursor:grabbing!imp
 body:has(.bd-list:not([hidden])) .bd-key{display:none}
 .panel{width:min(280px,calc(100vw - 24px))!important;max-height:52vh!important;font-size:12px}
 .bd-seg button.on,.ib.on,.chips .on{color:#fff!important;font-weight:700;background:none!important}
+
+/* credit line: small, faint, folded to a single mark until tapped */
+.attrib{display:block!important;position:absolute!important;left:auto!important;right:8px!important;bottom:4px!important;width:auto!important;max-width:none!important;padding:4px 6px!important;background:none!important;font-size:9px!important;line-height:1.4;opacity:.4;cursor:pointer;pointer-events:auto;z-index:5}
+.attrib:not(.open){font-size:0!important}
+.attrib:not(.open)>*{display:none}
+.attrib:not(.open)::before{content:'©';font-size:10px}
+.attrib.open{max-width:min(420px,80vw)!important;text-align:right;opacity:.6}

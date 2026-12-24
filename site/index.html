@@ -5,10 +5,17 @@
 <form id="f"><h1>MMoser CS</h1><small>Personal project by Wanshu Lu.</small><input id="p" type="password" placeholder="Password" autocomplete="current-password" autofocus><button>Open</button><p id="m"></p></form>
 <script>
 const recolor=(h)=>{h=h.replace('.vsw button.on{color:#b45309','.vsw button.on{color:#1a1b1e');for(const [a,b] of Object.entries({'b45309': 'c8102e', 'b85a06': 'c8102e', 'a04e04': 'c8102e', 'a44f00': 'c8102e', 'e8721c': 'c8102e', 'ffb066': 'ff7a85', 'ff9a3d': 'ff7a85', 'f07b12': 'e5484d', 'ff5a36': 'e5484d', 'c06a2b': '8a5a2b', 'c0872b': '7a6a52'}))h=h.replace(new RegExp('#'+a,'gi'),'#'+b);return h};
-const open_=async(p)=>{const b=new Uint8Array(await (await fetch('private.enc',{cache:'no-store'})).arrayBuffer());
+const bytes=async()=>new Uint8Array(await (await fetch('private.enc',{cache:'no-store'})).arrayBuffer());
+// this device keeps the unlocking key (not the password), so it is asked for once
+const store=(mode,fn)=>new Promise((res,rej)=>{const o=indexedDB.open('mmoser-bd',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>rej(o.error);o.onsuccess=()=>{const r=fn(o.result.transaction('k',mode).objectStore('k'));r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}});
+const show=async(b,key)=>{const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28))));
+sessionStorage.setItem('bd-map',recolor(JSON.stringify(d.map)));document.open();document.write(recolor(d.html));document.close()};
+const open_=async(p)=>{const b=await bytes();
 const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28))));
-sessionStorage.setItem('bd-map',recolor(JSON.stringify(d.map)));document.open();document.write(recolor(d.html));document.close()};
+await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28));
+await store('readwrite',(s)=>s.put({key,salt:b.slice(0,16).join()},'k')).catch(()=>{});
+await show(b,key)};
 document.getElementById('f').onsubmit=(e)=>{e.preventDefault();const m=document.getElementById('m');m.textContent='Opening';open_(document.getElementById('p').value).catch(()=>{m.textContent='Wrong password'})};
+(async()=>{const k=await store('readonly',(s)=>s.get('k'));if(!k)return;const b=await bytes();if(b.slice(0,16).join()===k.salt)await show(b,k.key)})().catch(()=>{});
 </script>

@@ -68,3 +68,9 @@ export function mountBD(en: any) {
   addEventListener('pointerup', () => document.querySelector('canvas.bd-drag')?.classList.remove('bd-drag'));
   q.oninput = fill; find.onclick = () => { const was = !drawer.hidden || !panel.hidden; shut(); drawer.hidden = was; if (was) return; const r = find.getBoundingClientRect(); drawer.style.left = `${Math.max(12, Math.min(r.left, innerWidth - 312))}px`; drawer.style.top = `${r.bottom + 8}px`; drawer.style.maxHeight = `${innerHeight - r.bottom - 24}px`; fill(); };
 }
+
+addEventListener('click', (e) => {
+  const t = e.target as HTMLElement, a = document.querySelector('.attrib');
+  if (!a) return;
+  if (t.closest('.attrib') === a) a.classList.add('open'); else a.classList.remove('open');
+});
