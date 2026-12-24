@@ -1,0 +1,2219 @@
+[
+ {
+  "name": "CN Tower",
+  "lat": 43.64259,
+  "lon": -79.38709,
+  "verdict": "reshape",
+  "why": "Toronto's defining landmark",
+  "height_m": 553.3,
+  "shape": "already hand-built",
+  "colour": "pale grey concrete, white-grey pod with dark glass, coloured LED at night",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/e/ea/CN_Tower%2C_Toronto%2C_Ontario%2C_2025-08-25_02.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/ff/CN_Tower%2C_May_13_2026_%2802%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/df/CN_Tower_at_night%2C_Toronto%2C_Ontario%2C_2026-06-27_01.jpg"
+  ],
+  "refs": [],
+  "batch": 1
+ },
+ {
+  "name": "Rogers Centre",
+  "lat": 43.64157,
+  "lon": -79.38918,
+  "verdict": "reshape",
+  "why": "Blue Jays stadium with retractable roof",
+  "height_m": 86,
+  "shape": "already hand-built",
+  "colour": "white roof panels, beige precast walls, blue-grey glass bands",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/1/1c/Rogers_Centre_2025-10-25.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d1/Rogers_Centre._View_from_Bremner_Blvd.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/83/Rogers_Centre_from_the_CN_Tower.JPG"
+  ],
+  "refs": [],
+  "batch": 1
+ },
+ {
+  "name": "Toronto City Hall",
+  "lat": 43.65368,
+  "lon": -79.38357,
+  "verdict": "look",
+  "why": "Revell's 1965 icon over Nathan Phillips Square",
+  "height_m": 99.7,
+  "shape": "two curved crescent towers of 20 and 27 floors around a white saucer on a podium",
+  "colour": "pale grey-white ribbed concrete outer faces, glazed grid inner faces, white saucer",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ab/Toronto_City_Hall%2C_April_27_2026_%2802%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d5/Toronto_City_Hall_2026-11-06.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f2/Toronto_City_Hall_and_Nathan_Phillips_Square_%2855399739637%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/b9/Toronto_City_Hall_at_Dusk.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "city-hall-concrete",
+  "verdict_why": "OSM parts draw both curved towers and the saucer"
+ },
+ {
+  "name": "Royal Bank Plaza",
+  "lat": 43.64628,
+  "lon": -79.37976,
+  "verdict": "look",
+  "why": "the gold building",
+  "height_m": 180,
+  "shape": "two triangular sawtooth towers (180 m and 114 m) joined by a glass atrium",
+  "colour": "deep gold reflective glass, dark gold mullions",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/3c/Royal_Bank_Plaza_2025-05-24.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f9/Royal_Bank_Plaza_South_Tower%2C_September_13_2025.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/bf/Royal_Bank_Plaza_from_north-east.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/76/Gold_Royal_Bank_Plaza_and_Blue_Sky.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "rbp-gold",
+  "also": [
+   [
+    43.64678,
+    -79.38036
+   ]
+  ]
+ },
+ {
+  "name": "Union Station",
+  "lat": 43.64482,
+  "lon": -79.38022,
+  "verdict": "look",
+  "why": "Canada's busiest transport hub",
+  "height_m": 27,
+  "shape": "long low block with a colonnade of 22 columns",
+  "colour": "warm buff limestone, floodlit gold at night",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a2/Front_of_Union_Station_in_Toronto%2C_April_3_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/b7/Union_Station_Toronto_2026-05-11.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "union-limestone"
+ },
+ {
+  "name": "Old City Hall",
+  "lat": 43.6523,
+  "lon": -79.38176,
+  "verdict": "look",
+  "why": "Romanesque clock tower closing the view up Bay St",
+  "height_m": 103.6,
+  "shape": "block around a courtyard with a 103.6 m square clock tower",
+  "colour": "pinkish-brown and buff sandstone, dark green-grey roofs",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/c8/Old_City_Hall_in_Toronto%2C_January_26_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/95/Front_of_Old_City_Hall_in_July_2024.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a1/Old_City_Hall%2C_Toronto%2C_Ontario%2C_2025-08-25_07.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "old-city-hall-sandstone"
+ },
+ {
+  "name": "Gooderham Building",
+  "lat": 43.64835,
+  "lon": -79.37443,
+  "verdict": "look",
+  "why": "Toronto's Flatiron",
+  "height_m": 16.7,
+  "shape": "wedge with round turret and green conical roof",
+  "colour": "red-orange brick, cream trim, green copper",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a6/Gooderham_%22Flatiron%22_Building_2023-10-16.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/76/Gooderham_Building._Toronto._%2851633221582%29.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "gooderham-brick"
+ },
+ {
+  "name": "First Canadian Place",
+  "lat": 43.64877,
+  "lon": -79.38169,
+  "verdict": "look",
+  "why": "tallest office tower for 50 years, BMO",
+  "height_m": 298.3,
+  "shape": "square with notched corners, flat roof",
+  "colour": "white fritted glass in vertical stripes",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/5/5a/First_Canadian_Place_August_2017_01.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/c3/First_Canadian_Place_Close-up%2C_January_26_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/49/First_Canadian_Place_%28January_2023%29.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "fcp-white"
+ },
+ {
+  "name": "Scotia Plaza",
+  "lat": 43.64944,
+  "lon": -79.37954,
+  "verdict": "look",
+  "why": "dark red granite tower with chevron top",
+  "height_m": 275,
+  "shape": "serrated corners, stepped chevron notch near the top",
+  "colour": "deep red granite, dark bronze windows",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/0/03/Scotia_Plaza_2025-05-24.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/89/Bay_Adelaide_and_Scotia_Plaza.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/dd/View_from_CN_Tower_2023h.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "scotia-red"
+ },
+ {
+  "name": "Fairmont Royal York",
+  "lat": 43.64594,
+  "lon": -79.38125,
+  "verdict": "look",
+  "why": "1929 railway chateau across from Union",
+  "height_m": 124,
+  "shape": "central slab with stepped wings and green copper hipped roofs",
+  "colour": "buff limestone, green copper roofs",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/1/10/Fairmont_Royal_York_from_CIBC_Square_Park%2C_May_13_2026_%2801%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e9/The_Fairmont_Royal_York_in_Toronto_%2854597315869%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/4b/Fairmont_Royal_York_Toronto_June_30%2C_2026_202606301928_IMG_4969.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "royal-york-limestone"
+ },
+ {
+  "name": "Toronto-Dominion Centre",
+  "lat": 43.64748,
+  "lon": -79.38128,
+  "verdict": "look",
+  "why": "Mies van der Rohe black towers",
+  "height_m": 222.8,
+  "shape": "plain boxes",
+  "colour": "matte black steel mullions over bronze glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/8/80/Toronto_Dominion_Centre%2C_January_26_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/6b/Toronto-Dominion_Centre%2C_April_27_2026_%2801%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e1/Toronto-Dominion_Centre.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "td-black",
+  "also": [
+   [
+    43.64663,
+    -79.38125
+   ],
+   [
+    43.6479,
+    -79.382
+   ],
+   [
+    43.64713,
+    -79.38269
+   ],
+   [
+    43.64777,
+    -79.38025
+   ]
+  ]
+ },
+ {
+  "name": "SkyTower at Pinnacle One Yonge",
+  "lat": 43.64333,
+  "lon": -79.375,
+  "verdict": "reshape",
+  "why": "Canada's tallest building; point moved onto its drawn building (33 m), check in its first render",
+  "height_m": 351.8,
+  "shape": "slender tower with recessed glass channels; coordinates about 20 m precise",
+  "colour": "silver-white balcony bands, dark blue glass strip",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/7c/View_of_SkyTower_at_Pinnacle_One_Yonge_from_Ward%27s_Island%2C_September_11_2026_%2801%29_%28cropped%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/ac/Pinnacle_One_Yonge_from_the_CN_Tower%2C_July_20_2026_%2801%29.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "skytower-silver",
+  "verdict_why": "not in the map data (finished 2026): hand-built, 352 m with recessed glass channels"
+ },
+ {
+  "name": "L Tower",
+  "lat": 43.64619,
+  "lon": -79.3763,
+  "verdict": "look",
+  "why": "Libeskind's scooped condo tower",
+  "height_m": 205,
+  "shape": "one face curves up into a sloping sail-like top",
+  "colour": "light silver-blue glass, white balcony bands",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/4e/L_Tower_2025-06-24.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/96/L-Tower-2025-04-13.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/48/Remote_view_of_the_%27L%27_building%2C_2015_12_01_-b_%2822837549953%29.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "l-tower-silver",
+  "verdict_why": "OSM parts with sloped roofs give its curve in steps"
+ },
+ {
+  "name": "Scotiabank Arena",
+  "lat": 43.64343,
+  "lon": -79.3792,
+  "verdict": "look",
+  "why": "Maple Leafs and Raptors",
+  "height_m": 40,
+  "shape": "low wide arena",
+  "colour": "beige limestone Bay St front, dark glass, red branding",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/4b/Scotiabank_Arena_along_Bay_Street%2C_May_13_2026_%2801%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/62/Scotiabank_Arena_Exterior.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "arena-dark-glass"
+ },
+ {
+  "name": "St. Lawrence Market",
+  "lat": 43.64881,
+  "lon": -79.37161,
+  "verdict": "look",
+  "why": "historic food market",
+  "height_m": 20,
+  "shape": "long hall with arched roof",
+  "colour": "red-brown brick, cream trim, green frames",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/9/9c/St._Lawrence_Market_South_Building%2C_February_28_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/10/St._Lawrence_Market_2022.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "market-brick"
+ },
+ {
+  "name": "Roy Thomson Hall",
+  "lat": 43.64663,
+  "lon": -79.38637,
+  "verdict": "reshape",
+  "why": "glass bowl concert hall",
+  "height_m": 25,
+  "shape": "already hand-built",
+  "colour": "blue-silver reflective glass, diamond lattice",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/e/ef/Roy_Thomson_Hall%2C_Toronto%2C_Ontario%2C_2025-08-25.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/79/Roy_Thomson_Hall_%2854588564934%29.jpg"
+  ],
+  "refs": [],
+  "batch": 1
+ },
+ {
+  "name": "CIBC Square",
+  "lat": 43.64426,
+  "lon": -79.37774,
+  "verdict": "look",
+  "why": "twin towers with white diagonal bracing over the rail corridor",
+  "height_m": 241.3,
+  "shape": "angled crystalline facades, slanted pointed tops; north tower at 43.64555,-79.37772",
+  "colour": "clear blue reflective glass, white X-braces",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/62/CIBC_Square_North_and_South_Tower%2C_January_26_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/2b/CIBC_Square_in_Toronto%2C_June_20_2026_%2801%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/4b/CIBC_Square_2025-04-20.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "cibc-blue"
+ },
+ {
+  "name": "Commerce Court North",
+  "lat": 43.64859,
+  "lon": -79.37903,
+  "verdict": "look",
+  "why": "1931 tallest in the British Empire",
+  "height_m": 145,
+  "shape": "Art Deco setbacks, arched crown, pyramidal copper roof",
+  "colour": "pale buff limestone, green copper cap",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/b/b8/The_Canadian_Bank_of_Commerce_Building_%28Commerce_Court_North%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/66/Commerce_Court_North.JPG"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "commerce-north-limestone"
+ },
+ {
+  "name": "TD Canada Trust Tower",
+  "lat": 43.64652,
+  "lon": -79.37876,
+  "verdict": "look",
+  "why": "Brookfield Place tower with TD logo spire",
+  "height_m": 260.9,
+  "shape": "chamfered stepped corners, castellated crown, thin spire with logo cube",
+  "colour": "light grey granite, blue-green glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/8/89/TD_Canada_Trust_Tower_2025-05-24.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/96/TD_Canada_Trust_Tower%2C_October_10_2025.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "td-trust-granite"
+ },
+ {
+  "name": "Hockey Hall of Fame",
+  "lat": 43.64699,
+  "lon": -79.37725,
+  "verdict": "look",
+  "why": "1885 Bank of Montreal at Yonge and Front",
+  "height_m": 20,
+  "shape": "small carved corner pavilion",
+  "colour": "grey-buff stone",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ac/Hockey_Hall_of_Fame_2025-05-24.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/ee/Hockey_Hall_of_Fame%2C_Toronto%2C_Ontario%2C_2025-08-25.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "hall-of-fame-stone"
+ },
+ {
+  "name": "The St. Regis Toronto",
+  "lat": 43.64976,
+  "lon": -79.38034,
+  "verdict": "look",
+  "why": "former Trump tower with thin spire",
+  "height_m": 276.9,
+  "shape": "stepped setbacks and a thin spire",
+  "colour": "blue-grey and green glass, dark mullions",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/1/17/St_Regis_Toronto_2025-05-24.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/ff/St_Regis_Toronto_2025-04-22.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "st-regis-green-glass"
+ },
+ {
+  "name": "Canada Life Building",
+  "lat": 43.65168,
+  "lon": -79.38753,
+  "verdict": "look",
+  "why": "weather beacon tower on University Ave",
+  "height_m": 97.8,
+  "shape": "broad block with central stepped tower and beacon mast",
+  "colour": "grey-cream limestone; beacon colours by forecast",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/41/Canada_Life_Building_2023.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f7/Canada_Life_Building.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "canada-life-limestone"
+ },
+ {
+  "name": "Ripley's Aquarium of Canada",
+  "lat": 43.64249,
+  "lon": -79.38605,
+  "verdict": "look",
+  "why": "aquarium at the foot of the CN Tower",
+  "height_m": 15,
+  "shape": "faceted jagged roof planes",
+  "colour": "white and pale grey panels, blue glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/7b/Ripley%27s_Aquarium%2C_Toronto%2C_Ontario%2C_2025-08-25.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/fe/Ripley%27s_Aquarium_Canada_2023.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "ripleys-white"
+ },
+ {
+  "name": "Commerce Court West",
+  "lat": 43.64818,
+  "lon": -79.37953,
+  "verdict": "look",
+  "why": "I. M. Pei stainless steel tower",
+  "height_m": 239,
+  "shape": "plain box",
+  "colour": "silver brushed stainless steel, pale glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a3/View_of_Commerce_Court_West_from_Front_Street%2C_January_26_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/cb/Commerce_Court_West%2C_August_27_2025.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "commerce-west-steel"
+ },
+ {
+  "name": "Cathedral Church of St. James",
+  "lat": 43.65052,
+  "lon": -79.37399,
+  "verdict": "look",
+  "why": "Gothic cathedral with a tall spire",
+  "height_m": 92.9,
+  "shape": "cruciform nave with pitched roof, tower and 92.9 m spire",
+  "colour": "pale yellow-buff brick, grey slate, green copper spire",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/61/Cathedral_Church_of_St._James%2C_Toronto%2C_Ontario%2C_2025-08-25_01.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cathedral_Church_of_St._James_%2854589536702%29.jpg"
+  ],
+  "refs": [],
+  "batch": 1,
+  "look": "st-james-brick"
+ },
+ {
+  "name": "ICE Condominiums",
+  "lat": 43.64202,
+  "lon": -79.38161,
+  "verdict": "look",
+  "why": "twin oval towers with glowing slanted crowns",
+  "height_m": 234.2,
+  "shape": "elliptical towers with slanted crowns; ICE I at 43.64166,-79.38203",
+  "colour": "blue-green glass, white balcony bands, crowns lit at night",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/9/92/ICE_Condominiums_-_Toronto%2C_Canada.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d5/ICE_North.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/b4/ICE_Condominiums_at_night%2C_Toronto%2C_Ontario%2C_2026-06-27.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "ice-glass"
+ },
+ {
+  "name": "Bay Wellington Tower",
+  "lat": 43.64735,
+  "lon": -79.37835,
+  "verdict": "look",
+  "why": "Brookfield Place west tower",
+  "height_m": 207,
+  "shape": "chamfered stepped corners, castellated crown",
+  "colour": "light grey granite, silver-blue glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/7d/Bay_Wellington_Tower_2025-05-24.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/73/Brookfield_Place_2025-05-24.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "bay-wellington-granite",
+  "verdict_why": "drawn under the name Brookfield Place; point moved from the galleria"
+ },
+ {
+  "name": "Westin Harbour Castle",
+  "lat": 43.64084,
+  "lon": -79.37525,
+  "verdict": "look",
+  "why": "waterfront twin hotel towers",
+  "height_m": 127,
+  "shape": "two towers, east one capped by a wider drum",
+  "colour": "off-white precast, dark window bands",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ac/Westin_Harbour_Castle_Hotel_Toronto%2C_September_11_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/28/Westin_Harbour_Castle_2025-04-27.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "westin-precast"
+ },
+ {
+  "name": "TD Terrace",
+  "lat": 43.64521,
+  "lon": -79.38469,
+  "verdict": "look",
+  "why": "2024 tower with curved sloping top",
+  "height_m": 236.5,
+  "shape": "crescent taper at the top",
+  "colour": "blue reflective glass, grey bands, green lit edge",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/0/04/TD_Terrace%2C_May_13_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/25/TD_Terrace_2025-08-11.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a7/TD_Terrace_at_night%2C_Toronto%2C_Ontario%2C_2026-06-27.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "td-terrace-blue"
+ },
+ {
+  "name": "One King West",
+  "lat": 43.64877,
+  "lon": -79.37818,
+  "verdict": "look",
+  "why": "extremely slender hotel tower",
+  "height_m": 176,
+  "shape": "thin slab with curved east wall over 1914 bank",
+  "colour": "white and light grey precast, blue-grey windows",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a9/One_King_West_Hotel_%26_Residence_2022.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/00/One_King_West_Hotel_%2838637450736%29.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "one-king-west"
+ },
+ {
+  "name": "Canadian Broadcasting Centre",
+  "lat": 43.64484,
+  "lon": -79.38814,
+  "verdict": "look",
+  "why": "CBC headquarters",
+  "height_m": 60,
+  "shape": "large box",
+  "colour": "white and grey panels in a bright red steel grid",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/1/14/Canadian_Broadcasting_Centre_Toronto%2C_May_13_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/4e/Canadian_Broadcasting_Centre_2025-04-23.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "cbc-red-grid"
+ },
+ {
+  "name": "Massey Tower",
+  "lat": 43.6534,
+  "lon": -79.37924,
+  "verdict": "look",
+  "why": "wavy balconies beside Massey Hall",
+  "height_m": 204.2,
+  "shape": "rounded rectangle, undulating balconies",
+  "colour": "white wavy slabs, grey-blue glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/8/8f/Massey_Tower_2023.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/ed/2020-09-10_Massey_Tower_001.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "massey-tower"
+ },
+ {
+  "name": "Bay Adelaide Centre",
+  "lat": 43.65033,
+  "lon": -79.38049,
+  "verdict": "look",
+  "why": "glass office towers at Bay and Adelaide",
+  "height_m": 214.7,
+  "shape": "box with chamfered corners",
+  "colour": "blue-green reflective glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/2/28/Bay_Adelaide_Centre_2023.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/88/Bay_Adelaide_Centre_2021.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "also": [
+   [
+    43.65053,
+    -79.37951
+   ],
+   [
+    43.65105,
+    -79.38036
+   ]
+  ],
+  "look": "bay-adelaide-glass"
+ },
+ {
+  "name": "The Well",
+  "lat": 43.64309,
+  "lon": -79.3949,
+  "verdict": "look",
+  "why": "mixed-use complex at Front and Spadina",
+  "height_m": 174.1,
+  "shape": "stepped faceted office tower",
+  "colour": "blue and clear glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/8/85/The_Well_-_20240210_%28cropped%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/10/The_Well_from_Spadina_Avenue%2C_May_13_2026.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "the-well-blue"
+ },
+ {
+  "name": "Harbour Plaza Residences",
+  "lat": 43.64189,
+  "lon": -79.37905,
+  "verdict": "look",
+  "why": "slender twin towers by the lake",
+  "height_m": 233,
+  "shape": "two slim slabs; west at 43.64192,-79.3797",
+  "colour": "crisp white balcony slabs, dark grey glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/c2/Harbour_Plaza_Toronto_2025-10-05.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a6/Harbour_Plaza_East.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "harbour-plaza"
+ },
+ {
+  "name": "Sheraton Centre Toronto",
+  "lat": 43.65115,
+  "lon": -79.38426,
+  "verdict": "look",
+  "why": "1972 hotel slab facing Nathan Phillips Square",
+  "height_m": 135,
+  "shape": "long thin slab",
+  "colour": "dark bronze-brown precast, dark windows",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/78/Sheraton_Hotel_Toronto%2C_September_30_2024.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/08/Sheraton_Centre_Toronto_Hotel_2023.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "sheraton-bronze"
+ },
+ {
+  "name": "Casa Loma",
+  "lat": 43.6781,
+  "lon": -79.40939,
+  "verdict": "look",
+  "why": "Gothic Revival castle on the escarpment",
+  "height_m": 33,
+  "shape": "crenellated square tower, round tower with conical cap, turrets, steep roofs",
+  "colour": "grey-brown stone, dark slate roofs, red and green turret caps",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/e/e0/Casa_Loma_2016_%2865_of_122%29_%2827655967032%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/20/Casa_Loma_Front_2_%2852647677311%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/60/Exterior_of_Casa_Loma%2C_September_27_2025_%2802%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/7f/Casa_Loma_2022.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "casa-loma-stone"
+ },
+ {
+  "name": "Royal Ontario Museum",
+  "lat": 43.668,
+  "lon": -79.3947,
+  "verdict": "look",
+  "why": "Libeskind's crystal on Bloor",
+  "height_m": 25,
+  "shape": "tilted crystal prisms cantilevered over the sidewalk",
+  "colour": "silver-grey aluminium strips with glass slashes; buff/red sandstone wings",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/77/ROMCrystal.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/87/ROMCrystal3.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a4/Royal_Ontario_Museum_from_Bloor_%287875185584%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/66/ROM_night.JPG"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "rom-aluminium"
+ },
+ {
+  "name": "The One",
+  "lat": 43.6698,
+  "lon": -79.38694,
+  "verdict": "look",
+  "why": "Foster supertall at Yonge and Bloor (topped off, cladding unfinished)",
+  "height_m": 308.9,
+  "shape": "rectangular tower in an external exoskeleton of columns, diagonals and belt bands",
+  "colour": "bronze exoskeleton over dark grey glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/0/0b/One_Bloor_West_2026-11-04.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d4/One_Bloor_West%2C_October_12_2026_%2803%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/58/One_Bloor_West_2025-08-11.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "the-one-bronze"
+ },
+ {
+  "name": "Ontario Legislative Building",
+  "lat": 43.66259,
+  "lon": -79.3917,
+  "verdict": "look",
+  "why": "the Pink Palace at the head of University Ave",
+  "height_m": 40,
+  "shape": "central pavilion with twin towers, steep hipped roof, long wings",
+  "colour": "pinkish-red sandstone, dark slate roofs, green copper domes",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/c6/Ontario_Legislative_Building%2C_May_22_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/15/Ontario_Legislative_Building%2C_Toronto%2C_South_view_20170417_1.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/dc/Legislative_Assembly_of_Ontario_at_night.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "legislature-sandstone"
+ },
+ {
+  "name": "Sharp Centre for Design",
+  "lat": 43.65295,
+  "lon": -79.39118,
+  "verdict": "look",
+  "why": "Alsop's tabletop on coloured legs",
+  "height_m": 35,
+  "shape": "box raised 26 m on thin tilted coloured legs, open underneath",
+  "colour": "white with random black squares; red, blue, yellow, black legs",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/3c/Sharp_Centre_for_Design_August_2017_01.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/31/OCAD_University_-_Toronto_%2826470705138%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/80/Sharp_Centre_for_Design.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "sharp-centre-white"
+ },
+ {
+  "name": "Art Gallery of Ontario",
+  "lat": 43.65359,
+  "lon": -79.39262,
+  "verdict": "look",
+  "why": "Gehry's glass facade and blue titanium tower",
+  "height_m": 30,
+  "shape": "long bulging glass facade on Dundas; blue box tower over Grange Park",
+  "colour": "clear glass over wood ribs; cobalt-blue titanium tower",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/76/Toronto%2C_Canada_%2820226854645%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/43/AGO_Grange.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/43/Art_Gallery_of_Ontario_overlooking_Grange.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "ago-glass"
+ },
+ {
+  "name": "Aura",
+  "lat": 43.65935,
+  "lon": -79.3828,
+  "verdict": "reshape",
+  "why": "Canada's tallest residential tower, tapering crown",
+  "height_m": 271.9,
+  "shape": "steps in and tapers to a slanted curved glass crown",
+  "colour": "blue-green glass, white/grey bands, crown lit at night",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/4a/Aura_College_Park_2025-05-18.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/1d/Aura_skyscraper_in_Toronto.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/fa/Aura_building_Toronto_388_Yonge_St.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "aura-glass",
+  "verdict_why": "drawn as a plain box; hand-built with its narrowing crown"
+ },
+ {
+  "name": "One Bloor East",
+  "lat": 43.66993,
+  "lon": -79.38614,
+  "verdict": "reshape",
+  "why": "wavy balconies at Yonge and Bloor",
+  "height_m": 257.3,
+  "shape": "already hand-built",
+  "colour": "silvery-white balcony bands, blue-grey glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/2/2c/One_Bloor_East_2025-05-18.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/b9/One_Bloor_2022.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/24/One_Bloor_at_night_during_WikiConference_North_America_2023.jpg"
+  ],
+  "refs": [],
+  "batch": 2
+ },
+ {
+  "name": "Cinesphere",
+  "lat": 43.62776,
+  "lon": -79.41817,
+  "verdict": "reshape",
+  "why": "first permanent IMAX, dome on the water",
+  "height_m": 25,
+  "shape": "35 m spherical dome on a platform",
+  "colour": "white triangular lattice, glows gold at night",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/8/83/OntarioPlaceCinesphere.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a4/August_2012_Ontario_Place_Cinesphere_From_Water_%287730091520%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d2/Cinesphere.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "cinesphere-white",
+  "verdict_why": "drawn as a cylinder; hand-built as its dome"
+ },
+ {
+  "name": "Princes' Gates",
+  "lat": 43.63476,
+  "lon": -79.4095,
+  "verdict": "look",
+  "why": "triumphal arch at Exhibition Place",
+  "height_m": 19.8,
+  "shape": "central arch with statue and curved colonnades",
+  "colour": "pale cream stone, lit in colours at night",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/1/1b/2020-09-12_Princes_Gates_001.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/01/Princes_Gate_at_night.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "princes-gates-stone"
+ },
+ {
+  "name": "Distillery District",
+  "lat": 43.65018,
+  "lon": -79.35896,
+  "verdict": "look",
+  "why": "Victorian industrial pedestrian district",
+  "height_m": 18,
+  "shape": "limestone and brick blocks with gables",
+  "colour": "grey limestone and red-brown brick",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/2/22/Buildings_3_%28grist_mill%29_and_5_%28stone_distillery%29_of_the_Distillery_District.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/7e/Distillery_District_in_Toronto%2C_September_30_2026_%2803%29.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "distillery-stone"
+ },
+ {
+  "name": "BMO Field",
+  "lat": 43.63319,
+  "lon": -79.41759,
+  "verdict": "look",
+  "why": "Toronto FC stadium, World Cup venue; no drawn building, needs a hand-built model",
+  "height_m": 30,
+  "shape": "open bowl with white truss roof canopy",
+  "colour": "red seats and panels, grey concrete, white trusses",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/f4/BMO_Field%2C_Toronto%2C_Ontario_%2829969149766%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/cf/BMO_Field_exterior%2C_Toronto.JPG"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "bmo-field",
+  "also": [
+   [
+    43.63302,
+    -79.41928
+   ],
+   [
+    43.63344,
+    -79.41772
+   ],
+   [
+    43.63266,
+    -79.41809
+   ]
+  ],
+  "verdict_why": "its stands are drawn; the point was on the pitch"
+ },
+ {
+  "name": "Robarts Library",
+  "lat": 43.6644,
+  "lon": -79.39963,
+  "verdict": "look",
+  "why": "brutalist Fort Book",
+  "height_m": 63,
+  "shape": "triangular plan, stepped beak, cantilevered upper volume",
+  "colour": "raw light grey/beige concrete",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/f0/John_P._Robarts_Research_Library_31_Jan_2026_%281%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/b3/Robarts_Library-2.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/ce/Robarts_Westbound_view.JPG"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "robarts-concrete"
+ },
+ {
+  "name": "University College",
+  "lat": 43.66266,
+  "lon": -79.39556,
+  "verdict": "look",
+  "why": "U of T postcard building",
+  "height_m": 30,
+  "shape": "quadrangle with central square tower and turrets",
+  "colour": "warm grey/buff stone, grey slate",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/3b/University_College%2C_University_of_Toronto_%282026%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/5a/University_College_at_UofT%2C_October_10_2025_%2804%29.jpg"
+  ],
+  "refs": [],
+  "batch": 2,
+  "look": "university-college"
+ },
+ {
+  "name": "R. C. Harris Water Treatment Plant",
+  "lat": 43.67341,
+  "lon": -79.27893,
+  "verdict": "look",
+  "why": "Art Deco palace of purification",
+  "height_m": 20,
+  "shape": "long low halls stepping down to the lake",
+  "colour": "buff brick, limestone trim, copper roofs",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/44/R._C._Harris_Water_Treatment_Plant%2C_July_16_2025_%2804%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/77/RC_Harris_Water_Treatment_Plant_2009.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "rc-harris-brick"
+ },
+ {
+  "name": "Student Learning Centre",
+  "lat": 43.65783,
+  "lon": -79.3812,
+  "verdict": "look",
+  "why": "Snohetta building with a blue underside on Yonge",
+  "height_m": 35,
+  "shape": "upper volume leaning over a sloped blue triangular underside",
+  "colour": "white/silver fritted glass, cobalt-blue underside",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/7a/TMU_Student_Learning_Centre_2025.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/62/Student_Learning_Centre_at_TMU%2C_May_22_2026.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "slc-silver"
+ },
+ {
+  "name": "Maple Leaf Gardens",
+  "lat": 43.6622,
+  "lon": -79.3803,
+  "verdict": "look",
+  "why": "historic 1931 hockey arena",
+  "height_m": 30,
+  "shape": "block with arched roof behind Art Deco facades",
+  "colour": "yellow-buff brick",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/32/Maple_Leaf_Gardens%2C_February_13_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/b1/Maple_Leaf_Gardens_2016.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "maple-leaf-gardens"
+ },
+ {
+  "name": "St. Michael's Cathedral Basilica",
+  "lat": 43.65499,
+  "lon": -79.37712,
+  "verdict": "look",
+  "why": "Catholic cathedral with tall spire",
+  "height_m": 79.2,
+  "shape": "Gothic nave with west tower and needle spire",
+  "colour": "buff brick, stone dressings, dark spire",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/41/St._Michael%27s_Cathedral_Basilica_exterior_in_2025.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/11/2018_-_St._Michael%27s_Cathedral_Basilica_-_01.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "st-michaels-brick"
+ },
+ {
+  "name": "Massey Hall",
+  "lat": 43.65399,
+  "lon": -79.37902,
+  "verdict": "look",
+  "why": "historic 1894 concert hall",
+  "height_m": 25,
+  "shape": "pedimented gable front, fire escapes",
+  "colour": "dark red-brown brick, cream trim",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a1/Massey_Hall_Toronto%2C_May_30_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/bf/Massey_Hall_2022.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "massey-hall-brick"
+ },
+ {
+  "name": "Convocation Hall",
+  "lat": 43.66076,
+  "lon": -79.39541,
+  "verdict": "look",
+  "why": "U of T domed graduation hall",
+  "height_m": 28,
+  "shape": "round rotunda with shallow green dome and colonnade",
+  "colour": "grey-buff stone, green copper dome",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/c4/Convocation_Hall._View_from_north-east.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d8/UofTConvocationHall.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "convocation-stone"
+ },
+ {
+  "name": "Bata Shoe Museum",
+  "lat": 43.66726,
+  "lon": -79.40015,
+  "verdict": "look",
+  "why": "shoebox museum",
+  "height_m": 13,
+  "shape": "shoebox with tilted copper lid roof",
+  "colour": "pale tan limestone, dark copper lid",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/30/Bata_Museum_WCNA_2023_%2812%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/ce/Bata_Shoe_Museum.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "bata-limestone"
+ },
+ {
+  "name": "Manulife Centre",
+  "lat": 43.66868,
+  "lon": -79.38823,
+  "verdict": "look",
+  "why": "1974 brutalist complex at Bay and Bloor",
+  "height_m": 166,
+  "shape": "podium with recessed office block and tall slab",
+  "colour": "beige/light grey concrete, recessed dark windows",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/b/b2/Manulife_Centre_2022.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/07/Manulife_Centre.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "manulife-concrete"
+ },
+ {
+  "name": "E Condos",
+  "lat": 43.70727,
+  "lon": -79.39795,
+  "verdict": "look",
+  "why": "tallest at Yonge and Eglinton",
+  "height_m": 195.7,
+  "shape": "dark towers with offset cantilevered notch at pool level",
+  "colour": "charcoal glass, red band at the notch",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/5/54/E_Condos.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "e-condos-charcoal"
+ },
+ {
+  "name": "Toronto Reference Library",
+  "lat": 43.67187,
+  "lon": -79.38667,
+  "verdict": "look",
+  "why": "Moriyama library at Yonge and Bloor",
+  "height_m": 36.3,
+  "shape": "terraced brick block with glass-box entrance",
+  "colour": "orange-red brick, dark glass bands",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/6b/Toronto_Reference_Library%2C_October_10_2025.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/11/Toronto_Reference_Library_April_2023.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "reference-library-brick"
+ },
+ {
+  "name": "Soldiers' Tower",
+  "lat": 43.66354,
+  "lon": -79.39522,
+  "verdict": "look",
+  "why": "Gothic carillon tower at U of T",
+  "height_m": 43.6,
+  "shape": "slender square tower with pinnacles",
+  "colour": "light grey/buff stone",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/9/96/Soldiers%27_Tower_viewed_from_the_south_side_in_July_2024.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d2/Soldiers%27_Tower._View_from_south-east.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "soldiers-tower-stone"
+ },
+ {
+  "name": "Ontario Place Pods",
+  "lat": 43.6284,
+  "lon": -79.41757,
+  "verdict": "look",
+  "why": "Zeidler's pods over the lake",
+  "height_m": 25,
+  "shape": "linked glass pods on steel masts over water",
+  "colour": "white/grey steel, dark glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/c3/WikiOntarioPlacePods.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/84/Ontario_Place_at_night_-_20200223_-_01.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "ontario-place-pods"
+ },
+ {
+  "name": "Hotel X Toronto",
+  "lat": 43.6332,
+  "lon": -79.41214,
+  "verdict": "look",
+  "why": "Exhibition Place hotel tower",
+  "height_m": 100,
+  "shape": "slender tower, stepped glass crown with X logo box",
+  "colour": "light beige panels, dark grey-green glass bands",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/cd/Hotel_X_Toronto%2C_December_17_2025.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/0f/Hotel_X_Toronto%2C_June_18_2025.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "hotel-x"
+ },
+ {
+  "name": "Redpath Sugar Refinery",
+  "lat": 43.64277,
+  "lon": -79.37086,
+  "verdict": "look",
+  "why": "working refinery by Sugar Beach",
+  "height_m": 40,
+  "shape": "boxy industrial blocks with silos",
+  "colour": "off-white concrete and metal, red Redpath logo",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/2/20/Redpath_sugar_refinery.jpeg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/b0/Approaching_the_Redpath_Sugar_Refinery_on_Queen%27s_Quay_Toronto.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "redpath-white"
+ },
+ {
+  "name": "Absolute World South",
+  "lat": 43.59447,
+  "lon": -79.63511,
+  "verdict": "reshape",
+  "why": "the Marilyn Monroe tower, Mississauga's signature",
+  "height_m": 175.6,
+  "shape": "oval floor plates rotate 209 degrees over 56 floors, hourglass waist",
+  "colour": "white continuous balcony bands over blue-grey glass, crown lit blue",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/cb/Absolute_Towers_Mississauga._South-west_view.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a7/Absolute_Towers_South_View.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/03/Absolute_World_Mississauga.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/74/Absolute_World_-_20250701.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "absolute-white-bands",
+  "verdict_why": "drawn as a straight oval; hand-built twisting 209 degrees"
+ },
+ {
+  "name": "Absolute World North",
+  "lat": 43.59493,
+  "lon": -79.63572,
+  "verdict": "reshape",
+  "why": "shorter Marilyn Monroe twin",
+  "height_m": 157.9,
+  "shape": "rotating oval floor plates, about 200 degrees over 50 floors",
+  "colour": "white balcony bands over blue-grey glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/cb/Absolute_Towers_Mississauga._South-west_view.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/12/Absolute_Mississauga_May_2012.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/82/Absolute_World_January_2016.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "absolute-white-bands",
+  "verdict_why": "drawn as a straight oval; hand-built twisting 200 degrees"
+ },
+ {
+  "name": "M City M3",
+  "lat": 43.58346,
+  "lon": -79.64611,
+  "verdict": "look",
+  "why": "tallest in Mississauga",
+  "height_m": 260.3,
+  "shape": "slim slab, sawtooth balconies, sloped stepped crown",
+  "colour": "black-and-white zigzag balconies over dark grey glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/c8/M_City_Condos_-_20251212-01.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/7c/M_City_Condos_-_20251212-02.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/86/Skyline_of_Mississauga.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "m3-black-white"
+ },
+ {
+  "name": "M City M1",
+  "lat": 43.58459,
+  "lon": -79.64486,
+  "verdict": "reshape",
+  "why": "wavy dancing tower",
+  "height_m": 199.2,
+  "shape": "floor groups shift side to side, zigzag silhouette",
+  "colour": "white glass balconies over pale blue-grey glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a3/M_City_Condos%2C_Mississauga_%2855495794996%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/cc/ValG_M1M2.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "m-city-white",
+  "verdict_why": "drawn as a plain slab; hand-built with floor groups stepping side to side"
+ },
+ {
+  "name": "M City M2",
+  "lat": 43.58386,
+  "lon": -79.64412,
+  "verdict": "reshape",
+  "why": "wavy twin of M1",
+  "height_m": 200,
+  "shape": "same zigzag as M1, turned 90 degrees",
+  "colour": "white glass balconies over pale glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/2/2e/M_City_Condos%2C_Mississauga_-_55495794916.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/cc/ValG_M1M2.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "m-city-white",
+  "verdict_why": "drawn 16 m tall in the data; hand-built at 200 m, stepping side to side"
+ },
+ {
+  "name": "Mississauga Civic Centre",
+  "lat": 43.58897,
+  "lon": -79.64455,
+  "verdict": "look",
+  "why": "postmodern city hall with lattice clock tower",
+  "height_m": 92,
+  "shape": "gabled hall, drum council chamber, tower with green pyramid roofs, steel lattice clock tower",
+  "colour": "buff and cream brick, green copper roofs, white lattice",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/0/00/Mississauga_Civic_Centre%2C_May_16_2026_%2802%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/ca/Mississauga_City_Hall_2021.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d8/Night_in_Mississauga_%2816460647162%29.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "mississauga-civic"
+ },
+ {
+  "name": "Square One Shopping Centre",
+  "lat": 43.59264,
+  "lon": -79.64369,
+  "verdict": "look",
+  "why": "Ontario's largest mall",
+  "height_m": 15,
+  "shape": "sprawling low footprint, glass rotunda entrances",
+  "colour": "beige, grey and brown precast, green glass drums",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/75/Square_One_Shopping_Centre%2C_Mississauga._Main_entrance.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/b3/SquareOne_in_Mississauga%2C_September_13_2025_%2803%29.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "square-one"
+ },
+ {
+  "name": "The Palace Pier",
+  "lat": 43.63151,
+  "lon": -79.47454,
+  "verdict": "look",
+  "why": "1978 gateway tower at the Humber",
+  "height_m": 138,
+  "shape": "cruciform plan with stepped notched corners",
+  "colour": "light grey and beige banded concrete, dark ribbon windows",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/31/Palace_Pier.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/6c/Looking_west_towards_Palace_Pier_towers%2C_Toronto_2025.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a7/Palace_Pier_and_Humber_Bay_Arch_Bridge%2C_Toronto_2026.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "palace-pier-concrete",
+  "height": 138,
+  "verdict_why": "drawn about 30 m tall in the data; its height is corrected"
+ },
+ {
+  "name": "Palace Place",
+  "lat": 43.63149,
+  "lon": -79.47263,
+  "verdict": "look",
+  "why": "dark glass twin of Palace Pier",
+  "height_m": 138,
+  "shape": "cruciform plan, chamfered corners",
+  "colour": "dark grey-green reflective glass, almost black",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/0/02/Palace_Place_building_from_trail%2C_Toronto_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d8/Palace_Place_tower_from_Humber_Bay_park_area%2C_Toronto_2026.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "palace-place-glass"
+ },
+ {
+  "name": "Eau du Soleil",
+  "lat": 43.62347,
+  "lon": -79.47993,
+  "verdict": "look",
+  "why": "twin towers, tallest in Etobicoke",
+  "height_m": 228.2,
+  "shape": "folded faceted facade, seems to twist and taper, sloped crown; both towers (228 m and 181 m) on one podium",
+  "colour": "white balcony bands over blue-grey glass, white fold lines",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/b/b8/Etobicoke_ON_Humber-Bay-Park-East_2024-07-01.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e3/Etobicoke_ON_Humber-Bay-Park-East_2024-07-01_%2827%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/ea/Skyline_of_The_Queensway_Humber_Bay%2C_Toronto_2026.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "eau-du-soleil"
+ },
+ {
+  "name": "Exchange District EX1",
+  "lat": 43.5907,
+  "lon": -79.63975,
+  "verdict": "reshape",
+  "why": "stacked black and white boxes with magenta crown; no drawn building, needs a hand-built model",
+  "height_m": 201,
+  "shape": "6-storey boxes each turned 90 degrees, magenta crown; point about 30 m precise",
+  "colour": "alternating black and white banded boxes, magenta glass crown",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/68/Exchange_District_in_Mississauga%2C_September_13_2025.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/8e/Exchange_District_in_Mississauga_-_20250701-193442499.jpg"
+  ],
+  "refs": [],
+  "batch": 3,
+  "look": "ex1-black",
+  "verdict_why": "not in the map data (finished 2026); hand-built as stacked boxes"
+ },
+ {
+  "name": "Pearson Terminal 1",
+  "lat": 43.67964,
+  "lon": -79.61216,
+  "verdict": "reshape",
+  "why": "Canada's busiest terminal",
+  "height_m": 30,
+  "shape": "already hand-built",
+  "colour": "light grey and silver metal roof, glass walls",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/45/TorontoPearsonInternationalAirportTerminal1.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/6c/A_view_of_Toronto%27s_Pearson_International_Airport_%28YYZ%29.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Toronto Pearson Control Tower",
+  "lat": 43.67524,
+  "lon": -79.62929,
+  "verdict": "tbd",
+  "why": "airport landmark tower",
+  "height_m": 65.5,
+  "shape": "slender shaft with a wider flared glass cab",
+  "colour": "light grey concrete, white upper, dark cab glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/1/10/Pearson_International_Airport%2C_Toronto_%28506136%29_%2826205931012%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/56/T1_%287854214172%29.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Port Credit Lighthouse",
+  "lat": 43.55032,
+  "lon": -79.58685,
+  "verdict": "tbd",
+  "why": "Port Credit's emblem",
+  "height_m": 20,
+  "shape": "tapering octagonal white tower with lantern",
+  "colour": "white tower, red lantern roof",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/5/59/Port_Credit_Lighthouse_2021.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/fd/Port_Credit_lighthouse.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "One Park Tower",
+  "lat": 43.58837,
+  "lon": -79.64788,
+  "verdict": "tbd",
+  "why": "neo-Gothic spiky crown in Mississauga",
+  "height_m": 142,
+  "shape": "setback tower with pinnacled Gothic crown",
+  "colour": "pinkish-beige and brown precast, crown lit at night",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/4f/Night_in_Mississauga_%2816275312609%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/cf/Living_Arts_Centre_2022.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Hazel McCallion Central Library",
+  "lat": 43.58758,
+  "lon": -79.64348,
+  "verdict": "tbd",
+  "why": "central library on the civic square",
+  "height_m": 25,
+  "shape": "drum, wings, glass pyramid skylights",
+  "colour": "buff and cream walls, teal and green glass pyramids",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/f8/MississaugaCentralLibrary.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/08/MississaugaCentralLibraryandcivicplaza.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Scarborough Civic Centre",
+  "lat": 43.773,
+  "lon": -79.25768,
+  "verdict": "tbd",
+  "why": "Raymond Moriyama's 1973 city hall, Scarborough's best-known building",
+  "height_m": 26,
+  "shape": "two curved white wings rising in sloped sail walls to a central glass atrium",
+  "colour": "brilliant white panels, dark blue-grey glass between wings",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a0/Scarborough_Civic_Centre%2C_July_8_2026_%2802%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/6/68/Scarborough_Civic_Centre%2C_April_18_2026_%2803%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/80/Scarborough_Civic_Centre%2C_November_29_2025_%2803%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e5/Scarborough_Civic_Centre.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "North York Civic Centre",
+  "lat": 43.76724,
+  "lon": -79.41461,
+  "verdict": "tbd",
+  "why": "former North York city hall on Mel Lastman Square",
+  "height_m": 25,
+  "shape": "long low block, front a raked sloping glass wall, tan masonry penthouse",
+  "colour": "dark grey/black sloped glazing over tan-beige brick",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/32/North_York_Civic_Centre%2C_November_28_2026_%2802%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/06/North_York_Civic_Centre_2023.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/18/MelLastmanSquare_-_2015June03.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/58/North_York_Civic_Centre.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "CG Tower",
+  "lat": 43.79544,
+  "lon": -79.52206,
+  "verdict": "tbd",
+  "why": "tallest in Vaughan; the only dark brick tower in VMC",
+  "height_m": 189.8,
+  "shape": "stack of offset cantilevered blocks, stepped silhouette, rooftop crown frame; missing from OSM",
+  "colour": "dark chocolate/plum-brown brick precast, punched windows",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/78/CG_Tower_Condo_in_VMC%2C_May_9_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/20/CG_Tower_Vaughan.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/44/Vaughan_Metropolitan_Centre%2C_August_7_2025_%2804%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e7/Vaughan_Metropolitan_Centre%2C_August_7_2025_%2808%29.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Festival Tower A",
+  "lat": 43.7918,
+  "lon": -79.53273,
+  "verdict": "tbd",
+  "why": "signature wavy pixelated towers of the VMC skyline",
+  "height_m": 187.6,
+  "shape": "balcony slabs undulate floor by floor, dark glass cracks, stepped top",
+  "colour": "white balcony bands with dark blue-grey glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/9/96/Festival_Condos_Tower_A_in_VMC%2C_May_9_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/52/Festival_Tower_A.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/9f/Festival_Condominiums_in_VMC%2C_May_9_2026_%2806%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/99/Vaughan_Metropolitan_Centre_from_Highway_407%2C_May_11_2025_%2802%29.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Hullmark Centre",
+  "lat": 43.76133,
+  "lon": -79.40978,
+  "verdict": "tbd",
+  "why": "tallest at Yonge and Sheppard",
+  "height_m": 169.6,
+  "shape": "two towers on podium, curved glass drum on the corner, crown fin",
+  "colour": "blue-grey reflective glass (#57698c) with silver mullions",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/9/93/Hullmark_Centre_in_Toronto_%28174154%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/59/Hullmark_Centre.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/41/Yonge-Sheppard_Intersection_South-East_Corner%2C_November_28_2026.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Aga Khan Museum",
+  "lat": 43.72528,
+  "lon": -79.33197,
+  "verdict": "tbd",
+  "why": "Fumihiko Maki museum by the DVP",
+  "height_m": 20,
+  "shape": "low angular block, tilted folded parapets",
+  "colour": "brilliant white granite",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/6c/Aga_Khan_Museum_2022.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/78/Aga_Khan_Museum_in_Toronto-_Exterior.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/04/Aga_Khan_Museum_Facade_%28Unsplash%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/ee/Aga_Khan_Museum_in_Toronto_-_Front_entrance_floodlit.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Ismaili Centre Toronto",
+  "lat": 43.72382,
+  "lon": -79.33335,
+  "verdict": "tbd",
+  "why": "crystalline glass dome seen from the DVP",
+  "height_m": 25,
+  "shape": "low curved white base under a faceted pyramidal glass roof",
+  "colour": "white limestone, pale blue-white frosted glass roof, glows at night",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/ad/The_Ismaili_Centre_2022.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e1/Toronto%2C_Canada_%2818462290540%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a6/Ismaili_Centre%2C_Toronto_at_night.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Vaughan Metropolitan Centre station",
+  "lat": 43.79421,
+  "lon": -79.52746,
+  "verdict": "tbd",
+  "why": "Grimshaw flying-saucer subway entrance",
+  "height_m": 12,
+  "shape": "low oval pavilion with domed overhanging lens roof",
+  "colour": "silver-grey metal roof, glazed walls",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/3e/Vaughan_Metropolitan_Centre_station_exterior%2C_July_2018.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e7/Vaughan_Metropolitan_Centre_Station_%2839176632751%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/dc/Vaughan_Metropolitan_Centre_Station_Exterior_2022.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Emerald Park",
+  "lat": 43.76025,
+  "lon": -79.4113,
+  "verdict": "tbd",
+  "why": "two emerald-green glass towers at Yonge and Sheppard",
+  "height_m": 141.6,
+  "shape": "top floors flare outward, tulip crown",
+  "colour": "deep emerald/teal glass (#587b7a), white balcony edges",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a6/Emerald_Park_Condos_in_North_York%2C_November_16_2025.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/55/Emerald_Park_condos_%282025-02-08%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/16/Emerald_Park_East.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f9/25_Sheppard_Avenue_West_in_Toronto%2C_November_28_2026.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Transit City 3",
+  "lat": 43.79763,
+  "lon": -79.52798,
+  "verdict": "tbd",
+  "why": "tallest Transit City tower beside VMC station",
+  "height_m": 179.8,
+  "shape": "slab with glass corner notch and glazed crown",
+  "colour": "white balcony bands over blue-green glass, blue corner strip",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/b/ba/Transit_City_Condo_Tower_3_in_VMC%2C_May_9_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/0b/Transit_City_Condominiums_3.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/1d/Vaughan_Metropolitan_Centre_Skyline%2C_August_7_2025.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Consilium Place",
+  "lat": 43.77785,
+  "lon": -79.25253,
+  "verdict": "tbd",
+  "why": "mirrored-glass office towers by the 401",
+  "height_m": 90,
+  "shape": "chamfered stepped corners, stepped pyramidal crown, sawtooth facets",
+  "colour": "blue-silver mirrored glass, bronze spandrels on the central tower",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/1/13/Consilium_Place.JPG",
+   "https://upload.wikimedia.org/wikipedia/commons/9/9a/Consilium_Place.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d8/Scarborough_City_Centre%2C_Jan_2017.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Markham Civic Centre",
+  "lat": 43.8564,
+  "lon": -79.33704,
+  "verdict": "tbd",
+  "why": "Arthur Erickson civic centre on a pond",
+  "height_m": 20,
+  "shape": "stepped terraced wing ending in a round drum with cupola",
+  "colour": "salmon-pink brick, beige concrete, green roofs",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/61/MarkhamCivicCenter25.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/43/MarkhamCivicCenter10-DLighting.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/36/Markham_Civic_Centre-Markham-Ontario-20200806.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "David Dunlap Observatory",
+  "lat": 43.86236,
+  "lon": -79.42231,
+  "verdict": "tbd",
+  "why": "big white telescope dome in Richmond Hill",
+  "height_m": 22,
+  "shape": "cylindrical drum under a hemispherical dome",
+  "colour": "white painted metal",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/b/b1/David_Dunlap_Observatory_NHS-Richmond_Hill-Ontario-HPC21775-20190318.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/51/David_Dunlap_Observatory_2023.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/17/Richmond_Hill_David_Dunlap_Observatory_2023.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Transit City 1",
+  "lat": 43.79749,
+  "lon": -79.52914,
+  "verdict": "tbd",
+  "why": "original VMC tower trio",
+  "height_m": 176.5,
+  "shape": "plain slab",
+  "colour": "white balcony bands over teal glass, blue corner strip",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/e/e4/Transit_City_Condo_Tower_1_in_VMC%2C_May_9_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/35/Transit_City_Condominiums_1.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Transit City 2",
+  "lat": 43.79658,
+  "lon": -79.52922,
+  "verdict": "tbd",
+  "why": "original VMC tower trio",
+  "height_m": 177,
+  "shape": "plain slab",
+  "colour": "white balcony bands over blue-green glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/cc/Transit_City_Condo_Tower_2_in_VMC%2C_May_9_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/ea/Transit_City_Condominiums_2.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Vaughan City Hall",
+  "lat": 43.85561,
+  "lon": -79.50757,
+  "verdict": "tbd",
+  "why": "KPMB city hall, clock tower is Vaughan's logo",
+  "height_m": 39.6,
+  "shape": "low blocks plus a tall thin clock tower",
+  "colour": "dark red-brown brick, charcoal glass, copper-brown tower",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/4c/VaughanCityHall16.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/4f/Vaughan_City_Hall.JPG",
+   "https://upload.wikimedia.org/wikipedia/commons/f/fa/VaughanCityHall18.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Nestle Canada Building",
+  "lat": 43.76082,
+  "lon": -79.41216,
+  "verdict": "tbd",
+  "why": "faceted blue mirror tower at Yonge and Sheppard",
+  "height_m": 108,
+  "shape": "crystalline facets, peaked saw-cut glass crown",
+  "colour": "blue reflective mirrored glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/f9/25_Sheppard_Avenue_West_in_Toronto%2C_November_28_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/13/Nestle-building-canada.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Meridian Arts Centre",
+  "lat": 43.76603,
+  "lon": -79.41441,
+  "verdict": "tbd",
+  "why": "Zeidler performing arts centre on Yonge",
+  "height_m": 35,
+  "shape": "wave-curved glass lobby roof, slab fly tower",
+  "colour": "beige precast, blue-green glazing",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/2/2d/Meridian_Arts_Centre_in_Toronto%2C_November_28_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/bd/Toronto_Centre_for_the_Arts_front.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Shangri-La Toronto",
+  "lat": 43.64907,
+  "lon": -79.38622,
+  "verdict": "tbd",
+  "why": "slender glass hotel tower on University Ave",
+  "height_m": 214,
+  "shape": "slab with stepped top",
+  "colour": "silver-blue glass, white bands",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/5/5f/Shangri-La_Toronto_2025-04-19.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/0b/Shangri-La_Toronto_2023.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Osgoode Hall",
+  "lat": 43.65222,
+  "lon": -79.38556,
+  "verdict": "tbd",
+  "why": "Palladian law courts behind the cow gates on Queen St",
+  "height_m": 18,
+  "shape": "pedimented portico and pavilions",
+  "colour": "cream/buff stone, red brick wings",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/c9/Osgoode_Hall_%2853966221757%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/9/98/1OsgoodeHallToronto.jpg"
+  ],
+  "refs": [],
+  "batch": 4
+ },
+ {
+  "name": "Ritz-Carlton Toronto",
+  "lat": 43.64541,
+  "lon": -79.38711,
+  "verdict": "tbd",
+  "why": "luxury hotel tower",
+  "height_m": 209.5,
+  "shape": "slab with stepped setbacks",
+  "colour": "blue-green glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/32/Ritz-Carlton_Toronto_August_2017_01.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/00/Ritz_Carlton_Toronto_far.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Queen's Quay Terminal",
+  "lat": 43.63855,
+  "lon": -79.38051,
+  "verdict": "tbd",
+  "why": "1927 warehouse on the waterfront",
+  "height_m": 43,
+  "shape": "long block with central tower",
+  "colour": "cream concrete, teal glass upper floors",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/3a/Queens_Quay_Terminal_2009.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/3/31/Queen%27s_Quay_Terminal.JPG"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Festival Tower (TIFF Bell Lightbox)",
+  "lat": 43.64681,
+  "lon": -79.39027,
+  "verdict": "tbd",
+  "why": "home of TIFF",
+  "height_m": 156.7,
+  "shape": "slab on stepped podium",
+  "colour": "grey and silver glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/7e/Festival_Tower_2022.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/72/TIFF_Lightbox_2026.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "The Omni King Edward Hotel",
+  "lat": 43.6492,
+  "lon": -79.37601,
+  "verdict": "tbd",
+  "why": "oldest grand hotel",
+  "height_m": 58,
+  "shape": "U-shaped block",
+  "colour": "red-brown brick over cream stone base",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/1/1a/King_Edward_Hotel_2025.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Hudson's Bay Queen Street",
+  "lat": 43.65179,
+  "lon": -79.38037,
+  "verdict": "tbd",
+  "why": "historic Simpson's store at Queen and Yonge",
+  "height_m": 40,
+  "shape": "full-block box",
+  "colour": "red-brown sandstone and brick, cream terra cotta",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/f5/Hudson%27s_Bay%2C_Yonge_and_Queen_%2852246880920%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/7e/Hudson%27s_Bay_Queen_Street_2021.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Four Seasons Toronto",
+  "lat": 43.6719,
+  "lon": -79.38992,
+  "verdict": "tbd",
+  "why": "Yorkville hotel tower",
+  "height_m": 204,
+  "shape": "plain slab",
+  "colour": "light blue-grey reflective glass, white mullions",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/5/5c/Four_Seasons_Toronto_2025-05-07.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/15/New_Four_Seasons_Yorkville.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "299 Queen Street West",
+  "lat": 43.64942,
+  "lon": -79.3906,
+  "verdict": "tbd",
+  "why": "former MuchMusic and CityTV building",
+  "height_m": 22,
+  "shape": "plain corner block",
+  "colour": "cream terracotta",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/8/8a/299_Queen_Street_West%2C_May_22_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/c2/299_Queen_Street_West_2022.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Enercare Centre",
+  "lat": 43.6353,
+  "lon": -79.41332,
+  "verdict": "tbd",
+  "why": "Exhibition Place convention halls",
+  "height_m": 25,
+  "shape": "long low halls with curved roofs and glass cylinders",
+  "colour": "beige/white panels, green-blue glass cylinders",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/5/51/Enercare_Centre_Toronto%2C_May_30_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f6/EnercareCentre.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Gladstone Hotel",
+  "lat": 43.64281,
+  "lon": -79.42695,
+  "verdict": "tbd",
+  "why": "oldest operating hotel, West Queen West",
+  "height_m": 20,
+  "shape": "corner block with pyramidal-roofed tower",
+  "colour": "red-brown brick",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/fb/Gladstone_House.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/e/e9/Gladstone_Hotel%2C_Queen_Street_West.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Daniels Building",
+  "lat": 43.65966,
+  "lon": -79.40072,
+  "verdict": "tbd",
+  "why": "Gothic college in Spadina Crescent",
+  "height_m": 30,
+  "shape": "central tower and spire, modern north addition",
+  "colour": "dark grey stone and yellow-brown brick",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/68/Daniels_Building_at_One_Spadina_Crescent_Toronto_May_27_2023.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/a/a7/1_Spadina_Crescent.JPG"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Royal Conservatory of Music",
+  "lat": 43.66781,
+  "lon": -79.39622,
+  "verdict": "tbd",
+  "why": "McMaster Hall and TELUS Centre",
+  "height_m": 25,
+  "shape": "Romanesque hall plus modern glass block",
+  "colour": "red brick and sandstone; dark metal and glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/0/02/Telus_Centre_For_Performance_And_Learning%2C_May_22_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/1e/TheRoyalConservatory2.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Masonic Temple",
+  "lat": 43.67307,
+  "lon": -79.38828,
+  "verdict": "tbd",
+  "why": "concert and TV venue at Yonge and Davenport",
+  "height_m": 20,
+  "shape": "plain box",
+  "colour": "dark grey brick, light stone base",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/e/ec/Masonic_Temple_in_Toronto%2C_February_13_2026.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Don Jail",
+  "lat": 43.66601,
+  "lon": -79.35418,
+  "verdict": "tbd",
+  "why": "1864 Italianate jail",
+  "height_m": 20,
+  "shape": "symmetric block with rusticated pavilion",
+  "colour": "buff/grey stone",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/42/Don_Jail_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d1/Don_Jail_Exterior_2025.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "MaRS Discovery District",
+  "lat": 43.6597,
+  "lon": -79.3889,
+  "verdict": "tbd",
+  "why": "innovation hub at College and University",
+  "height_m": 80,
+  "shape": "heritage block with cupola, glass towers behind",
+  "colour": "red-brown brick, blue-green glass towers",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/45/MaRS_Discovery_District_2025.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/c/ce/MaRS_Toronto_2023_jeh.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Bergeron Centre for Engineering Excellence",
+  "lat": 43.77216,
+  "lon": -79.50653,
+  "verdict": "tbd",
+  "why": "York U building with pixelated triangle skin",
+  "height_m": 20,
+  "shape": "rounded pebble mass, wavy cantilevered bottom edge",
+  "colour": "silver-white panels with dark and light blue glass triangles",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/8/8e/BergeronCentreForEngineeringExcellence3.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/14/BergeronCentreForEngineeringExcellence.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Pioneer Village station",
+  "lat": 43.77683,
+  "lon": -79.50917,
+  "verdict": "tbd",
+  "why": "Will Alsop TTC station with giant letters",
+  "height_m": 13,
+  "shape": "squat drum of leaning panels, cantilevered canopy",
+  "colour": "rust Cor-ten with red columns",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/2/2b/Q4132835_Pioneer_Village_station_A01.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/7/74/Pioneer_Village_TTC_Station_South_Entrance%2C_May_9_2026_%2802%29.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Festival Tower C",
+  "lat": 43.79207,
+  "lon": -79.53173,
+  "verdict": "tbd",
+  "why": "Festival Condos rippling facade",
+  "height_m": 177.6,
+  "shape": "undulating balcony slabs, stepped top",
+  "colour": "white bands, dark blue-grey glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/9/90/Festival_Condos_Tower_C_in_VMC%2C_May_9_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/4/40/Festival_Tower_C.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Pacific Mall",
+  "lat": 43.8262,
+  "lon": -79.3063,
+  "verdict": "tbd",
+  "why": "North America's largest Asian mall",
+  "height_m": 15,
+  "shape": "low box, glazed gable entrance",
+  "colour": "red-brown brick, grey roof",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/0/09/Pacific_Mall_2023.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/d/dc/Pacific_Mall.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Scarborough Town Centre",
+  "lat": 43.776,
+  "lon": -79.2577,
+  "verdict": "tbd",
+  "why": "Scarborough's main mall",
+  "height_m": 40,
+  "shape": "huge low box, white lattice spire at entrance",
+  "colour": "beige stucco, blue glass rotunda",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/7b/Scarborough_Town_Centre_Exterior%2C_July_8_2026_%2801%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f1/Scarborough_Town_Centre_Front.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "KPMG Tower (VMC)",
+  "lat": 43.79475,
+  "lon": -79.52908,
+  "verdict": "tbd",
+  "why": "first VMC office tower",
+  "height_m": 64,
+  "shape": "near plain box",
+  "colour": "pale green-blue glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/c3/100_New_Park_Place_in_VMC%2C_May_9_2026_%2802%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f6/VMC_KPMG_building_2018.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Transit City 5",
+  "lat": 43.79771,
+  "lon": -79.52583,
+  "verdict": "tbd",
+  "why": "newest Transit City tower",
+  "height_m": 174.3,
+  "shape": "slab with white frame grid",
+  "colour": "white frame over blue-grey glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/8/82/TC5_Condo_Tower_in_VMC%2C_May_9_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/5/55/Vaughan_Transit_City_Condo.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Yonge Sheppard Centre",
+  "lat": 43.76202,
+  "lon": -79.41039,
+  "verdict": "tbd",
+  "why": "black banded office tower at Yonge and Sheppard",
+  "height_m": 80,
+  "shape": "plain box",
+  "colour": "matte black bands, dark grey glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/6e/Yonge_Sheppard_Centre_in_North_York_City_Centre%2C_November_28_2026_%2801%29.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/8/8a/Yonge_Sheppard_Centre.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Vari Hall",
+  "lat": 43.77267,
+  "lon": -79.50335,
+  "verdict": "tbd",
+  "why": "York University rotunda",
+  "height_m": 18,
+  "shape": "round drum with green conical roof",
+  "colour": "buff banded brick, green copper roof",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/2/25/VariHall.JPG",
+   "https://upload.wikimedia.org/wikipedia/commons/2/23/Vari_Hall.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Sheridan College Hazel McCallion Campus",
+  "lat": 43.59111,
+  "lon": -79.64703,
+  "verdict": "tbd",
+  "why": "modern college campus by Square One",
+  "height_m": 20,
+  "shape": "low glass blocks with vertical fins and a cantilevered box",
+  "colour": "grey and silver glass, wood and orange-toned panels on phase 1",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/9/92/Sheridan_College%2C_Hazel_McCallion_Campus%2C_September_13_2025.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f8/Sheridan_College_-_Mississauga_-_20250615.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Living Arts Centre",
+  "lat": 43.58957,
+  "lon": -79.64605,
+  "verdict": "tbd",
+  "why": "Mississauga's performing arts venue on the civic square",
+  "height_m": 25,
+  "shape": "curved drum hall roof joined to a stepped wing with glazed foyer",
+  "colour": "grey metal roof drum, white and light grey panels, glass",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/cf/Living_Arts_Centre_2022.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/0/01/Living_Arts_Centre_and_other_skyscrapers.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Humber Bay Arch Bridge",
+  "lat": 43.6319,
+  "lon": -79.47125,
+  "verdict": "reshape",
+  "why": "white pedestrian arch bridge at the mouth of the Humber; a bridge, so it needs a hand-built model",
+  "height_m": 21.3,
+  "shape": "two white steel-tube arches leaning together over the deck, 139 m long",
+  "colour": "white steel arches and hangers, grey concrete abutments",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a2/Humber_Bay_Arch_Bridge%2C_Toronto_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/2/2f/Humber_Bay_Arch_Bridge_from_slightly_up_north%2C_Toronto_2026.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/b/bf/Humber_Bay_Arch_Bridge2.JPG"
+  ],
+  "refs": [],
+  "batch": 5
+ },
+ {
+  "name": "Brampton City Hall",
+  "lat": 43.68497,
+  "lon": -79.75962,
+  "verdict": "tbd",
+  "why": "downtown Brampton's civic landmark with its bell tower",
+  "height_m": 30,
+  "shape": "red-brick block with tall clock and bell tower, pyramidal spire, glazed rotunda entrance",
+  "colour": "red-orange brick, white trim and columns, dark grey spire",
+  "photos": [
+   "https://upload.wikimedia.org/wikipedia/commons/e/ec/Brampton_City_Hall_2021.jpg",
+   "https://upload.wikimedia.org/wikipedia/commons/1/1a/Brampton_ON_City-Hall_2024-03-25.jpg"
+  ],
+  "refs": [],
+  "batch": 5
+ }
+]

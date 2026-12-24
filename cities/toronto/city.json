@@ -1,0 +1,236 @@
+{
+  "v": 1,
+  "id": "toronto",
+  "name": "Toronto",
+  "title": "BD Dashboard",
+  "region": "Toronto",
+  "description": "A miniature Toronto that runs on the real city's data.",
+  "tz": "America/Toronto",
+  "center": {
+    "lat": 43.651,
+    "lon": -79.381
+  },
+  "bounds": {
+    "south": 43.29,
+    "west": -79.97,
+    "north": 43.97,
+    "east": -78.77
+  },
+  "air": {
+    "lat": 43.68,
+    "lon": -79.63,
+    "nm": 40
+  },
+  "airport": {
+    "icao": "CYYZ",
+    "iata": "YYZ",
+    "name": "Toronto Pearson",
+    "lat": 43.6759,
+    "lon": -79.6294,
+    "groundM": 173,
+    "geoidM": 0,
+    "runways": [
+      [
+        "05",
+        43.67417,
+        -79.66408,
+        "23",
+        43.695161,
+        -79.633597
+      ],
+      [
+        "06L",
+        43.661049,
+        -79.623428,
+        "24R",
+        43.679373,
+        -79.596845
+      ],
+      [
+        "06R",
+        43.65829849243164,
+        -79.6219253540039,
+        "24L",
+        43.675289154052734,
+        -79.59723663330078
+      ],
+      [
+        "15L",
+        43.692818,
+        -79.643306,
+        "33R",
+        43.670805,
+        -79.614553
+      ],
+      [
+        "15R",
+        43.686077,
+        -79.652704,
+        "33L",
+        43.667989,
+        -79.629087
+      ]
+    ]
+  },
+  "view": {
+    "open": {
+      "x": 0,
+      "z": 600,
+      "dist": 5200,
+      "az": 20,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": 0,
+      "z": 600,
+      "dist": 6800,
+      "az": 20,
+      "tilt": 32
+    }
+  },
+  "places": [
+    [
+      "Centre",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 4500,
+        "az": 20,
+        "tilt": 36
+      }
+    ],
+    [
+      "Whole city",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 72000,
+        "az": 0,
+        "tilt": 50
+      }
+    ]
+  ],
+  "text": {
+    "standing": "A personal, non-commercial project built with AI-assisted development. Not affiliated with or endorsed by the TTC, Metrolinx, the City of Toronto or any data provider. Not for navigation, safety or travel decisions. No accounts, no tracking.",
+    "layers": {
+      "subway": "Subway",
+      "lightrail": "Streetcars & LRT",
+      "bus": "Buses",
+      "commuter": "GO trains & UP Express"
+    },
+    "kinds": {
+      "lightrail": "Streetcar",
+      "commuter": "Train"
+    },
+    "layerNotes": {
+      "subway": "simulated",
+      "commuter": "timetable"
+    },
+    "form": "City form is from OpenStreetMap and Overture, with landmarks modelled by hand from published dimensions; street trees are the City's inventory, drawn by species. Colours and windows are stylized.",
+    "buildingRest": "Footprint and height: OpenStreetMap and Overture, estimated from the kind of building where not recorded",
+    "credits": [
+      "Map: ",
+      ["© OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+      " (ODbL) and the ",
+      ["Overture Maps Foundation", "https://overturemaps.org/"],
+      ". Terrain: ",
+      ["Mapzen Terrain Tiles", "https://registry.opendata.aws/terrain-tiles/"],
+      ". ",
+      "Street trees, road restrictions (RODARS) and TTC schedules: ",
+      ["City of Toronto Open Data", "https://open.toronto.ca/"],
+      ", under the ",
+      ["Open Government Licence – Toronto", "https://open.toronto.ca/open-data-license/"],
+      ". ",
+      "Live vehicles: ",
+      ["Toronto Transit Commission", "https://www.ttc.ca/"],
+      " (GTFS-realtime). GO trains and UP Express: ",
+      ["Metrolinx", "https://www.metrolinx.com/en/about-us/open-data"],
+      " timetables. ",
+      "Aircraft: ",
+      ["adsb.fi", "https://adsb.fi/"],
+      " and ",
+      ["adsb.lol", "https://adsb.lol/"],
+      " (ODbL). Ships: ",
+      ["Open Waters", "https://openwaters.io/"],
+      " AIS. ",
+      "Weather: ",
+      ["Open-Meteo", "https://open-meteo.com/"],
+      " (CC BY 4.0). Sky and Earth: CelesTrak, NASA JPL, USGS. Wildlife: ",
+      ["iNaturalist", "https://www.inaturalist.org/"],
+      ". ",
+      "Engine: ",
+      ["Living Boston", "https://github.com/RealMithrandir/living-boston"],
+      " by ",
+      ["Philip Anderson", "https://pja.fyi"],
+      ", with code and ideas shared from ",
+      ["Living Vancouver", "https://github.com/mattsname/living-vancouver"],
+      " by Matt Grant."
+    ],
+    "attribution": [
+      ["© OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+      ["Overture", "https://overturemaps.org/"],
+      ["City of Toronto (OGL – Toronto)", "https://open.toronto.ca/open-data-license/"],
+      ["TTC", "https://www.ttc.ca/"],
+      ["Metrolinx", "https://www.metrolinx.com/en/about-us/open-data"],
+      ["adsb.fi", "https://adsb.fi/"],
+      ["Open-Meteo", "https://open-meteo.com/"],
+      ["With thanks to Matt Grant (Living Vancouver)", "https://github.com/mattsname/living-vancouver"]
+    ]
+  },
+  "repo": "https://github.com/mmillar/living-toronto",
+  "home": "https://living-toronto.verto.ca",
+  "by": {
+    "name": "Michael Millar",
+    "url": "https://github.com/mmillar"
+  },
+  "units": "metric",
+  "transit": [
+    {
+      "id": "ttc",
+      "name": "TTC",
+      "vehicles": "https://bustime.ttc.ca/gtfsrt/vehicles",
+      "gtfs": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/7795b45e-e65a-4465-81fc-c36b9dfff169/resource/cfb6b2b8-6191-41e3-bda1-b175c51148cb/download/opendata_ttc_schedules.zip",
+      "consists": [
+        ["^1$", "rocket", 6],
+        ["^4$", "rocket", 4],
+        ["^2$", "t1", 6],
+        ["^5$", "freedom", 2],
+        ["^6$", "citadis", 1]
+      ],
+      "rails": {
+        "model": "flexity",
+        "wire": true,
+        "delayS": 90,
+        "vehicles": "^4[4-6]\\d\\d$"
+      }
+    },
+    {
+      "id": "go",
+      "name": "GO Transit and UP Express",
+      "vehicles": "https://api.openmetrolinx.com/OpenDataAPI/api/V1/Gtfs/Feed/VehiclePosition",
+      "key": "METROLINX_KEY",
+      "gtfs": [
+        "https://assets.metrolinx.com/raw/upload/Documents/Metrolinx/Open%20Data/GO-GTFS.zip",
+        "https://assets.metrolinx.com/raw/upload/Documents/Metrolinx/Open%20Data/UP-GTFS.zip"
+      ],
+      "consists": [
+        [
+          "^UP$",
+          "updmu",
+          3
+        ],
+        [
+          ".",
+          "gotrain",
+          12
+        ]
+      ],
+      "trips": "https://api.openmetrolinx.com/OpenDataAPI/api/V1/Gtfs/Feed/TripUpdates",
+      "schedule": true,
+      "note": "Placed from the timetable: live GO data isn't connected yet."
+    }
+  ],
+  "ships": {
+    "cargo": "bulk"
+  }
+}

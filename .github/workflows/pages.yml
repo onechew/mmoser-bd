@@ -1,0 +1,28 @@
+name: site
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '*/15 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1' }
+      - uses: actions/cache@v4
+        with: { path: web/public/city, key: city-20261219 }
+      - run: node tools/fetch-city.mjs
+      - run: npx vite build --config web/vite.config.ts && node tools/pages.mjs
+        env: { CITY: toronto }
+      - run: node tools/snapshot.mjs
+        env: { CITY: toronto }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4

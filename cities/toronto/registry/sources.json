@@ -1,0 +1,122 @@
+[
+ {
+  "id": "transit-ttc",
+  "name": "TTC buses and streetcars",
+  "provider": "Toronto Transit Commission",
+  "category": "transit",
+  "docs": "https://open.toronto.ca/dataset/ttc-routes-and-schedules/",
+  "endpoint": "https://bustime.ttc.ca/gtfsrt/vehicles",
+  "dataType": "GTFS-realtime vehicle positions",
+  "coverage": "City of Toronto",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "not published; polled every 15 s",
+  "updateFrequency": "seconds",
+  "observedLatency": null,
+  "license": "Open Government Licence – Toronto for the static schedules (realtime feed terms not yet read; read them before going public)",
+  "class": "live",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-18",
+   "result": "HTTP 200, 76 kB of protobuf; trip updates (468 kB) and alerts (4 kB) also answer at /gtfsrt/trips and /gtfsrt/alerts"
+  },
+  "limitations": "Not yet checked which modes the vehicle feed carries.",
+  "adapter": "server/src/adapters/transit/gtfs-rt.ts"
+ },
+ {
+  "id": "subway-ttc",
+  "name": "TTC subway and light rail, simulated from typical service",
+  "provider": "Toronto Transit Commission (timetable via City of Toronto Open Data)",
+  "category": "transit",
+  "docs": "https://open.toronto.ca/dataset/ttc-routes-and-schedules/",
+  "endpoint": null,
+  "dataType": "Each line's way, stations, average speed and trains per hour, boiled down from the TTC GTFS timetable (cities/toronto/bake/subway.py → adapters/transit/subway.json, 61 kB)",
+  "coverage": "Lines 1, 2 and 4 (subway), Lines 5 Eglinton and 6 Finch West (light rail)",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "none (computed on the server)",
+  "updateFrequency": "every 5 s",
+  "observedLatency": null,
+  "license": "Open Government Licence – Toronto",
+  "class": "simulated",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-19",
+   "result": "Weekday 8:30: trains on all three lines at the timetable's frequency; Line 1 38 stations at 31 km/h, Line 2 31 at 33 km/h, Line 4 5 at 38 km/h; none overnight or before 8 on Sundays; Lines 5 (24 stations, 25 km/h) and 6 (18 stations, 17 km/h) as light rail"
+  },
+  "limitations": "Representative only: trains run at the timetable's typical frequency and average speed, not where real trains are. The TTC publishes no live positions for its subway or for Lines 5 and 6 (checked 19 Dec 2026: its GTFS-realtime vehicle and trip feeds carry buses and streetcars only).",
+  "adapter": "cities/toronto/adapters/transit/subway.ts"
+ },
+ {
+  "id": "transit-go",
+  "name": "GO trains, GO buses and UP Express",
+  "provider": "Metrolinx",
+  "category": "transit",
+  "docs": "https://api.openmetrolinx.com/OpenDataAPI/Help/Index/en",
+  "endpoint": "https://api.openmetrolinx.com/OpenDataAPI/api/V1/Gtfs/Feed/VehiclePosition",
+  "dataType": "GTFS-realtime vehicle positions",
+  "coverage": "Greater Toronto and Hamilton Area",
+  "auth": "free access key (METROLINX_KEY), by registration",
+  "pricing": "free",
+  "rateLimit": "not yet known; polled every 15 s",
+  "updateFrequency": "seconds",
+  "observedLatency": null,
+  "license": "Metrolinx Open Data terms (not yet read; read them before going public). Static timetables: GO-GTFS.zip and UP-GTFS.zip from assets.metrolinx.com",
+  "class": "live",
+  "status": "needs-key",
+  "tested": {
+   "at": "2026-12-19",
+   "result": "HTTP 401 without a key; static GTFS for GO (11 MB) and UP Express (0.9 MB) download without one"
+  },
+  "limitations": "Dormant until a key is set. Train models and liveries are approximations.",
+  "adapter": "server/src/adapters/transit/gtfs-rt.ts"
+ },
+ {
+  "id": "schedule-go",
+  "name": "GO trains and UP Express, from the timetable",
+  "provider": "Metrolinx",
+  "category": "transit",
+  "docs": "https://www.metrolinx.com/en/about-us/open-data",
+  "endpoint": "https://assets.metrolinx.com/raw/upload/Documents/Metrolinx/Open%20Data/GO-GTFS.zip",
+  "dataType": "GTFS static timetables (GO and UP Express)",
+  "coverage": "GO rail lines and UP Express",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "downloaded once a day",
+  "updateFrequency": "daily",
+  "observedLatency": null,
+  "license": "Metrolinx Open Data terms (not yet read; read them before going public)",
+  "class": "scheduled",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-19",
+   "result": "Saturday 19 Dec: 126 GO and 145 UP Express trips; positions interpolated along each trip's shape"
+  },
+  "limitations": "Where the timetable puts each train, not where it is; stops once METROLINX_KEY is set and the live feed runs.",
+  "adapter": "server/src/adapters/transit/schedule.ts"
+ },
+ {
+  "id": "toronto-road-restrictions",
+  "name": "Road restrictions (RODARS)",
+  "provider": "City of Toronto, Transportation Services",
+  "category": "roads",
+  "docs": "https://open.toronto.ca/dataset/road-restrictions/",
+  "endpoint": "https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json",
+  "dataType": "JSON, closures and lane restrictions with polylines",
+  "coverage": "City of Toronto",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "not published; polled every 5 minutes",
+  "updateFrequency": "real-time",
+  "observedLatency": null,
+  "license": "Open Government Licence – Toronto",
+  "class": "live",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-19",
+   "result": "1,415 restrictions (171 full closures), every one with its stretch of road as a polyline"
+  },
+  "limitations": "Kept only when on now or starting within 12 hours. Daily schedules are shown but a restriction is drawn for its whole start-to-end span.",
+  "adapter": "cities/toronto/adapters/roads/road-restrictions.ts"
+ }
+]
