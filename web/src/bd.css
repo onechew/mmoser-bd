@@ -53,3 +53,16 @@ body:has(.bd-list:not([hidden])) .bd-key{display:none}
 .fold summary{font:500 16px var(--serif);cursor:pointer;padding:6px 0}
 .fold>:not(summary){margin-top:6px}
 .mast .by,.mast .byline{display:none!important}
+
+/* phone: title and time first, toolbar at the bottom, popups above it */
+.bd-bar[hidden]{display:none}
+@media (max-width:760px){
+  .mast{top:16px!important}html.embed .mast{top:12px!important}
+  .rail{top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom))!important}
+  .panel,.drawer,.d-sources{top:auto!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;max-height:52vh!important;scrollbar-width:none}
+  .panel::-webkit-scrollbar,.drawer::-webkit-scrollbar{display:none}
+  .bd-panel,.bd-full{bottom:calc(88px + env(safe-area-inset-bottom))}
+  .bd-key{left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom))}
+  .bd-list{left:12px!important;right:12px;width:auto;max-height:calc(100dvh - 300px)!important}
+  .bd-list input{font-size:16px}
+}

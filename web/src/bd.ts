@@ -8,6 +8,8 @@ import { TARGETS, USE } from './use.ts';
 import './bd.css';
 type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; t: [string, string | null][] };
 if (window.top !== window) document.documentElement.classList.add('embed');
+// the map is only reached through the password page
+if (window.top === window && !secret) location.replace('../');
 const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
 export function mountBD(en: any) {
   const panel = el('aside', 'bd-panel');
@@ -34,6 +36,7 @@ export function mountBD(en: any) {
   const shut = () => { open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); };
   const mode = (on: boolean) => { shut(); key.hidden = !on; USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
   norm.onclick = () => mode(false); use.onclick = () => mode(true); seg.append(norm, use); bar.append(seg, find); document.body.append(bar);
+  bar.hidden = !(list as unknown[]).length;
   const place = () => {
     const rail = document.querySelector('.rail')?.getBoundingClientRect(), mast = document.querySelector('.mast')?.getBoundingClientRect();
     if (!rail || !mast) return;
