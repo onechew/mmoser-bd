@@ -3,7 +3,7 @@ import { toLat, toLon } from '../../shared/geo.ts';
 const real = window.fetch.bind(window);
 const cityFile = (path: string) => real('city/' + path);
 /** The always-running copy of the server (render.yaml). Until it answers, the 15 minute snapshot is shown. */
-const LIVE = 'https://mmoser-bd-live.onrender.com';
+const LIVE = ''; // set to a server's address to read live data from it
 const RealStream = window.EventSource;
 let live = false;
 window.fetch = ((input: any, init?: any) => {
@@ -77,7 +77,7 @@ class Snapshot {
   }
   /** A sleeping free server takes about a minute to wake, so keep trying. */
   private connect() {
-    if (this.dead) return;
+    if (this.dead || !LIVE) return;
     const es = (this.es = new RealStream(LIVE + '/api/stream'));
     for (const k of ['s', 'd', 't']) es.addEventListener(k, (m) => {
       if (!live) { live = true; clearInterval(this.timer); this.sim?.close(); this.sim = null; }
