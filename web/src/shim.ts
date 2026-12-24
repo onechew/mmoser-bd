@@ -2,8 +2,13 @@
 import { toLat, toLon } from '../../shared/geo.ts';
 const real = window.fetch.bind(window);
 const cityFile = (path: string) => real('city/' + path);
+/** The always-running copy of the server (render.yaml). Until it answers, the 15 minute snapshot is shown. */
+const LIVE = 'https://mmoser-bd-live.onrender.com';
+const RealStream = window.EventSource;
+let live = false;
 window.fetch = ((input: any, init?: any) => {
   const u = String(input?.url ?? input);
+  if (live && u.startsWith('/api/')) return real(LIVE + u, init);
   if (u.startsWith('/api/sources')) return real('api/sources.json');
   if (u.startsWith('/api/')) return Promise.resolve(new Response('', { status: 404 }));
   return real(input, init);
@@ -59,17 +64,28 @@ class Feed {
 /** Live data: a snapshot the scheduled build writes next to the page. Falls back to simulated traffic. */
 const snap = async (): Promise<any | null> => { try { const r = await real('api/snapshot.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return null; const d = await r.json(); return d.up?.length ? d : null; } catch { return null; } };
 class Snapshot {
-  onerror: (() => void) | null = null; private on: Record<string, (m: any) => void> = {}; private timer: any = 0; private sim: Feed | null = null; private dead = false;
+  onerror: (() => void) | null = null; private on: Record<string, (m: any) => void> = {}; private timer: any = 0; private sim: Feed | null = null; private dead = false; private es: EventSource | null = null;
   constructor() {
     snap().then((d) => {
-      if (this.dead) return;
+      if (this.dead || live) return;
       if (!d) { this.sim = new Feed(); for (const [k, f] of Object.entries(this.on)) this.sim.addEventListener(k, f); return; }
       const send = (x: any) => this.on.s?.({ data: JSON.stringify({ ...x, now: Date.now() }) });
       let last = d; send(d);
       this.timer = setInterval(async () => { last = (await snap()) ?? last; send(last); }, 30000);
     });
+    this.connect();
+  }
+  /** A sleeping free server takes about a minute to wake, so keep trying. */
+  private connect() {
+    if (this.dead) return;
+    const es = (this.es = new RealStream(LIVE + '/api/stream'));
+    for (const k of ['s', 'd', 't']) es.addEventListener(k, (m) => {
+      if (!live) { live = true; clearInterval(this.timer); this.sim?.close(); this.sim = null; }
+      this.on[k]?.(m);
+    });
+    es.onerror = () => { if (es.readyState === 2) setTimeout(() => this.connect(), 15000); };
   }
   addEventListener(k: string, f: (m: any) => void) { this.on[k] = f; this.sim?.addEventListener(k, f); }
-  close() { this.dead = true; clearInterval(this.timer); this.sim?.close(); }
+  close() { this.dead = true; live = false; clearInterval(this.timer); this.sim?.close(); this.es?.close(); }
 }
 (window as any).EventSource = Snapshot;

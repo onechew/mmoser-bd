@@ -49,3 +49,7 @@ body:has(.bd-list:not([hidden])) .bd-key{display:none}
 .attrib:not(.open)>*{display:none}
 .attrib:not(.open)::before{content:'©';font-size:10px}
 .attrib.open{max-width:min(420px,80vw)!important;text-align:right;opacity:.6}
+.fold{margin-top:10px}
+.fold summary{font:500 16px var(--serif);cursor:pointer;padding:6px 0}
+.fold>:not(summary){margin-top:6px}
+.mast .by,.mast .byline{display:none!important}
