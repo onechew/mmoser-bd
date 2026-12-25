@@ -96,3 +96,7 @@ html.embed .mast,html.embed .feedbox{left:16px!important}
 .bd-pin i:after{content:'';left:0;top:0;animation:bd-ring 1.4s ease-out infinite}
 @keyframes bd-ring{to{transform:scale(4.5);opacity:0}}
 @keyframes bd-bob{50%{margin-bottom:8px}}
+
+.bd-key label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 0}
+.bd-key input{width:15px;height:15px;margin:0;cursor:pointer}
+.bd-hok b{background:#2f6fe0;color:#fff;animation:none}.bd-hok i,.bd-hok i:after{background:#2f6fe0}.bd-hok i:after{animation:none}

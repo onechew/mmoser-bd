@@ -5,13 +5,11 @@
 <form id="f"><img src="map/icon.svg" width="48" height="48" alt=""><h1>MMoser CS</h1><small>Personal project by Wanshu Lu.</small><input id="p" type="password" placeholder="Password" autocomplete="current-password" autofocus><button>Open</button><p id="m"></p></form>
 <script>
 const recolor=(h)=>{h=h.replace('.vsw button.on{color:#b45309','.vsw button.on{color:#1a1b1e');for(const [a,b] of Object.entries({'b45309': '1a1b1e', 'e8721c': 'f26a21', 'f07b12': 'f26a21', 'ff5a36': 'e82011', 'c06a2b': '8a5a2b', 'c0872b': '7a6a52'}))h=h.replace(new RegExp('#'+a,'gi'),'#'+b);return h};
-// the chosen tab and buttons have a fill
-const ACTIVE='<style>html body nav#nav button.on,html body .lang button.on,html body .bl button.on,html body .vsw button.on{background:#1a1b1e!important;color:#fff!important;border-radius:8px}</style></head>';
 const bytes=async()=>new Uint8Array(await (await fetch('private.enc',{cache:'no-store'})).arrayBuffer());
 // this device keeps the unlocking key (not the password), so it is asked for once
 const store=(mode,fn)=>new Promise((res,rej)=>{const o=indexedDB.open('mmoser-bd',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>rej(o.error);o.onsuccess=()=>{const r=fn(o.result.transaction('k',mode).objectStore('k'));r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}});
 const show=async(b,key)=>{const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28))));
-sessionStorage.setItem('bd-map',recolor(JSON.stringify(d.map)));document.open();document.write(recolor(d.html).replace('</head>',ACTIVE).replace('<head>','<head><link rel="icon" href="map/icon.svg" type="image/svg+xml">'));document.close()};
+sessionStorage.setItem('bd-map',recolor(JSON.stringify(d.map)));document.open();document.write(recolor(d.html).replace('<head>','<head><link rel="icon" href="map/icon.svg" type="image/svg+xml">'));document.close()};
 const open_=async(p)=>{const b=await bytes();
 const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);

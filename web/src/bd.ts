@@ -11,7 +11,9 @@ type B = { id: string; n: string; a: string; lat: number; lng: number; m: [strin
 if (window.top !== window) document.documentElement.classList.add('embed');
 // the map is only reached through the password page
 if (window.top === window && !secret) location.replace('../');
-const MM = '#f26a21', GN = '#e82011';
+const MM = '#f26a21', GN = '#e82011', HOK = '#2f6fe0';
+/** HOK's studio address as published on hok.com. */
+const HOK_AT = '480 University Avenue';
 const home = (b: B) => b.m?.[1] === 'M Moser';
 const floorOrder = (f: string) => (/^floor/i.test(f) ? Number(/\d+/.exec(f)?.[0] ?? 800) : 900);
 const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
@@ -35,19 +37,26 @@ export function mountBD(en: any) {
   };
   // only buildings whose footprint is confirmed take a colour; everything else stays grey
   let slot = 0;
+  const painted: [number, string][] = [], shown: Record<string, boolean> = { [MM]: true, [GN]: true, [HOK]: true };
   (list as unknown as B[]).forEach((b) => {
     const c = b.m ? MM : b.g ? GN : null;
     if (!c || !b.f) return;
-    for (const [x0, z0, x1, z1] of b.f) { if (slot >= 70) return; TARGETS.push([x0, z0, x1, z1, slot]); USE.uUseC.value[slot++].set(c); }
+    for (const [x0, z0, x1, z1] of b.f) { if (slot >= 70) return; TARGETS.push([x0, z0, x1, z1, slot]); painted.push([slot, c]); USE.uUseC.value[slot++].set(c); }
   });
+  const apply = () => { for (const [i, c] of painted) if (shown[c]) USE.uUseC.value[i].set(c); else USE.uUseC.value[i].setRGB(-1, -1, -1); };
+  // tick which firms to show, or all of them
   const key = el('div', 'bd-key'); key.hidden = true; document.body.append(key);
-  for (const [c, name] of [[MM, 'M Moser'], [GN, 'Gensler']]) { const r = el('span', ''), dot = el('i', ''); dot.style.background = c; r.append(dot, document.createTextNode(name)); key.append(r); }
+  const tick = (name: string, colour: string | null) => { const r = el('label', ''), box = document.createElement('input'); box.type = 'checkbox'; box.checked = true; if (colour) box.style.accentColor = colour; r.append(box, document.createTextNode(name)); key.append(r); return box; };
+  const all = tick('All', null), each = ([[MM, 'M Moser'], [GN, 'Gensler'], [HOK, 'HOK']] as const).map(([c, name]) => [c, tick(name, c)] as const);
+  const sync = () => { for (const [c, box] of each) shown[c] = box.checked; all.checked = each.every(([, box]) => box.checked); apply(); };
+  all.onchange = () => { for (const [, box] of each) box.checked = all.checked; sync(); };
+  for (const [, box] of each) box.onchange = sync;
   const bar = el('div', 'bd-bar'), seg = el('div', 'bd-seg'), norm = el('button', 'on', 'Normal'), use = el('button', '', 'By use'), find = el('button', 'bd-find', 'Buildings'), info = el('button', 'bd-i');
   info.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 11v5M12 8v.1"/></svg>';
   info.setAttribute('aria-label', 'Colour key');
   const legend = (on: boolean) => { key.hidden = !on; info.classList.toggle('on', on); if (on) { const r = seg.getBoundingClientRect(); key.style.top = `${r.bottom + 8}px`; key.style.left = `${Math.max(12, Math.min(r.left, innerWidth - key.offsetWidth - 12))}px`; } };
   const shut = () => { legend(false); unmark(); open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); };
-  const mode = (on: boolean) => { shut(); USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
+  const mode = (on: boolean) => { shut(); legend(on); if (on) void findHok(); USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
   norm.onclick = () => mode(false); use.onclick = () => mode(true); info.onclick = () => { const on = !!key.hidden; shut(); legend(on); }; seg.append(norm, use, info); bar.append(seg, find); document.body.append(bar);
   bar.hidden = !(list as unknown[]).length;
   const place = () => {
@@ -59,14 +68,32 @@ export function mountBD(en: any) {
   addEventListener('resize', place); setInterval(place, 1000); requestAnimationFrame(place);
   // a pin with a pulsing ring over whatever was searched for
   const pin = el('div', 'bd-pin'), pinName = el('b', ''); pin.hidden = true; pin.append(pinName, el('i', '')); document.body.append(pin);
-  let at: { x: number; z: number; top: number | null } | null = null;
-  const unmark = () => { at = null; pin.hidden = true; };
-  const mark = (x: number, z: number, name: string) => { at = { x, z, top: null }; pinName.textContent = name; en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
+  let at: { x: number; z: number; top: number | null } | null = null, box: THREE.Mesh | null = null;
+  // the building that was found is wrapped in a see-through block
+  const clear = () => { if (box) { en.scene.remove(box); box.geometry.dispose(); box = null; } };
+  const unmark = () => { at = null; pin.hidden = true; clear(); };
+  const mark = (x: number, z: number, name: string) => { clear(); at = { x, z, top: null }; pinName.textContent = name; en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
   (window as any).bdMark = mark;
   en.onFrame.push(() => {
     if (!at) return;
-    if (at.top === null) { const hit = en.city.pick(new THREE.Ray(new THREE.Vector3(at.x, 2000, at.z), new THREE.Vector3(0, -1, 0))); if (hit && en.mpp < 3) at.top = hit.point.y; }
-    const v = new THREE.Vector3(at.x, at.top ?? en.city.height(at.x, at.z) + 20, at.z).project(en.rig.cam), r = en.renderer?.domElement?.getBoundingClientRect() ?? document.getElementById('city')!.getBoundingClientRect();
+    // once the buildings are loaded, wrap the one at the address and frame the whole of it
+    if (at.top === null && en.mpp < 3) {
+      // the tallest block at or right beside the address: towers sit on wider podiums
+      const hits: any[] = [];
+      for (const r of [0, 15, 30, 45]) for (let k = 0; k < (r ? 8 : 1); k++) {
+        const hit = en.city.pick(new THREE.Ray(new THREE.Vector3(at.x + r * Math.cos((k * Math.PI) / 4), 2000, at.z + r * Math.sin((k * Math.PI) / 4)), new THREE.Vector3(0, -1, 0)));
+        if (hit) hits.push(hit);
+      }
+      if (hits.length) {
+        const hit = hits.sort((m, n) => n.top - m.top)[0], [x0, z0, x1, z1] = hit.box, tall = hit.top - hit.base;
+        box = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 + 3, tall + 3, Math.abs(z1 - z0) + 3), new THREE.MeshBasicMaterial({ color: 0x3d7bff, transparent: true, opacity: 0.45, depthWrite: false }));
+        box.position.set((x0 + x1) / 2, hit.base + tall / 2, (z0 + z1) / 2); box.renderOrder = 40; en.scene.add(box);
+        at.x = hit.x; at.z = hit.z; at.top = hit.top;
+        en.rig.flyTo({ x: at.x, z: at.z, dist: Math.min(1600, Math.max(600, tall * 7)), tilt: 48 });
+      }
+    }
+    if (box) (box.material as THREE.MeshBasicMaterial).opacity = 0.45 + 0.3 * Math.sin(performance.now() / 260);
+    const v = new THREE.Vector3(at.x, at.top ?? en.city.height(at.x, at.z), at.z).project(en.rig.cam), r = document.getElementById('city')!.getBoundingClientRect();
     pin.hidden = v.z > 1;
     pin.style.transform = `translate(${r.left + ((v.x + 1) / 2) * r.width}px, ${r.top + ((1 - v.y) / 2) * r.height}px)`;
   });
@@ -79,7 +106,18 @@ export function mountBD(en: any) {
       return best ? [{ b, w: best + (own === best ? 2.5 : firm === best ? 2 : 1.5) + (home(b) && score(q, 'M Moser') >= 2 ? 3 : 0) }] : [];
     }).sort((x, y) => y.w - x.w);
   };
-  (window as any).bdSearch = (q: string) => found(q).map(({ b, w }) => ({ n: b.n, s: b.m ? b.m[1] : b.g ?? b.a, w, f: () => go(b) }));
+  // HOK's building is not one of the coloured ones, so it gets a label at its published address
+  let hok: { x: number; z: number } | null = null, asked = false;
+  const findHok = async () => { if (asked) return; asked = true; const p = (await places(HOK_AT).catch(() => []))[0]; if (p) hok = { x: toX(p.lon), z: toZ(p.lat) }; else asked = false; };
+  const flag = el('div', 'bd-pin bd-hok'); flag.hidden = true; flag.append(el('b', '', 'HOK'), el('i', '')); document.body.append(flag);
+  en.onFrame.push(() => {
+    if (!hok || !USE.uByUse.value || !shown[HOK]) { flag.hidden = true; return; }
+    const v = new THREE.Vector3(hok.x, en.city.height(hok.x, hok.z) + 70, hok.z).project(en.rig.cam), r = document.getElementById('city')!.getBoundingClientRect();
+    flag.hidden = v.z > 1;
+    flag.style.transform = `translate(${r.left + ((v.x + 1) / 2) * r.width}px, ${r.top + ((1 - v.y) / 2) * r.height}px)`;
+  });
+  const hokHit = (q: string) => (score(q, 'HOK') >= 2 || score(q, HOK_AT) >= 2 ? [{ n: 'HOK Toronto studio', s: HOK_AT, w: 8, f: (): undefined => { void findHok().then(() => { if (hok) mark(hok.x, hok.z, 'HOK'); }); } }] : []);
+  (window as any).bdSearch = (q: string) => (hokHit(q) as { n: string; s: string; w: number; f: () => void }[]).concat(found(q).map(({ b, w }) => ({ n: b.n, s: b.m ? b.m[1] : b.g ?? b.a, w, f: () => go(b) })));
   const drawer = el('aside', 'bd-list'), q = document.createElement('input'), rows = el('div', 'bd-rows'); drawer.hidden = true; q.placeholder = 'Search building, company or address'; drawer.append(q, rows); document.body.append(drawer);
   const row = (name: string, note: string, cls: string, f: () => void) => { const r = el('button', cls); r.append(el('span', '', name), el('em', '', note)); r.onclick = f; return r; };
   const fill = () => {
