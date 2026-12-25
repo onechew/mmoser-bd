@@ -2,7 +2,7 @@ import { CITY } from '../../../shared/city.ts';
 import type { CityEvent, Entity, EntityKind, EventKind } from '../../../shared/model.ts';
 
 /** What can be switched on and off. Anything not listed here still exists in search and the feed. */
-export interface Layer { id: string; name: string; group: 'Moving' | 'Harbor & sky' | 'Streets' | 'City life' | 'Nature' | 'Under the city' | 'World'; on: boolean; /** a baked overlay this layer shows, see overlays.ts */ overlay?: string; kinds?: EntityKind[]; events?: EventKind[]; icon: string; color: string; /** hide glyphs beyond this metres/pixel */ far: number; note?: string; sources?: RegExp; notSources?: RegExp }
+export interface Layer { id: string; name: string; group: 'Moving' | 'Harbor & sky' | 'Streets' | 'City life' | 'Nature' | 'Under the city' | 'World'; on: boolean; /** a baked overlay this layer shows, see overlays.ts */ overlay?: string; kinds?: EntityKind[]; events?: EventKind[]; icon: string; color: string; /** hide glyphs beyond this metres/pixel */ far: number; note?: string; sources?: RegExp; notSources?: RegExp; /** its events can be jumped between, from the layer's count and the event's card: the word for one of them */ jump?: string }
 export const LAYERS: Layer[] = [
   { id: 'subway', name: 'Subway', group: 'Moving', on: true, kinds: ['subway'], icon: 'train', color: '#c9574d', far: 99 },
   { id: 'lightrail', name: 'Light rail & trolleys', group: 'Moving', on: true, kinds: ['lightrail'], icon: 'train', color: '#d1261d', far: 99 },
@@ -38,6 +38,8 @@ export const LAYERS: Layer[] = [
   { id: 'dev', name: 'Development & permits', group: 'City life', on: false, events: ['development', 'permit', 'business'], icon: 'crane', color: '#b8864d', far: 5 },
   { id: 'meetings', name: 'Public meetings', group: 'City life', on: false, events: ['public-meeting'], icon: 'gavel', color: '#6d6f7a', far: 8 },
   { id: 'outages', name: 'Outages & water mains', group: 'City life', on: true, events: ['power-outage', 'water-main', 'internet-outage'], icon: 'bolt', color: '#d98a2b', far: 14 },
+  { id: 'fires', name: 'Fires now', group: 'City life', on: true, events: ['fire'], icon: 'fire', color: '#d2401f', far: 99, note: 'live', jump: 'fire' },
+  { id: 'firebell', name: 'Bell for each new fire', group: 'City life', on: true, icon: 'bell', color: '#d2401f', far: 99 },
   { id: 'safety', name: 'Published safety reports', group: 'City life', on: false, events: ['crime-report', 'fire-report'], icon: 'dot', color: '#7a7f88', far: 30, note: 'historical' },
   { id: 'trees', name: 'Trees', group: 'Nature', on: true, icon: 'tree', color: '#4f7d45', far: 99 },
   { id: 'wildlife', name: 'Wildlife sightings', group: 'Nature', on: false, kinds: ['wildlife'], events: ['wildlife'], icon: 'bird', color: '#5f8f4d', far: 12 },
@@ -65,6 +67,12 @@ export const saveLayers = () => { try { localStorage.setItem(KEY, JSON.stringify
  *  last one would sit if it has since gone. */
 /** A layer's count follows moving things, never a plane parked with its transponder off. */
 export const canFollow = (e: Entity) => !e.props.parked;
+
+/** The events of a layer that offers jumping between them, each with a place on the map, in the order they were reported. */
+export function eventsToJump(l: Layer, events: Iterable<CityEvent>): string[] {
+  if (!l.jump) return [];
+  return [...events].filter((e) => e.lat != null && e.lon != null && layerOfEvent(e)?.id === l.id).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).map((e) => e.id);
+}
 
 export function nextToFollow(ids: string[], last: string | undefined, rnd: () => number = Math.random): string | undefined {
   if (!ids.length) return undefined;

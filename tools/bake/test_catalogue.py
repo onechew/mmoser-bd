@@ -61,8 +61,9 @@ def test_part_override():
     es = load([entry(parts=[[5, 5, 'gold']])]); m = C.Matcher(es, FOOT); e = m.entry_for(0)
     assert m.part(e, box(0, 0, 10, 10)) == 33 and m.part(e, box(10, 10, 20, 20)) is None
 
-def test_material_for_a_look():
-    assert C.look_style('glass') == 'glass' and C.look_style('matte') == 'modern'
+def test_a_look_keeps_the_buildings_own_style_but_glass():
+    """a look sets colour and finish, not use: night lights follow the building's own style unless it is glazed"""
+    assert C.look_style('matte', 'stone') == 'stone' and C.look_style('metal', 'civic') == 'civic' and C.look_style('glass', 'brick') == 'glass'
 
 def test_piece_tint():
     assert C.piece_tint(13, {}) == 13 and C.piece_tint('gold', LOOKS) == 33

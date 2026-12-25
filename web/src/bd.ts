@@ -40,7 +40,7 @@ export function mountBD(en: any) {
   const place = () => {
     const rail = document.querySelector('.rail')?.getBoundingClientRect(), mast = document.querySelector('.mast')?.getBoundingClientRect();
     if (!rail || !mast) return;
-    if (innerWidth > 760) { bar.style.left = 'auto'; bar.style.right = `${innerWidth - rail.left + 8}px`; bar.style.top = `${rail.top + (rail.height - bar.offsetHeight) / 2}px`; }
+    if (innerWidth > 1100) { bar.style.left = 'auto'; bar.style.right = `${innerWidth - rail.left + 8}px`; bar.style.top = `${rail.top + (rail.height - bar.offsetHeight) / 2}px`; }
     else { bar.style.right = 'auto'; bar.style.left = `${mast.left}px`; bar.style.top = `${mast.bottom + 10}px`; }
   };
   addEventListener('resize', place); setInterval(place, 1000); requestAnimationFrame(place);

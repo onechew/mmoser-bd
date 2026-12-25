@@ -118,5 +118,29 @@
   },
   "limitations": "Kept only when on now or starting within 12 hours. Daily schedules are shown but a restriction is drawn for its whole start-to-end span.",
   "adapter": "cities/toronto/adapters/roads/road-restrictions.ts"
+ },
+ {
+  "id": "toronto-fire",
+  "name": "Toronto Fire Services active incidents",
+  "provider": "City of Toronto, Toronto Fire Services",
+  "category": "safety",
+  "docs": "https://open.toronto.ca/dataset/fire-services-active-incidents/",
+  "endpoint": "https://www.toronto.ca/data/fire/livecad.xml",
+  "dataType": "XML, every open call: type, alarm level, street and cross streets, dispatch time, station area, units sent. Placed with the City's Centreline intersection file (CSV, 12 MB, read daily).",
+  "coverage": "City of Toronto",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "not published; polled every minute",
+  "updateFrequency": "every few minutes",
+  "observedLatency": null,
+  "license": "Open Government Licence – Toronto",
+  "class": "live",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-24",
+   "result": "11 to 15 open calls at a time; every call that gives a street was placed (10 of 10 over two pulls). Medical calls give only a postal area and are not fires."
+  },
+  "limitations": "Only fires are kept. No coordinates or address: a fire is placed midway along its block, so the building it is drawn on is the likeliest one, not a confirmed one. A call leaves the feed when it closes; no close time is published.",
+  "adapter": "cities/toronto/adapters/emergency/fire.ts"
  }
 ]

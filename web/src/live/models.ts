@@ -3,7 +3,7 @@ import { COMMON_FRAG, COMMON_VERT, U } from '../engine/env.ts';
 import { AIRCRAFT, type AircraftSpec } from './aircraft.ts';
 
 /** Procedural miniatures. Forward is -Z, origin on the ground at the centre, metres.
- *  Vertex colour alpha = how much the instance livery tints that part; `glow`: 0 none, 1 cabin windows, 2 headlamp, 3 tail, 4/5 red/green nav, 6 strobe, 7 deck lights */
+ *  Vertex colour alpha = how much the instance livery tints that part; `glow`: 0 none, 1 cabin windows, 2 headlamp, 3 tail, 4/5 red/green nav, 6 strobe, 7 deck lights, 8/9 emergency red/white, flashing in turn */
 class B {
   p: number[] = []; n: number[] = []; c: number[] = []; g: number[] = [];
   private tri(a: number[], b: number[], c: number[], col: number[], tint: number, glow: number) {
@@ -278,6 +278,25 @@ function boat() { const b = new B(); hull(b, 20, 6, 2, '#f0ede4', 0.35); b.box(0
 function fishing() { const b = new B(); hull(b, 24, 7, 2.6, '#2d5f6e', 0.3); b.box(0, 2.6, -4, 4.6, 3.4, 6, '#efe9dc').box(0, 4.2, -4.2, 4.7, 1.1, 5.7, glass, { glow: 1 }); for (const s of [-2.4, 2.4]) b.box(s, 2.6, 6, 0.3, 8, 0.3, '#c9b27a'); b.box(0, 10.2, 6, 5.2, 0.3, 0.3, '#c9b27a'); b.box(0, 6, -4, 0.25, 6, 0.25, '#ddd').box(0, 12, -4, 0.6, 0.6, 0.6, '#fff', { glow: 6 }); return b; }
 function heli() { const b = new B(); b.tube(0, [[-5, 0.2, 2], [-4, 1.1, 2.1], [-1.5, 1.5, 2.4], [1.5, 1.3, 2.5], [3, 0.5, 2.9], [8, 0.18, 3.2]], 8, (i) => (i === 1 ? glass : '#e7e4dc'), { tint: (i) => (i > 2 ? 0.8 : 0.2) }); b.fin([[0, 3.1, 6.8], [0, 4.8, 8], [0, 4.8, 8.6], [0, 2.8, 8.2]], '#ddd', 1); b.box(0, 3.8, 0, 0.4, 0.8, 0.4, dark); b.box(0, 4.5, 0, 0.35, 0.1, 13.5, '#50555a').box(0, 4.5, 0, 13.5, 0.1, 0.35, '#50555a'); for (const s of [-1.1, 1.1]) b.box(s, 0.2, -0.5, 0.2, 0.2, 5.5, dark).box(s, 0.3, -1.5, 0.15, 0.9, 0.15, dark).box(s, 0.3, 1, 0.15, 0.9, 0.15, dark); b.box(0, 1.1, 0, 0.5, 0.3, 0.5, '#f33', { glow: 6 }); return b; }
 function ga() { const b = new B(); b.tube(0, [[-4, 0.25, 1.4], [-3.6, 0.6, 1.5], [-1, 0.75, 1.8], [1, 0.55, 1.8], [4.2, 0.14, 1.9]], 7, white, { tint: (i) => (i > 1 ? 0.5 : 0) }); for (const s of [-1, 1]) b.flat(s > 0 ? [[0, 2.5, -1.3], [0, 2.5, 0.3], [5.4, 2.7, 0.2], [5.4, 2.7, -1]] : [[0, 2.5, -1.3], [-5.4, 2.7, -1], [-5.4, 2.7, 0.2], [0, 2.5, 0.3]], 0.15, '#e8e6df'); b.flat([[-1.7, 2, 3.4], [-1.7, 2, 4.2], [1.7, 2, 4.2], [1.7, 2, 3.4]], 0.1, '#e8e6df'); b.fin([[0, 1.9, 3], [0, 3.4, 4], [0, 3.4, 4.4], [0, 1.9, 4.3]], white, 1); b.box(0, 1.35, -4.1, 1.9, 0.1, 0.1, dark); b.box(0, 2.8, 0, 0.3, 0.2, 0.3, '#f33', { glow: 6 }); return b; }
+/** Toronto Fire's red trucks, about 10 m long, with a light bar on the cab and flashers at the back. */
+function firetruck(kind: 'pumper' | 'aerial' | 'rescue' | 'command') {
+  const b = new B(), red = '#b5171e';
+  if (kind === 'command') {
+    b.box(0, 0.35, 0, 2, 1.1, 5, red).box(0, 1.45, 0.3, 1.9, 0.6, 3.2, glass, { glow: 1 }).box(0, 2.05, 0.3, 1.9, 0.08, 3.2, red);
+    b.box(-0.45, 2.13, -0.3, 0.8, 0.16, 0.3, '#f22', { glow: 8 }).box(0.45, 2.13, -0.3, 0.8, 0.16, 0.3, '#fff', { glow: 9 });
+    for (const s of [-0.7, 0.7]) b.box(s, 0.8, -2.52, 0.3, 0.15, 0.05, '#fff', { glow: 2 });
+    return b;
+  }
+  const L = kind === 'aerial' ? 11.5 : 9.6, H = kind === 'rescue' ? 2.6 : 2.2;
+  b.box(0, 0.25, 0, 2.3, 0.6, L, dark);
+  b.box(0, 0.75, -L / 2 + 1.3, 2.5, 2.3, 2.6, red).box(0, 1.95, -L / 2 + 0.05, 2.3, 0.9, 0.12, glass, { glow: 1 });
+  b.box(0, 0.75, 1.3, 2.5, H, L - 2.6, red).box(0, 1.35, 1.3, 2.54, 0.22, L - 2.6, white);
+  for (const s of [-0.75, 0.75]) b.box(s, 1.1, -L / 2 - 0.02, 0.35, 0.2, 0.06, '#fff', { glow: 2 });
+  b.box(-0.55, 3.07, -L / 2 + 1.3, 0.95, 0.2, 0.4, '#f22', { glow: 8 }).box(0.55, 3.07, -L / 2 + 1.3, 0.95, 0.2, 0.4, '#fff', { glow: 9 });
+  for (const s of [-1.1, 1.1]) b.box(s, 0.75 + H - 0.5, L / 2 - 0.1, 0.25, 0.3, 0.2, '#f22', { glow: s < 0 ? 8 : 9 });
+  if (kind === 'aerial') { b.box(0, 0.75 + H, 2.5, 1.2, 0.5, L - 1.5, steel); b.box(0, 0.75 + H + 0.5, 2.5, 1.0, 0.12, L - 2, '#d8d8d2'); }
+  return b;
+}
 export const MODELS: Record<string, { geo: THREE.BufferGeometry; len: number }> = Object.fromEntries(Object.entries({
   subway: [railcar(20, 3, 3.7, '#c9cccd', 'stripe'), 20], trolley: [railcar(21, 2.65, 3.6, '#ffffff', 'full', '#dfe0dc'), 21], coach: [railcar(25.5, 3.1, 4.7, '#b4b8ba', 'stripe'), 25.5],
   loco: [(() => { const b = new B(); b.box(0, 0.4, 0, 2.7, 1, 17.5, dark); b.box(0, 1.3, 0.8, 3.05, 3.1, 16, '#b9b6c2', { tint: 0.55 }); b.box(0, 1.3, -8.2, 3.05, 2.4, 2.4, '#80276C', { tint: 0.6, tz: 0.5, dz: 0.5 }); b.box(0, 3, -7.2, 2.8, 0.9, 1.2, glass); b.box(0, 4.4, 2, 1.8, 0.4, 8, '#6f6f73'); for (const s of [-0.9, 0.9]) b.box(s, 1.6, -9.4, 0.4, 0.3, 0.2, '#fff', { glow: 2 }); return b; })(), 18.5],
@@ -288,13 +307,14 @@ export const MODELS: Record<string, { geo: THREE.BufferGeometry; len: number }> 
   bus: [bus(12.2, false, 1), 12.2], artic: [bus(18.3, true, 1), 18.3], shuttle: [bus(8, false, 0.9), 8], ferry: [ferry(), 30],
   ...Object.fromEntries(Object.entries(AIRCRAFT).map(([k, a]) => [k, [k === 'ga' ? ga() : k === 'heli' ? heli() : plane(a), a.L]])),
   container: [container(), 100], bulk: [bulk(), 100], tanker: [tanker(), 100], cruise: [cruise(), 100], tug: [tug(), 28], sail: [sail(), 14], boat: [boat(), 20], fishing: [fishing(), 24],
+  pumper: [firetruck('pumper'), 9.6], aerial: [firetruck('aerial'), 11.5], rescue: [firetruck('rescue'), 9.6], command: [firetruck('command'), 5],
 } as Record<string, [B, number]>).map(([k, [b, l]]) => [k, { geo: b.build(), len: l }]));
 
 const VS = COMMON_VERT + /* glsl */ `attribute vec4 col; attribute float glow; attribute vec3 iTint; attribute vec2 iState; varying vec3 vW; varying vec3 vN; varying vec4 vC; varying float vG; varying vec3 vT; varying vec2 vS;
 void main(){ vec4 w=modelMatrix*instanceMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(instanceMatrix)*normal); vC=col; vG=glow; vT=iTint; vS=iState; gl_Position=projectionMatrix*viewMatrix*w; }`;
 const FS = COMMON_FRAG + /* glsl */ `varying vec3 vW; varying vec3 vN; varying vec4 vC; varying float vG; varying vec3 vT; varying vec2 vS; uniform float uGhost;
 void main(){ vec3 N=normalize(vN); vec3 alb=mix(vC.rgb,vC.rgb*vT,vC.a); float g=floor(vG+.5); vec3 c=lit(alb,N,vW,mix(.7,1.,N.y*.5+.5)); vec3 V=normalize(cameraPosition-vW); vec3 R=reflect(-V,N); c+=sky(vec3(R.x,abs(R.y),R.z))*(g==1.?.28:.05)*pow(1.-max(dot(N,V),0.),2.)+uSunCol*pow(max(dot(R,uSunDir),0.),40.)*.12;
-  c+=vT*vC.a*.10*(uSkyCol+.05); float L=uLamps; if(g==1.) c+=vec3(1.,.80,.50)*L*1.35; else if(g==7.) c+=vec3(1.,.78,.48)*L*1.5; else if(g==2.) c+=vec3(1.,.95,.82)*(L*7.+.25); else if(g==3.) c+=vec3(1.,.05,.02)*(L*3.+.1); else if(g==4.) c+=vec3(1.,.05,.04)*(L*6.+.3); else if(g==5.) c+=vec3(.1,1.,.3)*(L*5.+.3); else if(g==6.){ float s=smoothstep(.9,1.,sin(uTime*5.+vS.x*40.)); c+=vec3(1.,.9,.85)*s*(L*14.+2.); }
+  c+=vT*vC.a*.10*(uSkyCol+.05); float L=uLamps; if(g==1.) c+=vec3(1.,.80,.50)*L*1.35; else if(g==7.) c+=vec3(1.,.78,.48)*L*1.5; else if(g==2.) c+=vec3(1.,.95,.82)*(L*7.+.25); else if(g==3.) c+=vec3(1.,.05,.02)*(L*3.+.1); else if(g==4.) c+=vec3(1.,.05,.04)*(L*6.+.3); else if(g==5.) c+=vec3(.1,1.,.3)*(L*5.+.3); else if(g==6.){ float s=smoothstep(.9,1.,sin(uTime*5.+vS.x*40.)); c+=vec3(1.,.9,.85)*s*(L*14.+2.); } else if(g>7.5){ float s=step(0.,sin(uTime*13.+vS.x*40.)*(g>8.5?-1.:1.)); c+=(g>8.5?vec3(1.,.95,.9):vec3(1.,.06,.04))*s*(L*12.+3.); }
   c+=alb*L*.10*vC.a*vT; c+=(vec3(1.,.90,.62)*.9+c*.25)*vS.y*pow(1.-max(dot(N,V),0.),2.2);
   if(uGhost>.5){ float f=pow(1.-max(dot(N,V),0.),1.4); gl_FragColor=vec4(vT*(.40+.7*f)*(1.+uLamps*.35+uXray*1.4),(.26+.4*f)*(1.+uXray)); return; }
   gl_FragColor=vec4(fog(c,vW,cameraPosition),1.); }`;

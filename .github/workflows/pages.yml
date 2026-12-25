@@ -16,7 +16,7 @@ jobs:
       - run: npm ci
         env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1' }
       - uses: actions/cache@v4
-        with: { path: web/public/city, key: city-20261219 }
+        with: { path: web/public/city, key: city-20261224 }
       - run: node tools/fetch-city.mjs
       - run: npx vite build --config web/vite.config.ts && node tools/pages.mjs
         env: { CITY: toronto }

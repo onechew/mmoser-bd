@@ -64,7 +64,7 @@ void main(){
       if(st!=5&&px<.45&&lod>.5) alb*=1.-.18*smoothstep(wf*.5+.06,wf*.5,abs(fr.x))*smoothstep(wfh*.5+.02,wfh*.5+.10,-(fr.y-.04)+.02)*(1.-win);
       ${'' /* who is awake: homes peak in the evening, offices in the day with a sparse late floor */}
       float hr=uHour, home=smoothstep(16.,19.5,hr)*(1.-smoothstep(21.8,25.,hr))+(1.-smoothstep(0.,1.2,hr))*.28+smoothstep(5.2,7.,hr)*(1.-smoothstep(7.5,9.5,hr))*.6, off=smoothstep(6.,8.5,hr)*(1.-smoothstep(17.5,21.5,hr))+.11;
-      bool office=H>42.||st==5||st==4||st==7||st==6; float occ=office?off*.56+.06:home*.42+.03; if(st==6) occ*=.35; if(st==3) occ*=.8;
+      bool office=st==6||((H>42.||st==5||st==4||st==7)&&length(vP.xz-vec2(-100.,200.))<900.); ${'' /* outside the financial core a tower is mostly condos */} float occ=office?off*.56+.06:home*.42+.03; if(st==6) occ*=.35; if(st==3) occ*=.8; if(!office&&H>42.) occ=max(occ,home*.3);
       occ*=mix(.12,1.15,smoothstep(.12,.55,fract(r*29.3))); ${'' /* some buildings are simply dark tonight */}
       float fl=h21(vec2(ce.y,r*97.)); float oc=office?occ*(.25+1.15*step(.45,fl)*fl)*(.45+.75*r3):occ*(.5+r3); float on=step(id,oc); float flick=h21(ce+r*13.);
       vec3 lc=office?mix(vec3(1.,.83,.60),vec3(.80,.89,1.),step(.62,h21(vec2(ce.y*.37,r*71.)))*.85):mix(vec3(1.,.58,.26),vec3(1.,.77,.50),flick); if(flick>.965&&!office) lc=vec3(.45,.6,1.);
@@ -86,7 +86,7 @@ void main(){
   if(tint==11){ alb=vec3(.26,.40,.58)*(.88+.18*noise(vP.xz*.35+vP.y*.4)); spec=.5; emit*=.15; }
   if(tint==12){ alb=vec3(.72,.74,.76)*(.9+.14*noise(vP.xz*.3+vP.y*.5)); spec=.65; emit*=.12; }
   if(tint==13) spec=max(spec,.45);
-  if(look){ float fin=lk0.a; if(fin>2.5){ alb*=vec3(1.06,.96,.74); spec=max(spec,.55); } else if(fin>1.5){ alb*=.9+.14*noise(vP.xz*.3+vP.y*.5); spec=.65; emit*=.12; } else if(fin>.5) spec=max(spec,.45); }
+  if(look){ float fin=lk0.a; if(fin>2.5){ alb*=vec3(1.06,.96,.74); spec=max(spec,.55); } else if(fin>1.5){ alb*=.9+.14*noise(vP.xz*.3+vP.y*.5); spec=.65; } ${'' /* a metal-clad tower keeps its lit windows at night */} else if(fin>.5) spec=max(spec,.45); }
   if(tint==17&&up<.5){ float cell=h21(floor(vP.xz/9.)+floor(vP.y/7.)); vec3 k=.55+.45*cos(6.2832*(vec3(0.,.33,.67)+fract(uTime*.03+cell)));
     alb=vec3(.04); emit+=k*(.35+uLamps*1.7)*(.85+.15*sin(uTime*2.+cell*20.)); }
   if(tint==6){ alb=vec3(.92,.92,.94); emit=mix(vec3(1.,.96,.92),vec3(1.,.12,.08),smoothstep(.22,.3,abs(vH/max(H,1.)-.55)))*uLamps*1.4; }

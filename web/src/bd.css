@@ -16,7 +16,6 @@
 .bd-full{position:fixed;right:12px;top:70px;z-index:5}
 .bd-panel:not([hidden])~.bd-full{display:block}
 @media (max-width:600px){.bd-full{top:auto;bottom:12px;left:12px;right:auto}.bd-panel{bottom:52px}}
-.feedbox{display:none}
 html.embed .mast h1,html.embed .made{display:none}
 .bd-mark.mm i{display:none}
 .bd-bar{position:fixed;left:24px;top:108px;z-index:5;display:flex;gap:8px;font:13px 'Instrument Sans Variable',system-ui,sans-serif}
@@ -33,7 +32,8 @@ html.embed .mast{padding-top:0}
 html.embed .bd-bar{top:76px}
 html.embed .bd-list{top:120px}
 
-.status{display:none!important}
+/* the count of what is moving only shows when it really is live */
+html:not(.islive) .status{display:none!important}
 
 canvas,canvas:active{cursor:pointer!important}canvas.bd-drag{cursor:grabbing!important}
 .bd-key{position:fixed;left:24px;bottom:16px;z-index:5;display:flex;flex-wrap:wrap;gap:6px 14px;max-width:calc(100vw - 48px);background:#15171ce6;color:#ece9e2;border-radius:8px;padding:8px 12px;font:12px 'Instrument Sans Variable',system-ui,sans-serif}
@@ -66,3 +66,10 @@ body:has(.bd-list:not([hidden])) .bd-key{display:none}
   .bd-list{left:12px!important;right:12px;width:auto;max-height:calc(100dvh - 300px)!important}
   .bd-list input{font-size:16px}
 }
+
+body:has(.bd-key:not([hidden])) .feedbox{display:none}
+@media (max-width:760px){.feedbox{bottom:calc(84px + env(safe-area-inset-bottom))!important}body:has(.panel:not([hidden])) .feedbox,body:has(.drawer:not([hidden])) .feedbox{display:none}}
+
+/* the two buttons are the same box as the toolbar: same height, colour and corners */
+.bd-bar .bd-seg,.bd-bar .bd-find{height:42px;box-sizing:border-box;background:var(--bg);border-radius:11px}
+.bd-bar .bd-seg{padding:4px;gap:2px}.bd-bar .bd-seg button{height:34px;border-radius:8px}

@@ -21,6 +21,18 @@ def tiles_of(blocks):
     return {(bx * 4 + i, by * 4 + j) for bx, by in blocks for i in range(4) for j in range(4)}
 
 
+def points_of(entry):
+    """every point of a catalogue entry in local metres: its own, its other towers' and its parts'"""
+    return [(entry['x'], entry['n'])] + [tuple(p[:2]) for p in entry.get('also', [])] + [tuple(p[:2]) for p in entry.get('parts', [])]
+
+
+def check_palette(old, new):
+    """a shipped tile names a look by its place in the list, so the list may only grow at its end"""
+    if list(new[:len(old)]) != list(old):
+        raise SystemExit('bake.json "looks" may only grow at its end: a look was removed, renamed or moved, which would '
+                         'give every shipped building after it its neighbour\'s colour')
+
+
 def merge_manifest(old, blocks, built):
     """the city's tile lists with the blocks' building (b, m, t) and far (l) tiles replaced by the ones just built"""
     inside = lambda t: (math.floor(t[0] / 4), math.floor(t[1] / 4)) in blocks
@@ -39,10 +51,11 @@ def main(argv):
         else: names.append(a)
     sys.argv = ['bake.py', geo, out]
     import bake, multiprocessing as mp
+    check_palette([l['name'] for l in json.load(open(os.path.join(city, 'meta.json'))).get('looks', [])], [l['name'] for l in bake.palette(bake.BAKE)])   # before any baking
     byname = {e['name']: e for e in bake.SKYLINE}
     missing = [n for n in names if n not in byname]
     if missing: raise SystemExit(f'not in the catalogue: {", ".join(missing)}')
-    blocks |= blocks_for([(byname[n]['x'], byname[n]['n']) for n in names])
+    blocks |= blocks_for([p for n in names for p in points_of(byname[n])])
     jobs = [('b', tx, ty) for tx, ty in sorted(tiles_of(blocks)) if bake.TX0 <= tx <= bake.TX1 and bake.TY0 <= ty <= bake.TY1]
     print('blocks', sorted(blocks), 'building tiles', len(jobs), flush=True)
     built = {'b': [], 'm': [], 't': [], 'l': []}; far = {b: [] for b in blocks}

@@ -53,7 +53,7 @@ export type EventKind =
   | 'transit-alert' | 'elevator-outage' | 'flight-delay' | 'marine' | 'port-call' | 'bridge'
   | 'traffic' | 'road-closure' | 'construction' | 'crash' | 'parking' | 'snow-emergency' | 'street-cleaning'
   | 'weather-alert' | 'emergency-alert' | 'flood' | 'lightning' | 'air-quality' | 'water-quality' | 'power-outage' | 'water-main'
-  | 'crime-report' | 'fire-report' | '311' | 'permit' | 'development' | 'public-meeting' | 'public-works' | 'business'
+  | 'crime-report' | 'fire-report' | 'fire' | '311' | 'permit' | 'development' | 'public-meeting' | 'public-works' | 'business'
   | 'sports' | 'concert' | 'theater' | 'festival' | 'market' | 'museum' | 'university' | 'lecture' | 'parade' | 'fireworks' | 'demonstration' | 'community' | 'film'
   | 'wildlife' | 'astronomy' | 'satellite-pass' | 'earthquake' | 'internet-outage' | 'launch' | 'news' | 'other';
 

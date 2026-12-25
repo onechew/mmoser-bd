@@ -3,7 +3,7 @@ import { toLat, toLon } from '../../shared/geo.ts';
 const real = window.fetch.bind(window);
 const cityFile = (path: string) => real('city/' + path);
 /** The always-running copy of the server (render.yaml). Until it answers, the 15 minute snapshot is shown. */
-const LIVE = ''; // set to a server's address to read live data from it
+const LIVE = 'https://mmoser-bd-live.onrender.com';
 const RealStream = window.EventSource;
 let live = false;
 window.fetch = ((input: any, init?: any) => {
@@ -49,6 +49,19 @@ function entity(o: V, now: number) {
   const p = at(o.line, d), alt = o.alt ? o.alt[0] + (o.alt[1] - o.alt[0]) * (d / L) : undefined;
   return { id: o.id, kind: o.kind, source: 'sim', label: o.label, lat: toLat(p.z), lon: toLon(p.x), heading: (p.hd + (back ? 180 : 0) + 360) % 360, speed: o.v, alt, t: now, basis: 'simulated', props: { route: o.route, color: o.color, onGround: false, vr: o.alt ? ((o.alt[1] - o.alt[0]) / L) * o.v : undefined, length: 24 } };
 }
+/** The real current weather, asked for by the page itself so it never goes stale or missing. */
+let wxNow: any = null;
+const WX: Record<number, string> = { 0: 'Clear', 1: 'Mostly clear', 2: 'Partly cloudy', 3: 'Cloudy', 45: 'Fog', 48: 'Fog', 71: 'Snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow', 85: 'Snow', 86: 'Snow', 95: 'Thunder' };
+async function fetchWx() {
+  try {
+    const c = (await (await real('https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&wind_speed_unit=ms&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m')).json()).current;
+    const code = c.weather_code, snow = (code >= 71 && code <= 77) || code === 85 || code === 86, rain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
+    const wx = snow ? 'snow' : rain ? 'rain' : code >= 95 ? 'thunder' : code === 45 || code === 48 ? 'fog' : code >= 2 ? 'cloudy' : 'clear';
+    wxNow = { key: 'weather', t: Date.now(), source: 'open-meteo', basis: 'estimated', value: { tempC: c.temperature_2m, wx, text: WX[code] ?? (rain ? 'Rain' : 'Cloudy'), cloud: c.cloud_cover / 100, precipMmH: c.precipitation, windMps: c.wind_speed_10m, windDir: c.wind_direction_10m, visibilityM: wx === 'fog' ? 1000 : 24000 } };
+  } catch { /* keep the last reading */ }
+}
+const wxReady = fetchWx(); setInterval(fetchWx, 600000);
+const withWx = (env: any[] = []) => (wxNow ? [...env.filter((e) => e.key !== 'weather'), wxNow] : env);
 function weather(now: number) {
   const today = new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' }) === '2026-12-23';
   return { key: 'weather', t: now, source: 'fixed', basis: 'simulated', value: today ? { tempC: 9, wx: 'rain', text: 'Rain', precipMmH: 0.3, cloud: 0.75, visibilityM: 18000, windMps: 3, windDir: 250 } : { wx: 'cloudy', cloud: 0.5, visibilityM: 24000, windMps: 3, windDir: 250 } };
@@ -56,7 +69,7 @@ function weather(now: number) {
 class Feed {
   onerror: (() => void) | null = null; private on: Record<string, (m: any) => void> = {}; private timer: any = 0; private dead = false;
   constructor() {
-    fixed(); transit().catch(() => {}).then(() => { if (this.dead) return; const send = (ev: string, d: any) => this.on[ev]?.({ data: JSON.stringify(d) }), all = () => { const now = Date.now(); return { now, up: fleet.map((o) => entity(o, now)) }; }; send('s', { ...all(), env: [weather(Date.now())] }); this.timer = setInterval(() => { if (!document.hidden) send('d', all()); }, 5000); });
+    fixed(); transit().catch(() => {}).then(() => { if (this.dead) return; const send = (ev: string, d: any) => this.on[ev]?.({ data: JSON.stringify(d) }), all = () => { const now = Date.now(); return { now, up: fleet.map((o) => entity(o, now)) }; }; send('s', { ...all(), env: withWx([weather(Date.now())]) }); this.timer = setInterval(() => { if (!document.hidden) send('d', all()); }, 5000); });
   }
   addEventListener(k: string, f: (m: any) => void) { this.on[k] = f; }
   close() { this.dead = true; clearInterval(this.timer); fleet.length = 0; }
@@ -69,7 +82,7 @@ class Snapshot {
     snap().then((d) => {
       if (this.dead || live) return;
       if (!d) { this.sim = new Feed(); for (const [k, f] of Object.entries(this.on)) this.sim.addEventListener(k, f); return; }
-      const send = (x: any) => this.on.s?.({ data: JSON.stringify({ ...x, now: Date.now() }) });
+      const send = async (x: any) => { await wxReady; if (!this.dead) this.on.s?.({ data: JSON.stringify({ ...x, env: withWx(x.env), now: Date.now() }) }); };
       let last = d; send(d);
       this.timer = setInterval(async () => { last = (await snap()) ?? last; send(last); }, 30000);
     });
@@ -80,7 +93,7 @@ class Snapshot {
     if (this.dead || !LIVE) return;
     const es = (this.es = new RealStream(LIVE + '/api/stream'));
     for (const k of ['s', 'd', 't']) es.addEventListener(k, (m) => {
-      if (!live) { live = true; clearInterval(this.timer); this.sim?.close(); this.sim = null; }
+      if (!live) { live = true; document.documentElement.classList.add('islive'); clearInterval(this.timer); this.sim?.close(); this.sim = null; }
       this.on[k]?.(m);
     });
     es.onerror = () => { if (es.readyState === 2) setTimeout(() => this.connect(), 15000); };

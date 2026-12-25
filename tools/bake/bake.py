@@ -481,7 +481,7 @@ LOOK_FINISH = {p['id']: p['finish'] for p in palette(BAKE)}
 SKYLINE = load_catalogue(os.path.join(CITY_DIR, 'bake', 'skyline.json'), LOOKS, {m['name'] for m, _, _ in LM_MODELS}, fwd, draft=os.environ.get('SKYLINE_DRAFT') == '1')
 MATCH = Matcher(SKYLINE, list(bg), within=LIMIT)
 log('named buildings', len(SKYLINE), 'matched', len(MATCH.of))
-def look_of(lid): return (look_style(LOOK_FINISH[lid]), lid)
+def look_of(lid, base): return (look_style(LOOK_FINISH[lid], base), lid)   # a look sets colour and finish, not use
 def landmark(nm):
     for rx, sty, tint in LANDMARKS:
         if rx.search(nm or ''): return sty, tint
@@ -621,7 +621,7 @@ def building_tile(tx, ty):
             else: h = 8.0
         h = float(np.clip(h, 2.6, 700)); r = rnd01(x, n)
         lm = landmark(nm)
-        if entry and entry['look_id']: lm = look_of(entry['look_id'])
+        lid = entry['look_id'] if entry else None
         if PART_TREE is not None:
             mine = OWNED.get(k, []) if not kept else []
             lv = [(PARTS[j][0], *(part_levels(PARTS[j][1]) or (0.0, None))) for j in mine]
@@ -632,7 +632,7 @@ def building_tile(tx, ty):
                 if h_fix and top_: lv = [(pg, b0, h_fix if t0 == top_ else t0) for pg, b0, t0 in lv]   # its tallest part
                 for j, (pg, b0, t0) in zip(mine, lv):
                     tg = PARTS[j][1]; sty_n, tint = part_material(tg) or (sty_b, tint_b); rs_ = tg.get('roof:shape', 'flat')
-                    if entry and entry['look_id']: sty_n, tint = look_of(MATCH.part(entry, pg) or entry['look_id'])   # a named building's look covers its parts
+                    if lid: sty_n, tint = look_of(MATCH.part(entry, pg) or lid, sty_n)   # a named building's look covers its parts
                     for pp in polys(pg):
                         v, t = part_solid(pp, z0 + b0, z0 + t0, rs_, parse_num(tg.get('roof:height')), floor=b0 > 1)
                         B.add(v, z0, STY[sty_n], r, t, z0 + t0, ox, on, tint)
@@ -642,6 +642,7 @@ def building_tile(tx, ty):
         for p in polys(g):
             c = shapely.get_coordinates(p); z0 = float(height(c[:, 0], c[:, 1]).min()); area = p.area
             sty_name, tint = lm if lm else (style(hood, h, area, bcls, sub or '', r), 0)
+            if lid: sty_name, tint = look_of(lid, sty_name)
             sty = STY[sty_name]; o = obb(p)
             if o is None: continue
             rec(*p.bounds, z0, z0 + h, nm)

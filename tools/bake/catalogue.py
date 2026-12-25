@@ -39,9 +39,9 @@ def load_catalogue(src, looks, models, fwd, draft=False):
     return out
 
 
-def look_style(finish):
-    """The style a building with a look is drawn in: its night lights and windows follow the style."""
-    return 'glass' if finish == 'glass' else 'modern'
+def look_style(finish, base):
+    """The style a building with a look is drawn in: its own (its night lights follow its use), unless the look is glazed."""
+    return 'glass' if finish == 'glass' else base
 
 
 def piece_tint(tint, looks):

@@ -19,6 +19,16 @@ def test_merge_keeps_outside_and_replaces_inside():
     assert sorted(map(tuple, got['m'])) == [(2, 2), (5, 5)] and sorted(map(tuple, got['t'])) == [(8, 8)]
     assert sorted(map(tuple, got['l'])) == [(0, 0), (1, 0)] and got['g'] == old['g'] and got['f'] == old['f']
 
+def test_a_palette_only_grows_at_its_end():
+    R.check_palette(['a', 'b'], ['a', 'b', 'c'])
+    for new in (['a', 'c', 'b'], ['b', 'c'], ['a']):
+        try: R.check_palette(['a', 'b'], new); assert False, new
+        except SystemExit as e: assert 'look' in str(e)
+
+def test_an_entry_rebakes_the_blocks_of_all_its_points():
+    e = {'x': 100.0, 'n': 100.0, 'also': [(4100.0, 100.0)], 'parts': [(100.0, -3900.0, 40)]}
+    assert R.blocks_for(R.points_of(e)) == {(0, 0), (1, 0), (0, -1)}
+
 if __name__ == '__main__':
     fails = 0
     for k, f in list(globals().items()):

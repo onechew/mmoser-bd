@@ -1385,7 +1385,7 @@
   "name": "Toronto Pearson Control Tower",
   "lat": 43.67524,
   "lon": -79.62929,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "airport landmark tower",
   "height_m": 65.5,
   "shape": "slender shaft with a wider flared glass cab",
@@ -1395,13 +1395,15 @@
    "https://upload.wikimedia.org/wikipedia/commons/5/56/T1_%287854214172%29.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "control-tower-concrete",
+  "verdict_why": "only its base is drawn; the shaft and cab are added"
  },
  {
   "name": "Port Credit Lighthouse",
   "lat": 43.55032,
   "lon": -79.58685,
-  "verdict": "tbd",
+  "verdict": "reshape",
   "why": "Port Credit's emblem",
   "height_m": 20,
   "shape": "tapering octagonal white tower with lantern",
@@ -1411,13 +1413,15 @@
    "https://upload.wikimedia.org/wikipedia/commons/f/fd/Port_Credit_lighthouse.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "lighthouse-white",
+  "verdict_why": "drawn as a small house; hand-built tower and lantern"
  },
  {
   "name": "One Park Tower",
   "lat": 43.58837,
   "lon": -79.64788,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "neo-Gothic spiky crown in Mississauga",
   "height_m": 142,
   "shape": "setback tower with pinnacled Gothic crown",
@@ -1427,13 +1431,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/c/cf/Living_Arts_Centre_2022.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "one-park-tower"
  },
  {
   "name": "Hazel McCallion Central Library",
   "lat": 43.58758,
   "lon": -79.64348,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "central library on the civic square",
   "height_m": 25,
   "shape": "drum, wings, glass pyramid skylights",
@@ -1443,13 +1448,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/0/08/MississaugaCentralLibraryandcivicplaza.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "mississauga-library"
  },
  {
   "name": "Scarborough Civic Centre",
   "lat": 43.773,
   "lon": -79.25768,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Raymond Moriyama's 1973 city hall, Scarborough's best-known building",
   "height_m": 26,
   "shape": "two curved white wings rising in sloped sail walls to a central glass atrium",
@@ -1461,13 +1467,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/e/e5/Scarborough_Civic_Centre.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "scarborough-civic-white"
  },
  {
   "name": "North York Civic Centre",
   "lat": 43.76724,
   "lon": -79.41461,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "former North York city hall on Mel Lastman Square",
   "height_m": 25,
   "shape": "long low block, front a raked sloping glass wall, tan masonry penthouse",
@@ -1479,13 +1486,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/5/58/North_York_Civic_Centre.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "north-york-civic"
  },
  {
   "name": "CG Tower",
   "lat": 43.79544,
   "lon": -79.52206,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "tallest in Vaughan; the only dark brick tower in VMC",
   "height_m": 189.8,
   "shape": "stack of offset cantilevered blocks, stepped silhouette, rooftop crown frame; missing from OSM",
@@ -1497,13 +1505,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/e/e7/Vaughan_Metropolitan_Centre%2C_August_7_2025_%2808%29.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "cg-tower-brick"
  },
  {
   "name": "Festival Tower A",
   "lat": 43.7918,
   "lon": -79.53273,
-  "verdict": "tbd",
+  "verdict": "reshape",
   "why": "signature wavy pixelated towers of the VMC skyline",
   "height_m": 187.6,
   "shape": "balcony slabs undulate floor by floor, dark glass cracks, stepped top",
@@ -1515,13 +1524,15 @@
    "https://upload.wikimedia.org/wikipedia/commons/9/99/Vaughan_Metropolitan_Centre_from_Highway_407%2C_May_11_2025_%2802%29.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "festival-white-bands",
+  "verdict_why": "not in the map data; hand-built rippling slab"
  },
  {
   "name": "Hullmark Centre",
   "lat": 43.76133,
   "lon": -79.40978,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "tallest at Yonge and Sheppard",
   "height_m": 169.6,
   "shape": "two towers on podium, curved glass drum on the corner, crown fin",
@@ -1532,13 +1543,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/4/41/Yonge-Sheppard_Intersection_South-East_Corner%2C_November_28_2026.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "hullmark-blue-grey"
  },
  {
   "name": "Aga Khan Museum",
   "lat": 43.72528,
   "lon": -79.33197,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Fumihiko Maki museum by the DVP",
   "height_m": 20,
   "shape": "low angular block, tilted folded parapets",
@@ -1550,13 +1562,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/e/ee/Aga_Khan_Museum_in_Toronto_-_Front_entrance_floodlit.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "aga-khan-granite"
  },
  {
   "name": "Ismaili Centre Toronto",
   "lat": 43.72382,
   "lon": -79.33335,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "crystalline glass dome seen from the DVP",
   "height_m": 25,
   "shape": "low curved white base under a faceted pyramidal glass roof",
@@ -1567,13 +1580,15 @@
    "https://upload.wikimedia.org/wikipedia/commons/a/a6/Ismaili_Centre%2C_Toronto_at_night.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "ismaili-limestone",
+  "verdict_why": "its glass pyramid roof is added"
  },
  {
   "name": "Vaughan Metropolitan Centre station",
   "lat": 43.79421,
   "lon": -79.52746,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Grimshaw flying-saucer subway entrance",
   "height_m": 12,
   "shape": "low oval pavilion with domed overhanging lens roof",
@@ -1584,13 +1599,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/d/dc/Vaughan_Metropolitan_Centre_Station_Exterior_2022.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "vmc-station-silver"
  },
  {
   "name": "Emerald Park",
   "lat": 43.76025,
   "lon": -79.4113,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "two emerald-green glass towers at Yonge and Sheppard",
   "height_m": 141.6,
   "shape": "top floors flare outward, tulip crown",
@@ -1602,13 +1618,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/f/f9/25_Sheppard_Avenue_West_in_Toronto%2C_November_28_2026.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "emerald-park"
  },
  {
   "name": "Transit City 3",
   "lat": 43.79763,
   "lon": -79.52798,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "tallest Transit City tower beside VMC station",
   "height_m": 179.8,
   "shape": "slab with glass corner notch and glazed crown",
@@ -1619,13 +1636,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/1/1d/Vaughan_Metropolitan_Centre_Skyline%2C_August_7_2025.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "transit-city"
  },
  {
   "name": "Consilium Place",
   "lat": 43.77785,
   "lon": -79.25253,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "mirrored-glass office towers by the 401",
   "height_m": 90,
   "shape": "chamfered stepped corners, stepped pyramidal crown, sawtooth facets",
@@ -1636,13 +1654,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/d/d8/Scarborough_City_Centre%2C_Jan_2017.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "consilium-mirror"
  },
  {
   "name": "Markham Civic Centre",
   "lat": 43.8564,
   "lon": -79.33704,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Arthur Erickson civic centre on a pond",
   "height_m": 20,
   "shape": "stepped terraced wing ending in a round drum with cupola",
@@ -1653,13 +1672,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/3/36/Markham_Civic_Centre-Markham-Ontario-20200806.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "markham-civic"
  },
  {
   "name": "David Dunlap Observatory",
   "lat": 43.86236,
   "lon": -79.42231,
-  "verdict": "tbd",
+  "verdict": "reshape",
   "why": "big white telescope dome in Richmond Hill",
   "height_m": 22,
   "shape": "cylindrical drum under a hemispherical dome",
@@ -1670,13 +1690,15 @@
    "https://upload.wikimedia.org/wikipedia/commons/1/17/Richmond_Hill_David_Dunlap_Observatory_2023.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "observatory-white",
+  "verdict_why": "drawn as a low box; hand-built drum and dome"
  },
  {
   "name": "Transit City 1",
   "lat": 43.79749,
   "lon": -79.52914,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "original VMC tower trio",
   "height_m": 176.5,
   "shape": "plain slab",
@@ -1686,13 +1708,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/3/35/Transit_City_Condominiums_1.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "transit-city"
  },
  {
   "name": "Transit City 2",
   "lat": 43.79658,
   "lon": -79.52922,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "original VMC tower trio",
   "height_m": 177,
   "shape": "plain slab",
@@ -1702,13 +1725,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/e/ea/Transit_City_Condominiums_2.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "transit-city"
  },
  {
   "name": "Vaughan City Hall",
   "lat": 43.85561,
   "lon": -79.50757,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "KPMB city hall, clock tower is Vaughan's logo",
   "height_m": 39.6,
   "shape": "low blocks plus a tall thin clock tower",
@@ -1719,13 +1743,15 @@
    "https://upload.wikimedia.org/wikipedia/commons/f/fa/VaughanCityHall18.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "vaughan-hall",
+  "verdict_why": "its clock tower is added"
  },
  {
   "name": "Nestle Canada Building",
   "lat": 43.76082,
   "lon": -79.41216,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "faceted blue mirror tower at Yonge and Sheppard",
   "height_m": 108,
   "shape": "crystalline facets, peaked saw-cut glass crown",
@@ -1735,13 +1761,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/1/13/Nestle-building-canada.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "nestle-blue-mirror"
  },
  {
   "name": "Meridian Arts Centre",
   "lat": 43.76603,
   "lon": -79.41441,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Zeidler performing arts centre on Yonge",
   "height_m": 35,
   "shape": "wave-curved glass lobby roof, slab fly tower",
@@ -1751,13 +1778,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/b/bd/Toronto_Centre_for_the_Arts_front.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "meridian-precast"
  },
  {
   "name": "Shangri-La Toronto",
   "lat": 43.64907,
   "lon": -79.38622,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "slender glass hotel tower on University Ave",
   "height_m": 214,
   "shape": "slab with stepped top",
@@ -1767,13 +1795,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/0/0b/Shangri-La_Toronto_2023.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "shangri-la-silver"
  },
  {
   "name": "Osgoode Hall",
   "lat": 43.65222,
   "lon": -79.38556,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Palladian law courts behind the cow gates on Queen St",
   "height_m": 18,
   "shape": "pedimented portico and pavilions",
@@ -1783,13 +1812,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/9/98/1OsgoodeHallToronto.jpg"
   ],
   "refs": [],
-  "batch": 4
+  "batch": 4,
+  "look": "osgoode-stone"
  },
  {
   "name": "Ritz-Carlton Toronto",
   "lat": 43.64541,
   "lon": -79.38711,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "luxury hotel tower",
   "height_m": 209.5,
   "shape": "slab with stepped setbacks",
@@ -1799,13 +1829,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/0/00/Ritz_Carlton_Toronto_far.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "ritz-carlton-glass"
  },
  {
   "name": "Queen's Quay Terminal",
   "lat": 43.63855,
   "lon": -79.38051,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "1927 warehouse on the waterfront",
   "height_m": 43,
   "shape": "long block with central tower",
@@ -1815,13 +1846,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/3/31/Queen%27s_Quay_Terminal.JPG"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "queens-quay-terminal"
  },
  {
   "name": "Festival Tower (TIFF Bell Lightbox)",
   "lat": 43.64681,
   "lon": -79.39027,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "home of TIFF",
   "height_m": 156.7,
   "shape": "slab on stepped podium",
@@ -1831,13 +1863,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/7/72/TIFF_Lightbox_2026.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "tiff-festival-tower"
  },
  {
   "name": "The Omni King Edward Hotel",
   "lat": 43.6492,
   "lon": -79.37601,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "oldest grand hotel",
   "height_m": 58,
   "shape": "U-shaped block",
@@ -1846,13 +1879,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/1/1a/King_Edward_Hotel_2025.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "king-edward-brick"
  },
  {
   "name": "Hudson's Bay Queen Street",
   "lat": 43.65179,
   "lon": -79.38037,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "historic Simpson's store at Queen and Yonge",
   "height_m": 40,
   "shape": "full-block box",
@@ -1862,13 +1896,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/7/7e/Hudson%27s_Bay_Queen_Street_2021.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "hudsons-bay-sandstone"
  },
  {
   "name": "Four Seasons Toronto",
   "lat": 43.6719,
   "lon": -79.38992,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Yorkville hotel tower",
   "height_m": 204,
   "shape": "plain slab",
@@ -1878,13 +1913,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/1/15/New_Four_Seasons_Yorkville.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "four-seasons-glass"
  },
  {
   "name": "299 Queen Street West",
   "lat": 43.64942,
   "lon": -79.3906,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "former MuchMusic and CityTV building",
   "height_m": 22,
   "shape": "plain corner block",
@@ -1894,13 +1930,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/c/c2/299_Queen_Street_West_2022.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "terracotta-299-queen"
  },
  {
   "name": "Enercare Centre",
   "lat": 43.6353,
   "lon": -79.41332,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Exhibition Place convention halls",
   "height_m": 25,
   "shape": "long low halls with curved roofs and glass cylinders",
@@ -1910,13 +1947,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/f/f6/EnercareCentre.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "enercare-white"
  },
  {
   "name": "Gladstone Hotel",
   "lat": 43.64281,
   "lon": -79.42695,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "oldest operating hotel, West Queen West",
   "height_m": 20,
   "shape": "corner block with pyramidal-roofed tower",
@@ -1926,13 +1964,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/e/e9/Gladstone_Hotel%2C_Queen_Street_West.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "gladstone-brick"
  },
  {
   "name": "Daniels Building",
   "lat": 43.65966,
   "lon": -79.40072,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Gothic college in Spadina Crescent",
   "height_m": 30,
   "shape": "central tower and spire, modern north addition",
@@ -1942,13 +1981,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/a/a7/1_Spadina_Crescent.JPG"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "daniels-stone"
  },
  {
   "name": "Royal Conservatory of Music",
   "lat": 43.66781,
   "lon": -79.39622,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "McMaster Hall and TELUS Centre",
   "height_m": 25,
   "shape": "Romanesque hall plus modern glass block",
@@ -1958,13 +1998,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/1/1e/TheRoyalConservatory2.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "conservatory-brick"
  },
  {
   "name": "Masonic Temple",
   "lat": 43.67307,
   "lon": -79.38828,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "concert and TV venue at Yonge and Davenport",
   "height_m": 20,
   "shape": "plain box",
@@ -1973,13 +2014,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/e/ec/Masonic_Temple_in_Toronto%2C_February_13_2026.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "masonic-temple"
  },
  {
   "name": "Don Jail",
   "lat": 43.66601,
   "lon": -79.35418,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "1864 Italianate jail",
   "height_m": 20,
   "shape": "symmetric block with rusticated pavilion",
@@ -1989,13 +2031,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/d/d1/Don_Jail_Exterior_2025.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "don-jail-stone"
  },
  {
   "name": "MaRS Discovery District",
   "lat": 43.6597,
   "lon": -79.3889,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "innovation hub at College and University",
   "height_m": 80,
   "shape": "heritage block with cupola, glass towers behind",
@@ -2005,13 +2048,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/c/ce/MaRS_Toronto_2023_jeh.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "mars-brick"
  },
  {
   "name": "Bergeron Centre for Engineering Excellence",
   "lat": 43.77216,
   "lon": -79.50653,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "York U building with pixelated triangle skin",
   "height_m": 20,
   "shape": "rounded pebble mass, wavy cantilevered bottom edge",
@@ -2021,13 +2065,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/1/14/BergeronCentreForEngineeringExcellence.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "bergeron-silver"
  },
  {
   "name": "Pioneer Village station",
   "lat": 43.77683,
   "lon": -79.50917,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Will Alsop TTC station with giant letters",
   "height_m": 13,
   "shape": "squat drum of leaning panels, cantilevered canopy",
@@ -2037,13 +2082,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/7/74/Pioneer_Village_TTC_Station_South_Entrance%2C_May_9_2026_%2802%29.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "pioneer-village-corten"
  },
  {
   "name": "Festival Tower C",
   "lat": 43.79207,
   "lon": -79.53173,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Festival Condos rippling facade",
   "height_m": 177.6,
   "shape": "undulating balcony slabs, stepped top",
@@ -2053,13 +2099,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/4/40/Festival_Tower_C.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "festival-white-bands"
  },
  {
   "name": "Pacific Mall",
   "lat": 43.8262,
   "lon": -79.3063,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "North America's largest Asian mall",
   "height_m": 15,
   "shape": "low box, glazed gable entrance",
@@ -2069,13 +2116,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/d/dc/Pacific_Mall.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "pacific-mall-brick"
  },
  {
   "name": "Scarborough Town Centre",
   "lat": 43.776,
   "lon": -79.2577,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Scarborough's main mall",
   "height_m": 40,
   "shape": "huge low box, white lattice spire at entrance",
@@ -2085,13 +2133,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Scarborough_Town_Centre_Front.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "scarborough-town-centre"
  },
  {
   "name": "KPMG Tower (VMC)",
   "lat": 43.79475,
   "lon": -79.52908,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "first VMC office tower",
   "height_m": 64,
   "shape": "near plain box",
@@ -2101,13 +2150,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/f/f6/VMC_KPMG_building_2018.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "kpmg-green-glass"
  },
  {
   "name": "Transit City 5",
   "lat": 43.79771,
   "lon": -79.52583,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "newest Transit City tower",
   "height_m": 174.3,
   "shape": "slab with white frame grid",
@@ -2117,13 +2167,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/5/55/Vaughan_Transit_City_Condo.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "transit-city-5"
  },
  {
   "name": "Yonge Sheppard Centre",
   "lat": 43.76202,
   "lon": -79.41039,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "black banded office tower at Yonge and Sheppard",
   "height_m": 80,
   "shape": "plain box",
@@ -2133,13 +2184,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/8/8a/Yonge_Sheppard_Centre.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "yonge-sheppard-black"
  },
  {
   "name": "Vari Hall",
   "lat": 43.77267,
   "lon": -79.50335,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "York University rotunda",
   "height_m": 18,
   "shape": "round drum with green conical roof",
@@ -2149,13 +2201,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/2/23/Vari_Hall.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "vari-hall-brick"
  },
  {
   "name": "Sheridan College Hazel McCallion Campus",
   "lat": 43.59111,
   "lon": -79.64703,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "modern college campus by Square One",
   "height_m": 20,
   "shape": "low glass blocks with vertical fins and a cantilevered box",
@@ -2165,13 +2218,14 @@
    "https://upload.wikimedia.org/wikipedia/commons/f/f8/Sheridan_College_-_Mississauga_-_20250615.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "sheridan-glass"
  },
  {
   "name": "Living Arts Centre",
   "lat": 43.58957,
   "lon": -79.64605,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "Mississauga's performing arts venue on the civic square",
   "height_m": 25,
   "shape": "curved drum hall roof joined to a stepped wing with glazed foyer",
@@ -2181,12 +2235,13 @@
    "https://upload.wikimedia.org/wikipedia/commons/0/01/Living_Arts_Centre_and_other_skyscrapers.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "living-arts-centre"
  },
  {
   "name": "Humber Bay Arch Bridge",
-  "lat": 43.6319,
-  "lon": -79.47125,
+  "lat": 43.63184,
+  "lon": -79.471295,
   "verdict": "reshape",
   "why": "white pedestrian arch bridge at the mouth of the Humber; a bridge, so it needs a hand-built model",
   "height_m": 21.3,
@@ -2198,13 +2253,15 @@
    "https://upload.wikimedia.org/wikipedia/commons/b/bf/Humber_Bay_Arch_Bridge2.JPG"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "humber-arch-white",
+  "verdict_why": "its deck is drawn; the two arches are added over it"
  },
  {
   "name": "Brampton City Hall",
   "lat": 43.68497,
   "lon": -79.75962,
-  "verdict": "tbd",
+  "verdict": "look",
   "why": "downtown Brampton's civic landmark with its bell tower",
   "height_m": 30,
   "shape": "red-brick block with tall clock and bell tower, pyramidal spire, glazed rotunda entrance",
@@ -2214,6 +2271,7 @@
    "https://upload.wikimedia.org/wikipedia/commons/1/1a/Brampton_ON_City-Hall_2024-03-25.jpg"
   ],
   "refs": [],
-  "batch": 5
+  "batch": 5,
+  "look": "brampton-city-hall"
  }
 ]
