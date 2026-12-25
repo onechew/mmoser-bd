@@ -9,8 +9,8 @@
 .bd-panel{position:fixed;right:12px;bottom:12px;width:min(264px,calc(100vw - 24px));max-height:40vh;overflow:auto;scrollbar-width:none;z-index:6;background:#15171cf2;color:#ece9e2;border-radius:8px;padding:10px 12px;font:12px/1.4 'Instrument Sans Variable',system-ui,sans-serif}
 .bd-panel::-webkit-scrollbar{display:none}
 .bd-panel h2{margin:0;font-size:14px;padding-right:52px}.bd-panel small{opacity:.65}
-.bd-tag{color:#ff9d45;margin:8px 0}
-.bd-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.bd-row em{font-style:normal;opacity:.65;flex:none}.bd-row.mm{color:#ff9d45}
+.bd-tag{color:#f2eee5;margin:8px 0}
+.bd-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.bd-row em{font-style:normal;opacity:.65;flex:none}.bd-row.mm{color:#f2eee5}
 .bd-x,.bd-full{background:#2a2d35;color:#ece9e2;border:0;border-radius:4px;padding:4px 9px;font:12px 'Instrument Sans Variable',system-ui,sans-serif;cursor:pointer}
 .bd-x{position:absolute;right:10px;top:10px}
 .bd-full{position:fixed;right:12px;top:70px;z-index:5}
@@ -27,7 +27,7 @@ html.embed .mast h1,html.embed .made{display:none}
 .bd-list input{background:#2a2d35;border:0;border-radius:6px;color:inherit;font:inherit;padding:8px 10px}
 .bd-rows{overflow:auto;scrollbar-width:none}.bd-rows::-webkit-scrollbar{display:none}
 .bd-rows button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:7px 8px;cursor:pointer}
-.bd-rows button:hover{background:#2a2d35}.bd-rows em{font-style:normal;opacity:.65;flex:none}.bd-rows .mm{color:#ff9d45}
+.bd-rows button:hover{background:#2a2d35}.bd-rows em{font-style:normal;opacity:.65;flex:none}.bd-rows .mm{color:#f2eee5}
 html.embed .mast{padding-top:0}
 html.embed .bd-bar{top:76px}
 html.embed .bd-list{top:120px}
@@ -76,14 +76,23 @@ body:has(.bd-list:not([hidden])) .bd-key{display:none}
 /* no running count along the bottom */
 .status{display:none!important}
 .bd-tag.gn,.bd-row.gn,.bd-rows .gn{color:#ff6a5c}
-.bd-tag.office,.bd-row.office,.bd-rows .office{color:#ff9d45}
+.bd-tag.office,.bd-row.office,.bd-rows .office{color:#f2eee5}
 .bd-seg button.bd-i{min-width:28px;padding-left:9px;padding-right:9px;font-style:italic;font-family:Georgia,serif}.bd-seg button.bd-i[hidden]{display:none}
 @media (min-width:761px){.feedbox{bottom:34px!important;padding-bottom:0!important;margin-bottom:0!important}.feedbox>:last-child{margin-bottom:0!important;padding-bottom:0!important}}
 
 /* the chosen button has a fill */
-.bd-bar .bd-seg button.on{background:#f26a21!important;opacity:1;color:#fff!important;text-shadow:none}
+.bd-bar .bd-seg button.on{background:#f2eee5!important;opacity:1;color:#15171c!important;text-shadow:none}
 .bd-seg button.bd-i{display:grid;place-items:center;font-style:normal}.bd-seg button.bd-i[hidden]{display:none}
 .bd-seg button.bd-i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 /* inside the dashboard everything starts under the M of the header */
 html.embed .mast,html.embed .feedbox{left:16px!important}
 .bd-seg button.bd-i{width:34px;padding:0}
+
+/* the searched building */
+.bd-pin{position:fixed;left:0;top:0;z-index:4;pointer-events:none}
+.bd-pin[hidden]{display:none}
+.bd-pin b{position:absolute;left:0;bottom:16px;transform:translateX(-50%);white-space:nowrap;background:#f2eee5;color:#15171c;border-radius:8px;padding:6px 10px;font:600 13px 'Instrument Sans Variable',system-ui,sans-serif;animation:bd-bob 1.2s ease-in-out infinite}
+.bd-pin i,.bd-pin i:after{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#f2eee5}
+.bd-pin i:after{content:'';left:0;top:0;animation:bd-ring 1.4s ease-out infinite}
+@keyframes bd-ring{to{transform:scale(4.5);opacity:0}}
+@keyframes bd-bob{50%{margin-bottom:8px}}
