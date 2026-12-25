@@ -6,11 +6,21 @@ const secret = (() => { try { return JSON.parse(sessionStorage.getItem('bd-map')
 const list: unknown = secret?.list ?? [], dom: unknown = secret?.dom ?? {};
 import { TARGETS, USE } from './use.ts';
 import './bd.css';
-type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; t: [string, string | null][] };
+type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; g?: string; t: [string, string | null][] };
 if (window.top !== window) document.documentElement.classList.add('embed');
 // the map is only reached through the password page
 if (window.top === window && !secret) location.replace('../');
+const HOME = '#e5484d', MM = '#f07b12', GN = '#f5c518';
+const home = (b: B) => b.m?.[1] === 'M Moser';
+const floorOrder = (f: string) => (/^floor/i.test(f) ? Number(/\d+/.exec(f)?.[0] ?? 800) : 900);
 const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+/** Companies with a known floor first (low to high), then the rest under one note. */
+function companies(b: B) {
+  const known = b.t.filter(([, f]) => f).sort((x, y) => floorOrder(x[1]!) - floorOrder(y[1]!)), rest = b.t.filter(([, f]) => !f);
+  const row = ([c, f]: [string, string | null]) => { const r = el('div', 'bd-row' + (b.m && c.startsWith(b.m[1]) ? (home(b) ? ' office' : ' mm') : b.g && c.startsWith(b.g) ? ' gn' : '')); r.append(el('span', '', c)); if (f) r.append(el('em', '', f)); return r; };
+  return [...known.map(row), ...(rest.length ? [el('p', 'bd-nof', 'Floor not public'), ...rest.map(row)] : [])];
+}
+const tags = (b: B) => [...(b.m ? [el('p', home(b) ? 'bd-tag office' : 'bd-tag', b.m[1] === 'M Moser' ? 'M Moser Toronto office' : (b.m[0] === 'built' ? 'M Moser project: ' : 'M Moser client: ') + b.m[1])] : []), ...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + b.g)] : [])];
 export function mountBD(en: any) {
   const panel = el('aside', 'bd-panel');
   panel.hidden = true; document.body.append(panel);
@@ -19,19 +29,19 @@ export function mountBD(en: any) {
     if (open === b.id) { open = null; panel.hidden = true; return; }
     open = b.id; panel.hidden = false;
     const x = el('button', 'bd-x', 'Close'); x.onclick = () => { open = null; panel.hidden = true; };
-    const rows = b.t.map(([c, f]) => { const r = el('div', 'bd-row' + (b.m && c.startsWith(b.m[1]) ? ' mm' : '')); r.append(el('span', '', c)); if (f) r.append(el('em', '', f)); return r; });
-    panel.replaceChildren(x, el('h2', '', b.n), el('small', '', b.a === b.n ? '' : b.a), ...(b.m ? [el('p', 'bd-tag', (b.m[0] === 'built' ? 'M Moser project: ' : 'M Moser client: ') + b.m[1])] : []), ...rows);
+    panel.replaceChildren(x, el('h2', '', b.n), el('small', '', b.a === b.n ? '' : b.a), ...tags(b), ...companies(b));
   };
-  const KIND: Record<string, [string, string]> = { '#2f5d9e': ['#3f7fd6', 'Finance'], '#0f7b7b': ['#12a39a', 'Professional services'], '#7b4fa3': ['#9a5fd0', 'Tech'], '#6b7a2b': ['#96ab33', 'Real estate'], '#b0306a': ['#d6488c', 'Design'], '#c2571a': ['#c9504a', 'Media'], '#85847e': ['#aab6c8', 'Other office'] };
-  const used = new Map<string, string>([['#e5484d', 'M Moser']]);
+  const KIND: Record<string, [string, string]> = { '#2f5d9e': ['#3f7fd6', 'Finance'], '#0f7b7b': ['#12a39a', 'Professional services'], '#7b4fa3': ['#9a5fd0', 'Tech'], '#6b7a2b': ['#96ab33', 'Real estate'], '#b0306a': ['#d6488c', 'Design'], '#c2571a': ['#a8764f', 'Media'], '#85847e': ['#aab6c8', 'Other office'] };
+  const used = new Map<string, string>([[HOME, 'M Moser office'], [MM, 'M Moser client'], [GN, 'Gensler']]);
   (list as unknown as B[]).forEach((b, i) => {
     const d = (dom as Record<string, string | null>)[b.id] ?? null, k = d ? KIND[d] : undefined;
-    const c = b.m ? '#e5484d' : k?.[0];
+    const c = b.m ? (home(b) ? HOME : MM) : b.g ? GN : k?.[0];
     if (i >= 70 || !c) return;
-    if (!b.m && k) used.set(k[0], k[1]);
+    if (!b.m && !b.g && k) used.set(k[0], k[1]);
     TARGETS.push([toX(b.lng), toZ(b.lat), i]); USE.uUseC.value[i].set(c);
   });
-  const key = el('div', 'bd-key'); key.hidden = true; used.forEach((name, c) => { const r = el('span', ''); const dot = el('i', ''); dot.style.background = c; r.append(dot, document.createTextNode(name)); key.append(r); }); document.body.append(key);
+  const key = el('div', 'bd-key'); key.hidden = true; document.body.append(key);
+  used.forEach((name, c) => { const r = el('span', ''), dot = el('i', ''); dot.style.background = c; r.append(dot, document.createTextNode(name)); key.append(r); });
   const bar = el('div', 'bd-bar'), seg = el('div', 'bd-seg'), norm = el('button', 'on', 'Normal'), use = el('button', '', 'By use'), find = el('button', 'bd-find', 'Buildings');
   const shut = () => { open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); };
   const mode = (on: boolean) => { shut(); key.hidden = !on; USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
@@ -47,8 +57,8 @@ export function mountBD(en: any) {
   const drawer = el('aside', 'bd-list'), q = document.createElement('input'), rows = el('div', 'bd-rows'); drawer.hidden = true; q.placeholder = 'Search building or company'; drawer.append(q, rows); document.body.append(drawer);
   const fill = () => {
     const t = q.value.trim().toLowerCase();
-    const hit = (list as unknown as B[]).filter((b) => !t || (b.n + ' ' + b.a + ' ' + b.t.map((x) => x[0]).join(' ') + ' ' + (b.m?.[1] ?? '')).toLowerCase().includes(t)).sort((a, b) => Number(!!b.m) - Number(!!a.m));
-    rows.replaceChildren(...hit.map((b) => { const r = el('button', b.m ? 'mm' : ''); r.append(el('span', '', b.n), el('em', '', b.m ? b.m[1] : String(b.t.length))); r.onclick = () => { drawer.hidden = true; open = null; show(b); en.rig.flyTo({ x: toX(b.lng), z: toZ(b.lat), dist: 800 }); }; return r; }));
+    const hit = (list as unknown as B[]).filter((b) => !t || (b.n + ' ' + b.a + ' ' + b.t.map((x) => x[0]).join(' ') + ' ' + (b.m?.[1] ?? '') + (b.g ? ' Gensler' : '')).toLowerCase().includes(t)).sort((a, b) => Number(!!b.m) - Number(!!a.m));
+    rows.replaceChildren(...hit.map((b) => { const r = el('button', b.m ? (home(b) ? 'office' : 'mm') : b.g ? 'gn' : ''); r.append(el('span', '', b.n), el('em', '', b.m ? b.m[1] : b.g ?? String(b.t.length))); r.onclick = () => { drawer.hidden = true; open = null; show(b); en.rig.flyTo({ x: toX(b.lng), z: toZ(b.lat), dist: 800 }); }; return r; }));
   };
   let down: [number, number] = [0, 0];
   addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
@@ -59,8 +69,7 @@ export function mountBD(en: any) {
     const app = (window as any).lb?.app, s = app?.sel, card = document.querySelector('.panel') as HTMLElement | null;
     if (!card || card.hidden || !s || s.t === 'entity' || s.x === undefined || card.querySelector('.bd-add')) return;
     const b = near(s.x, s.z); if (!b) return;
-    const box = el('div', 'bd-add'); if (b.m) box.append(el('p', 'bd-tag', (b.m[0] === 'built' ? 'M Moser project: ' : 'M Moser client: ') + b.m[1]));
-    box.append(el('h3', '', 'Companies'), ...b.t.map(([c, f]) => { const r = el('div', 'bd-row' + (b.m && c.startsWith(b.m[1]) ? ' mm' : '')); r.append(el('span', '', c)); if (f) r.append(el('em', '', f)); return r; }));
+    const box = el('div', 'bd-add'); box.append(...tags(b), el('h3', '', 'Companies'), ...companies(b));
     const head = card.firstElementChild; if (head) head.after(box); else card.append(box);
   };
   new MutationObserver(extend).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
