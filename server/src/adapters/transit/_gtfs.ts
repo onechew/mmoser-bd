@@ -80,7 +80,8 @@ export function stopNames(stopsTxt: string): Record<string, string> {
 }
 /** Route names, trip destinations and stop names from one GTFS zip. */
 export function gtfsNames(zip: Buffer): { routes: Record<string, GtfsRoute>; heads: Record<string, Headsign>; stops: Record<string, StopPlace> } {
-  const f = unzip(zip, ['trips.txt', 'stops.txt']);
+  // trips.txt is by far the largest file; a small server leaves it out and goes without destination names
+  const f = unzip(zip, process.env.GTFS_HEADSIGNS === '0' ? ['stops.txt'] : ['trips.txt', 'stops.txt']);
   return { routes: gtfsRoutes(zip), heads: headsigns(f['trips.txt'] ?? ''), stops: stopPlaces(f['stops.txt'] ?? '') };
 }
 
