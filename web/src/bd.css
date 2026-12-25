@@ -80,3 +80,6 @@ body:has(.bd-key:not([hidden])) .feedbox{display:none}
   .bd-bar .bd-seg,.bd-bar .bd-find{background:none;padding:0;gap:18px}
   .bd-bar .bd-seg button,.bd-bar .bd-find{padding-left:0;padding-right:0}
 }
+
+/* no running count along the bottom */
+.status{display:none!important}
