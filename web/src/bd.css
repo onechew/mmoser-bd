@@ -3,8 +3,8 @@
 .bd-mark i{width:9px;height:9px;border-radius:50%;background:#bfc3cc;opacity:.75;flex:none}
 .bd-mark span{display:none}
 .bd-mark:hover span{display:block;background:#15171c;padding:3px 7px;border-radius:4px}
-.bd-mark.mm i{width:11px;height:11px;background:#f07b12;opacity:1}
-.bd-mark.mm span{display:block;background:#f07b12;color:#fff;padding:2px 7px;border-radius:4px}
+.bd-mark.mm i{width:11px;height:11px;background:#f26a21;opacity:1}
+.bd-mark.mm span{display:block;background:#f26a21;color:#fff;padding:2px 7px;border-radius:4px}
 .bd-mark.mm.dot span{display:none}
 .bd-panel{position:fixed;right:12px;bottom:12px;width:min(264px,calc(100vw - 24px));max-height:40vh;overflow:auto;scrollbar-width:none;z-index:6;background:#15171cf2;color:#ece9e2;border-radius:8px;padding:10px 12px;font:12px/1.4 'Instrument Sans Variable',system-ui,sans-serif}
 .bd-panel::-webkit-scrollbar{display:none}
@@ -36,7 +36,7 @@ html.embed .bd-list{top:120px}
 html:not(.islive) .status{display:none!important}
 
 canvas,canvas:active{cursor:pointer!important}canvas.bd-drag{cursor:grabbing!important}
-.bd-key{position:fixed;left:24px;bottom:16px;z-index:5;display:flex;flex-wrap:wrap;gap:6px 14px;max-width:calc(100vw - 48px);background:#15171ce6;color:#ece9e2;border-radius:8px;padding:8px 12px;font:12px 'Instrument Sans Variable',system-ui,sans-serif}
+.bd-key{position:fixed;z-index:8;display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 24px);background:#15171cf2;color:#ece9e2;border-radius:8px;padding:10px 12px;font:12px 'Instrument Sans Variable',system-ui,sans-serif}
 .bd-key[hidden]{display:none}.bd-key span{display:flex;align-items:center;gap:6px}.bd-key i{width:10px;height:10px;border-radius:2px}
 .bd-add h3{margin:10px 0 2px;font-size:13px}
 body:has(.bd-list:not([hidden])) .bd-key{display:none}
@@ -62,12 +62,10 @@ body:has(.bd-list:not([hidden])) .bd-key{display:none}
   .panel,.drawer,.d-sources{top:auto!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;max-height:52vh!important;scrollbar-width:none}
   .panel::-webkit-scrollbar,.drawer::-webkit-scrollbar{display:none}
   .bd-panel,.bd-full{bottom:calc(88px + env(safe-area-inset-bottom))}
-  .bd-key{left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom))}
   .bd-list{left:12px!important;right:12px;width:auto;max-height:calc(100dvh - 300px)!important}
   .bd-list input{font-size:16px}
 }
 
-body:has(.bd-key:not([hidden])) .feedbox{display:none}
 @media (max-width:760px){.feedbox{bottom:calc(84px + env(safe-area-inset-bottom))!important}body:has(.panel:not([hidden])) .feedbox,body:has(.drawer:not([hidden])) .feedbox{display:none}}
 
 /* the two buttons are the same box as the toolbar: same height, colour and corners */
@@ -83,5 +81,7 @@ body:has(.bd-key:not([hidden])) .feedbox{display:none}
 
 /* no running count along the bottom */
 .status{display:none!important}
-.bd-tag.gn,.bd-row.gn,.bd-rows .gn{color:#f5c518}.bd-nof{margin:8px 0 2px;opacity:.55;font-size:12px}
-.bd-tag.office,.bd-row.office,.bd-rows .office{color:#ff7a85}
+.bd-tag.gn,.bd-row.gn,.bd-rows .gn{color:#ff6a5c}
+.bd-tag.office,.bd-row.office,.bd-rows .office{color:#ff9d45}
+.bd-seg button.bd-i{min-width:28px;padding-left:9px;padding-right:9px;font-style:italic;font-family:Georgia,serif}.bd-seg button.bd-i[hidden]{display:none}
+@media (min-width:761px){.feedbox{bottom:4px!important;padding-bottom:0!important;margin-bottom:0!important}.feedbox>:last-child{margin-bottom:0!important;padding-bottom:0!important}}

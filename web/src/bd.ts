@@ -1,26 +1,27 @@
-/** BD Dashboard layer: M Moser clients in orange and the companies in each building. */
+/** BD Dashboard layer: M Moser in orange, Gensler in red, and the companies in each building. */
 import * as THREE from 'three';
 import { toX, toZ } from '../../shared/geo.ts';
 // Client data is never in the source: it arrives after the password unlocks it.
 const secret = (() => { try { return JSON.parse(sessionStorage.getItem('bd-map') ?? 'null'); } catch { return null; } })();
-const list: unknown = secret?.list ?? [], dom: unknown = secret?.dom ?? {};
+const list: unknown = secret?.list ?? [];
 import { TARGETS, USE } from './use.ts';
 import './bd.css';
-type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; g?: string; t: [string, string | null][] };
+type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; g?: string; f?: number[][]; ind?: string; t: [string, string | null][] };
 if (window.top !== window) document.documentElement.classList.add('embed');
 // the map is only reached through the password page
 if (window.top === window && !secret) location.replace('../');
-const HOME = '#e5484d', MM = '#f07b12', GN = '#f5c518';
+const MM = '#f26a21', GN = '#e82011';
 const home = (b: B) => b.m?.[1] === 'M Moser';
 const floorOrder = (f: string) => (/^floor/i.test(f) ? Number(/\d+/.exec(f)?.[0] ?? 800) : 900);
 const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
 /** Companies with a known floor first (low to high), then the rest under one note. */
 function companies(b: B) {
   const known = b.t.filter(([, f]) => f).sort((x, y) => floorOrder(x[1]!) - floorOrder(y[1]!)), rest = b.t.filter(([, f]) => !f);
-  const row = ([c, f]: [string, string | null]) => { const r = el('div', 'bd-row' + (b.m && c.startsWith(b.m[1]) ? (home(b) ? ' office' : ' mm') : b.g && c.startsWith(b.g) ? ' gn' : '')); r.append(el('span', '', c)); if (f) r.append(el('em', '', f)); return r; };
-  return [...known.map(row), ...(rest.length ? [el('p', 'bd-nof', 'Floor not public'), ...rest.map(row)] : [])];
+  const row = ([c, f]: [string, string | null]) => { const r = el('div', 'bd-row' + (b.m && c.startsWith(b.m[1]) ? ' mm' : b.g && c.startsWith(b.g) ? ' gn' : '')); r.append(el('span', '', c)); if (f) r.append(el('em', '', f)); return r; };
+  return [...known, ...rest].map(row);
 }
-const tags = (b: B) => [...(b.m ? [el('p', home(b) ? 'bd-tag office' : 'bd-tag', b.m[1] === 'M Moser' ? 'M Moser Toronto office' : (b.m[0] === 'built' ? 'M Moser project: ' : 'M Moser client: ') + b.m[1])] : []), ...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + b.g)] : [])];
+const work = (b: B, who: string) => (who === b.m?.[1] && b.ind ? `${who} · ${b.ind}` : who === b.g && b.ind && !b.m ? `${who} · ${b.ind}` : who);
+const tags = (b: B) => [...(b.m ? [el('p', 'bd-tag', home(b) ? 'M Moser Toronto office' : (b.m[0] === 'built' ? 'M Moser project: ' : 'M Moser client: ') + work(b, b.m[1]))] : []), ...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
 export function mountBD(en: any) {
   const panel = el('aside', 'bd-panel');
   panel.hidden = true; document.body.append(panel);
@@ -31,21 +32,21 @@ export function mountBD(en: any) {
     const x = el('button', 'bd-x', 'Close'); x.onclick = () => { open = null; panel.hidden = true; };
     panel.replaceChildren(x, el('h2', '', b.n), el('small', '', b.a === b.n ? '' : b.a), ...tags(b), ...companies(b));
   };
-  const KIND: Record<string, [string, string]> = { '#2f5d9e': ['#3f7fd6', 'Finance'], '#0f7b7b': ['#12a39a', 'Professional services'], '#7b4fa3': ['#9a5fd0', 'Tech'], '#6b7a2b': ['#96ab33', 'Real estate'], '#b0306a': ['#d6488c', 'Design'], '#c2571a': ['#a8764f', 'Media'], '#85847e': ['#aab6c8', 'Other office'] };
-  const used = new Map<string, string>([[HOME, 'M Moser office'], [MM, 'M Moser client'], [GN, 'Gensler']]);
-  (list as unknown as B[]).forEach((b, i) => {
-    const d = (dom as Record<string, string | null>)[b.id] ?? null, k = d ? KIND[d] : undefined;
-    const c = b.m ? (home(b) ? HOME : MM) : b.g ? GN : k?.[0];
-    if (i >= 70 || !c) return;
-    if (!b.m && !b.g && k) used.set(k[0], k[1]);
-    TARGETS.push([toX(b.lng), toZ(b.lat), i]); USE.uUseC.value[i].set(c);
+  // only buildings whose footprint is confirmed take a colour; everything else stays grey
+  let slot = 0;
+  (list as unknown as B[]).forEach((b) => {
+    const c = b.m ? MM : b.g ? GN : null;
+    if (!c || !b.f) return;
+    for (const [x0, z0, x1, z1] of b.f) { if (slot >= 70) return; TARGETS.push([x0, z0, x1, z1, slot]); USE.uUseC.value[slot++].set(c); }
   });
   const key = el('div', 'bd-key'); key.hidden = true; document.body.append(key);
-  used.forEach((name, c) => { const r = el('span', ''), dot = el('i', ''); dot.style.background = c; r.append(dot, document.createTextNode(name)); key.append(r); });
-  const bar = el('div', 'bd-bar'), seg = el('div', 'bd-seg'), norm = el('button', 'on', 'Normal'), use = el('button', '', 'By use'), find = el('button', 'bd-find', 'Buildings');
-  const shut = () => { open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); };
-  const mode = (on: boolean) => { shut(); key.hidden = !on; USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
-  norm.onclick = () => mode(false); use.onclick = () => mode(true); seg.append(norm, use); bar.append(seg, find); document.body.append(bar);
+  for (const [c, name] of [[MM, 'M Moser'], [GN, 'Gensler']]) { const r = el('span', ''), dot = el('i', ''); dot.style.background = c; r.append(dot, document.createTextNode(name)); key.append(r); }
+  const bar = el('div', 'bd-bar'), seg = el('div', 'bd-seg'), norm = el('button', 'on', 'Normal'), use = el('button', '', 'By use'), find = el('button', 'bd-find', 'Buildings'), info = el('button', 'bd-i', 'i');
+  info.setAttribute('aria-label', 'Colour key');
+  const legend = (on: boolean) => { key.hidden = !on; info.classList.toggle('on', on); if (on) { const r = seg.getBoundingClientRect(); key.style.top = `${r.bottom + 8}px`; key.style.left = `${Math.max(12, Math.min(r.left, innerWidth - key.offsetWidth - 12))}px`; } };
+  const shut = () => { legend(false); open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); };
+  const mode = (on: boolean) => { shut(); info.hidden = !on; USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
+  norm.onclick = () => mode(false); use.onclick = () => mode(true); info.hidden = true; info.onclick = () => { const on = !!key.hidden; shut(); legend(on); }; seg.append(norm, use, info); bar.append(seg, find); document.body.append(bar);
   bar.hidden = !(list as unknown[]).length;
   const place = () => {
     const rail = document.querySelector('.rail')?.getBoundingClientRect(), mast = document.querySelector('.mast')?.getBoundingClientRect();
@@ -58,13 +59,14 @@ export function mountBD(en: any) {
   const fill = () => {
     const t = q.value.trim().toLowerCase();
     const hit = (list as unknown as B[]).filter((b) => !t || (b.n + ' ' + b.a + ' ' + b.t.map((x) => x[0]).join(' ') + ' ' + (b.m?.[1] ?? '') + (b.g ? ' Gensler' : '')).toLowerCase().includes(t)).sort((a, b) => Number(!!b.m) - Number(!!a.m));
-    rows.replaceChildren(...hit.map((b) => { const r = el('button', b.m ? (home(b) ? 'office' : 'mm') : b.g ? 'gn' : ''); r.append(el('span', '', b.n), el('em', '', b.m ? b.m[1] : b.g ?? String(b.t.length))); r.onclick = () => { drawer.hidden = true; open = null; show(b); en.rig.flyTo({ x: toX(b.lng), z: toZ(b.lat), dist: 800 }); }; return r; }));
+    rows.replaceChildren(...hit.map((b) => { const r = el('button', b.m ? 'mm' : b.g ? 'gn' : ''); r.append(el('span', '', b.n), el('em', '', b.m ? b.m[1] : b.g ?? String(b.t.length))); r.onclick = () => { drawer.hidden = true; open = null; show(b); en.rig.flyTo({ x: toX(b.lng), z: toZ(b.lat), dist: 800 }); }; return r; }));
   };
   let down: [number, number] = [0, 0];
   addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
   addEventListener('pointerup', (e) => { if ((e.target as HTMLElement).tagName === 'CANVAS' && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { open = null; panel.hidden = true; drawer.hidden = true; } });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
-  const near = (x: number, z: number) => { let best: B | null = null, bd = 55; for (const b of list as unknown as B[]) { const d = Math.hypot(toX(b.lng) - x, toZ(b.lat) - z); if (d < bd) { bd = d; best = b; } } return best; };
+  const inside = (b: B, x: number, z: number) => !!b.f?.some(([x0, z0, x1, z1]) => x >= x0 - 3 && x <= x1 + 3 && z >= z0 - 3 && z <= z1 + 3);
+  const near = (x: number, z: number) => { let best: B | null = null, bd = 25; for (const b of list as unknown as B[]) { if (b.f) { if (inside(b, x, z)) return b; continue; } const d = Math.hypot(toX(b.lng) - x, toZ(b.lat) - z); if (d < bd) { bd = d; best = b; } } return best; };
   const extend = () => {
     const app = (window as any).lb?.app, s = app?.sel, card = document.querySelector('.panel') as HTMLElement | null;
     if (!card || card.hidden || !s || s.t === 'entity' || s.x === undefined || card.querySelector('.bd-add')) return;
