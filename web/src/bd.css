@@ -73,3 +73,10 @@ body:has(.bd-key:not([hidden])) .feedbox{display:none}
 /* the two buttons are the same box as the toolbar: same height, colour and corners */
 .bd-bar .bd-seg,.bd-bar .bd-find{height:42px;box-sizing:border-box;background:var(--bg);border-radius:11px}
 .bd-bar .bd-seg{padding:4px;gap:2px}.bd-bar .bd-seg button{height:34px;border-radius:8px}
+
+/* under the title there is no box, so the words line up with it */
+@media (max-width:1100px){
+  .bd-bar{gap:18px;text-shadow:0 1px 12px #0009,0 0 2px #0006}
+  .bd-bar .bd-seg,.bd-bar .bd-find{background:none;padding:0;gap:18px}
+  .bd-bar .bd-seg button,.bd-bar .bd-find{padding-left:0;padding-right:0}
+}
