@@ -100,7 +100,7 @@ void main(){
   ${'' /* aviation beacons on the tallest roofs */}
   if(H>120.&&vH>H-1.6&&up<.5&&fract((vP.x+vP.z)*.06+r)>.93) c+=vec3(1.,.05,.02)*uLamps*.9*(.35+.65*smoothstep(-.2,.8,sin(uTime*1.6+r*20.)));
   if(uXray>.01){ c=mix(c,c*.28+vec3(.012,.018,.026),uXray); }
-  if(uByUse>.5&&vBu>.5){ c=uUseC[int(vBu+.5)-1]*(up>.32?.95:.62)+emit*.3; }
+  if(uByUse>.5&&vBu>.5){ c=uUseC[int(vBu+.5)-1]*(up>.32?1.2:.85)+emit*.3; } else if(uByUse>.5){ c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),.92)*.72; }
   gl_FragColor=vec4(fog(c,vW,cameraPosition),1.);
 }`;
 export function buildingMaterial(far: boolean) {

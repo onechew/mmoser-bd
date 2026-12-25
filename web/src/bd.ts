@@ -41,7 +41,8 @@ export function mountBD(en: any) {
   });
   const key = el('div', 'bd-key'); key.hidden = true; document.body.append(key);
   for (const [c, name] of [[MM, 'M Moser'], [GN, 'Gensler']]) { const r = el('span', ''), dot = el('i', ''); dot.style.background = c; r.append(dot, document.createTextNode(name)); key.append(r); }
-  const bar = el('div', 'bd-bar'), seg = el('div', 'bd-seg'), norm = el('button', 'on', 'Normal'), use = el('button', '', 'By use'), find = el('button', 'bd-find', 'Buildings'), info = el('button', 'bd-i', 'i');
+  const bar = el('div', 'bd-bar'), seg = el('div', 'bd-seg'), norm = el('button', 'on', 'Normal'), use = el('button', '', 'By use'), find = el('button', 'bd-find', 'Buildings'), info = el('button', 'bd-i');
+  info.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 11v5M12 8v.1"/></svg>';
   info.setAttribute('aria-label', 'Colour key');
   const legend = (on: boolean) => { key.hidden = !on; info.classList.toggle('on', on); if (on) { const r = seg.getBoundingClientRect(); key.style.top = `${r.bottom + 8}px`; key.style.left = `${Math.max(12, Math.min(r.left, innerWidth - key.offsetWidth - 12))}px`; } };
   const shut = () => { legend(false); open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); };

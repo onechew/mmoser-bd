@@ -62,7 +62,10 @@ async function fetchWx() {
     wxNow = { key: 'weather', t: Date.now(), source: 'open-meteo', basis: 'estimated', value: { tempC: c.temperature_2m, wx, text: WX[code] ?? (rain ? 'Rain' : 'Cloudy'), cloud: c.cloud_cover / 100, precipMmH: c.precipitation, windMps: c.wind_speed_10m, windDir: c.wind_direction_10m, visibilityM: wx === 'fog' ? 1000 : 24000 } };
   } catch { /* keep the last reading */ }
 }
+(window as any).wx = () => wxNow?.value;
 const wxReady = fetchWx(); setInterval(fetchWx, 600000);
+// try again soon until the first reading arrives
+const wxRetry = setInterval(() => { if (wxNow) clearInterval(wxRetry); else fetchWx(); }, 20000);
 const withWx = (env: any[] = []) => (wxNow ? [...env.filter((e) => e.key !== 'weather'), wxNow] : env);
 function weather(now: number) {
   const today = new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' }) === '2026-12-23';
