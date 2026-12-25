@@ -3,12 +3,12 @@ services:
     name: mmoser-bd-live
     runtime: node
     plan: free
-    buildCommand: npm ci --include=dev
-    startCommand: NODE_ENV=production node --max-old-space-size=384 --import tsx server/src/main.ts
+    buildCommand: npm ci --include=dev && node tools/fetch-lists.mjs
+    startCommand: NODE_ENV=production node --max-old-space-size=320 --import tsx server/src/main.ts
     envVars:
       - { key: CITY, value: toronto }
       - { key: NODE_VERSION, value: "22" }
       - { key: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD, value: "1" }
       - { key: TILE_CACHE_MB, value: "8" }
-      - { key: FRAME_HOURS, value: "1" }
-      - { key: EVENT_DAYS, value: "1" }
+      - { key: DISABLE_ADAPTERS, value: "^schedule" }
+      - { key: MALLOC_ARENA_MAX, value: "2" }

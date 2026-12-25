@@ -281,7 +281,7 @@ const server = createServer({ keepAliveTimeout: 65000, headersTimeout: 15000, re
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
   const fail = (e: unknown) => { if (e instanceof Busy) return res.headersSent ? void res.destroy() : tooMany(res, 5); tally.err++; console.error(u.pathname, e); if (!res.headersSent) send(req, res, { error: 'internal' }, 500); else res.destroy(); };
   // the static site lives on another host and reads the live data from here
-  if (u.pathname.startsWith('/api/')) res.setHeader('access-control-allow-origin', '*');
+  if (u.pathname.startsWith('/api/') || /^\/city\/(wiki|past|tours)\//.test(u.pathname)) res.setHeader('access-control-allow-origin', '*');
   if (u.pathname.startsWith('/api/')) api(req, res, u).catch(fail); else try { file(req, res, u); } catch (e) { fail(e); }
 });
 server.maxConnections = +(process.env.MAX_CONNECTIONS ?? 2000); server.on('clientError', (_e, sock) => { if (sock.writable) sock.end('HTTP/1.1 400 Bad Request\r\nconnection: close\r\n\r\n'); });

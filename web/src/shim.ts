@@ -4,6 +4,8 @@ const real = window.fetch.bind(window);
 const cityFile = (path: string) => real('city/' + path);
 /** The always-running copy of the server (render.yaml). Until it answers, the 15 minute snapshot is shown. */
 const LIVE = 'https://mmoser-bd-live.onrender.com';
+/** Photos, tour audio and old maps are relayed by the live server too. */
+(window as any).LIVE = LIVE;
 const RealStream = window.EventSource;
 let live = false;
 window.fetch = ((input: any, init?: any) => {

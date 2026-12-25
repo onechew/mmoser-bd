@@ -28,7 +28,7 @@ export class PastMaps {
     const lon = toLon(x), lat = toLat(z);
     for (const m of this.at(x, z).filter((q) => q.year <= year).reverse().slice(0, 6)) {
       const zz = Math.min(m.z[1], Math.max(m.z[0], 16)), n = 2 ** zz, k = `${m.id}/${zz}/${Math.floor(((lon + 180) / 360) * n)}/${Math.floor(((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * n)}`;
-      let c = this.sheets.get(k); if (!c) this.sheets.set(k, (c = fetch(`city/past/${k}.${m.photo ? 'jpg' : 'png'}`).then((r) => r.ok, () => false)));
+      let c = this.sheets.get(k); if (!c) this.sheets.set(k, (c = fetch(`${(globalThis as any).LIVE ? (globalThis as any).LIVE + '/' : ''}city/past/${k}.${m.photo ? 'jpg' : 'png'}`).then((r) => r.ok, () => false)));
       if (await c) return m;
     }
     return null;
@@ -63,7 +63,7 @@ export class PastMaps {
     // drawn just over the ground and under everything standing on it
     const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -40 }), mesh = new THREE.Mesh(g, mat); mesh.renderOrder = 1; mesh.frustumCulled = false;
     this.tiles.set(key, mesh); this.group.add(mesh);
-    const url = `city/past/${key}.${this.current?.photo ? 'jpg' : 'png'}`, use = (t: THREE.Texture) => { if (this.tiles.get(key) !== mesh) { t.dispose(); (t.image as ImageBitmap)?.close?.(); return; } t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; mat.map = t; mat.opacity = 0.95; mat.needsUpdate = true; }, none = () => { /* no tile here: the ground shows through */ };
+    const url = `${(globalThis as any).LIVE ? (globalThis as any).LIVE + '/' : ''}city/past/${key}.${this.current?.photo ? 'jpg' : 'png'}`, use = (t: THREE.Texture) => { if (this.tiles.get(key) !== mesh) { t.dispose(); (t.image as ImageBitmap)?.close?.(); return; } t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; mat.map = t; mat.opacity = 0.95; mat.needsUpdate = true; }, none = () => { /* no tile here: the ground shows through */ };
     if (this.bitmaps) this.bitmaps.load(url, (bmp) => { const t = new THREE.Texture(bmp as unknown as HTMLImageElement); t.flipY = false; use(t); }, undefined, none); else this.loader.load(url, use, undefined, none);
   }
 }
