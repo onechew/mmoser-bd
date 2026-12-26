@@ -7,6 +7,7 @@ const list: unknown = secret?.list ?? [];
 import { TARGETS, USE } from './use.ts';
 import { score, places } from './search.ts';
 import './bd.css';
+import { addTall, tallNear } from './tall.ts';
 type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; g?: string; f?: number[][]; ind?: string; t: [string, string | null][] };
 if (window.top !== window) document.documentElement.classList.add('embed');
 // the map is only reached through the password page
@@ -14,6 +15,8 @@ if (window.top === window && !secret) location.replace('../');
 const MM = '#f26a21', GN = '#e82011', HOK = '#2f6fe0';
 /** HOK's studio address as published on hok.com. */
 const HOK_AT = '480 University Avenue';
+/** Footprint of that address in OpenStreetMap, in map metres. */
+const HOK_BOX: [number, number, number, number] = [-752, -592, -704, -531];
 const home = (b: B) => b.m?.[1] === 'M Moser';
 const floorOrder = (f: string) => (/^floor/i.test(f) ? Number(/\d+/.exec(f)?.[0] ?? 800) : 900);
 const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
@@ -26,6 +29,8 @@ function companies(b: B) {
 const work = (b: B, who: string) => (who === b.m?.[1] && b.ind ? `${who} · ${b.ind}` : who === b.g && b.ind && !b.m ? `${who} · ${b.ind}` : who);
 const tags = (b: B) => [...(b.m && !home(b) ? [el('p', 'bd-tag', (b.m[0] === 'built' ? 'M Moser project: ' : 'M Moser client: ') + work(b, b.m[1]))] : []), ...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
 export function mountBD(en: any) {
+  let towers = false, hokSlot = -1;
+  en.onFrame.push(() => { if (!towers && en.city.heightData && en.city.mats) { towers = true; addTall(en, hokSlot); } });
   const panel = el('aside', 'bd-panel');
   panel.hidden = true; document.body.append(panel);
   let open: string | null = null;
@@ -43,6 +48,7 @@ export function mountBD(en: any) {
     if (!c || !b.f) return;
     for (const [x0, z0, x1, z1] of b.f) { if (slot >= 70) return; TARGETS.push([x0, z0, x1, z1, slot]); painted.push([slot, c]); USE.uUseC.value[slot++].set(c); }
   });
+  { const [x0, z0, x1, z1] = HOK_BOX; TARGETS.push([x0, z0, x1, z1, slot]); painted.push([slot, HOK]); hokSlot = slot; USE.uUseC.value[slot++].set(HOK); }
   const apply = () => { for (const [i, c] of painted) if (shown[c]) USE.uUseC.value[i].set(c); else USE.uUseC.value[i].setRGB(-1, -1, -1); };
   // tick which firms to show, or all of them
   const key = el('div', 'bd-key'); key.hidden = true; document.body.append(key);
@@ -56,7 +62,7 @@ export function mountBD(en: any) {
   info.setAttribute('aria-label', 'Colour key');
   const legend = (on: boolean) => { key.hidden = !on; info.classList.toggle('on', on); if (on) { const r = seg.getBoundingClientRect(); key.style.top = `${r.bottom + 8}px`; key.style.left = `${Math.max(12, Math.min(r.left, innerWidth - key.offsetWidth - 12))}px`; } };
   const shut = () => { legend(false); unmark(); open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); };
-  const mode = (on: boolean) => { shut(); legend(on); if (on) void findHok(); USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
+  const mode = (on: boolean) => { shut(); legend(on); USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
   norm.onclick = () => mode(false); use.onclick = () => mode(true); info.onclick = () => { const on = !!key.hidden; shut(); legend(on); }; seg.append(norm, use, info); bar.append(seg, find); document.body.append(bar);
   bar.hidden = !(list as unknown[]).length;
   const place = () => {
@@ -79,7 +85,8 @@ export function mountBD(en: any) {
     // once the buildings are loaded, wrap the one at the address and frame the whole of it
     if (at.top === null && en.mpp < 3) {
       // the tallest block at or right beside the address: towers sit on wider podiums
-      const hits: any[] = [];
+      const hits: any[] = [], tower = tallNear(en, at.x, at.z);
+      if (tower) hits.push(tower);
       for (const r of [0, 15, 30, 45]) for (let k = 0; k < (r ? 8 : 1); k++) {
         const hit = en.city.pick(new THREE.Ray(new THREE.Vector3(at.x + r * Math.cos((k * Math.PI) / 4), 2000, at.z + r * Math.sin((k * Math.PI) / 4)), new THREE.Vector3(0, -1, 0)));
         if (hit) hits.push(hit);
@@ -106,17 +113,16 @@ export function mountBD(en: any) {
       return best ? [{ b, w: best + (own === best ? 2.5 : firm === best ? 2 : 1.5) + (home(b) && score(q, 'M Moser') >= 2 ? 3 : 0) }] : [];
     }).sort((x, y) => y.w - x.w);
   };
-  // HOK's building is not one of the coloured ones, so it gets a label at its published address
-  let hok: { x: number; z: number } | null = null, asked = false;
-  const findHok = async () => { if (asked) return; asked = true; const p = (await places(HOK_AT).catch(() => []))[0]; if (p) hok = { x: toX(p.lon), z: toZ(p.lat) }; else asked = false; };
+  // HOK's studio gets a label as well as its colour
+  const hok = { x: (HOK_BOX[0] + HOK_BOX[2]) / 2, z: (HOK_BOX[1] + HOK_BOX[3]) / 2 };
   const flag = el('div', 'bd-pin bd-hok'); flag.hidden = true; flag.append(el('b', '', 'HOK'), el('i', '')); document.body.append(flag);
   en.onFrame.push(() => {
-    if (!hok || !USE.uByUse.value || !shown[HOK]) { flag.hidden = true; return; }
-    const v = new THREE.Vector3(hok.x, en.city.height(hok.x, hok.z) + 70, hok.z).project(en.rig.cam), r = document.getElementById('city')!.getBoundingClientRect();
+    if (!USE.uByUse.value || !shown[HOK]) { flag.hidden = true; return; }
+    const v = new THREE.Vector3(hok.x, en.city.height(hok.x, hok.z) + 180, hok.z).project(en.rig.cam), r = document.getElementById('city')!.getBoundingClientRect();
     flag.hidden = v.z > 1;
     flag.style.transform = `translate(${r.left + ((v.x + 1) / 2) * r.width}px, ${r.top + ((1 - v.y) / 2) * r.height}px)`;
   });
-  const hokHit = (q: string) => (score(q, 'HOK') >= 2 || score(q, HOK_AT) >= 2 ? [{ n: 'HOK Toronto studio', s: HOK_AT, w: 8, f: (): undefined => { void findHok().then(() => { if (hok) mark(hok.x, hok.z, 'HOK'); }); } }] : []);
+  const hokHit = (q: string) => (score(q, 'HOK') >= 2 || score(q, HOK_AT) >= 2 ? [{ n: 'HOK Toronto studio', s: HOK_AT, w: 8, f: (): undefined => { mark(hok.x, hok.z, 'HOK'); } }] : []);
   (window as any).bdSearch = (q: string) => (hokHit(q) as { n: string; s: string; w: number; f: () => void }[]).concat(found(q).map(({ b, w }) => ({ n: b.n, s: b.m ? b.m[1] : b.g ?? b.a, w, f: () => go(b) })));
   const drawer = el('aside', 'bd-list'), q = document.createElement('input'), rows = el('div', 'bd-rows'); drawer.hidden = true; q.placeholder = 'Search building, company or address'; drawer.append(q, rows); document.body.append(drawer);
   const row = (name: string, note: string, cls: string, f: () => void) => { const r = el('button', cls); r.append(el('span', '', name), el('em', '', note)); r.onclick = f; return r; };
