@@ -7,6 +7,7 @@ const list: unknown = secret?.list ?? [];
 import { TARGETS, USE } from './use.ts';
 import { score, places } from './search.ts';
 import './bd.css';
+import { floorOf, STOREYS } from './floors.ts';
 import { addTall, tallNear } from './tall.ts';
 type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; g?: string; f?: number[][]; ind?: string; t: [string, string | null][] };
 if (window.top !== window) document.documentElement.classList.add('embed');
@@ -20,11 +21,22 @@ const HOK_BOX: [number, number, number, number] = [-752, -592, -704, -531];
 const home = (b: B) => b.m?.[1] === 'M Moser';
 const floorOrder = (f: string) => (/^floor/i.test(f) ? Number(/\d+/.exec(f)?.[0] ?? 800) : 900);
 const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
-/** Companies with a known floor first (low to high), then the rest under one note. */
+/** The whole building, top floor first; companies whose floor is not published come after. */
 function companies(b: B) {
-  const known = b.t.filter(([, f]) => f).sort((x, y) => floorOrder(x[1]!) - floorOrder(y[1]!)), rest = b.t.filter(([, f]) => !f);
-  const row = ([c, f]: [string, string | null]) => { const r = el('div', 'bd-row' + (b.m && c.startsWith(b.m[1]) ? ' mm' : b.g && c.startsWith(b.g) ? ' gn' : '')); r.append(el('span', '', c)); if (f) r.append(el('em', '', f)); return r; };
-  return [...known, ...rest].map(row);
+  const all = b.t.map(([c, f]) => ({ c, w: floorOf(b.a, c, f), k: b.m && c.startsWith(b.m[1]) ? 'mm' : b.g && c.startsWith(b.g) ? 'gn' : '' }));
+  const height = (x: (typeof all)[number]) => (x.w!.label.startsWith('Top') ? 999 : x.w!.high);
+  const known = all.filter((x) => x.w).sort((x, y) => height(y) - height(x)), rest = all.filter((x) => !x.w);
+  const row = ({ c, w, k }: (typeof all)[number]) => { const r = el('div', `bd-row ${k}`), [name, ...note] = c.split(' ('), who = el('span', '', name); if (note.length) who.append(el('small', '', note.join(' (').replace(/\)$/, ''))); r.append(el('em', '', w?.label ?? ''), who); return r; };
+  const floors = el('div', 'bd-floors'); floors.append(...known.map(row));
+  if (rest.length) floors.append(el('h4', '', 'Floor not published'), ...rest.map(row));
+  const storeys = STOREYS[b.a], placed = known.filter((x) => x.w!.high > 0);
+  if (!storeys || !placed.length) return [floors];
+  // a small drawing of the whole tower, each company at its height
+  const tower = el('div', 'bd-tower'), shaft = el('div', 'bd-shaft');
+  for (const { w, k } of placed) { const part = el('i', k); part.style.bottom = `${((w!.low - 1) / storeys) * 100}%`; part.style.height = `${((w!.high - w!.low + 1) / storeys) * 100}%`; shaft.append(part); }
+  tower.append(el('b', '', String(storeys)), shaft, el('b', '', '1'));
+  const whole = el('div', 'bd-building'); whole.append(tower, floors);
+  return [whole];
 }
 const work = (b: B, who: string) => (who === b.m?.[1] && b.ind ? `${who} · ${b.ind}` : who === b.g && b.ind && !b.m ? `${who} · ${b.ind}` : who);
 const tags = (b: B) => [...(b.m && !home(b) ? [el('p', 'bd-tag', (b.m[0] === 'built' ? 'M Moser project: ' : 'M Moser client: ') + work(b, b.m[1]))] : []), ...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
@@ -142,7 +154,7 @@ export function mountBD(en: any) {
   q.addEventListener('keydown', (e) => { if (e.key === 'Enter') rows.querySelector('button')?.click(); });
   let down: [number, number] = [0, 0];
   addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
-  addEventListener('pointerup', (e) => { if ((e.target as HTMLElement).tagName === 'CANVAS' && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { open = null; panel.hidden = true; drawer.hidden = true; unmark(); } });
+  addEventListener('pointerup', (e) => { if ((e.target as HTMLElement).tagName === 'CANVAS' && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { open = null; panel.hidden = true; drawer.hidden = true; unmark(); } }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
   const inside = (b: B, x: number, z: number) => !!b.f?.some(([x0, z0, x1, z1]) => x >= x0 - 3 && x <= x1 + 3 && z >= z0 - 3 && z <= z1 + 3);
   const near = (x: number, z: number) => { let best: B | null = null, bd = 25; for (const b of list as unknown as B[]) { if (b.f) { if (inside(b, x, z)) return b; continue; } const d = Math.hypot(toX(b.lng) - x, toZ(b.lat) - z); if (d < bd) { bd = d; best = b; } } return best; };
@@ -150,6 +162,8 @@ export function mountBD(en: any) {
     const app = (window as any).lb?.app, s = app?.sel, card = document.querySelector('.panel') as HTMLElement | null;
     if (!card || card.hidden || !s || s.t === 'entity' || s.x === undefined || card.querySelector('.bd-add')) return;
     const b = near(s.x, s.z); if (!b) return;
+    // a building we know: zoom in on it and show who is on which floor
+    if (s.t === 'building' || s.t === 'place') { app.select(null); open = null; show(b); mark(s.x, s.z, b.n); return; }
     const box = el('div', 'bd-add'); box.append(...tags(b), el('h3', '', 'Companies'), ...companies(b));
     const head = card.firstElementChild; if (head) head.after(box); else card.append(box);
   };
