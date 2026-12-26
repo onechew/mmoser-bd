@@ -4,10 +4,11 @@ import { toX, toZ } from '../../shared/geo.ts';
 // Client data is never in the source: it arrives after the password unlocks it.
 const secret = (() => { try { return JSON.parse(sessionStorage.getItem('bd-map') ?? 'null'); } catch { return null; } })();
 const list: unknown = secret?.list ?? [];
+const FLOORS: Floors = secret?.floors ?? [], STOREYS: Record<string, number> = secret?.storeys ?? {};
 import { TARGETS, USE } from './use.ts';
 import { score, places } from './search.ts';
 import './bd.css';
-import { floorOf, STOREYS } from './floors.ts';
+import { floorOf, type Floors } from './floors.ts';
 import { addTall, tallNear } from './tall.ts';
 type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; g?: string; f?: number[][]; ind?: string; t: [string, string | null][] };
 if (window.top !== window) document.documentElement.classList.add('embed');
@@ -23,7 +24,7 @@ const floorOrder = (f: string) => (/^floor/i.test(f) ? Number(/\d+/.exec(f)?.[0]
 const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
 /** The whole building, top floor first; companies whose floor is not published come after. */
 function companies(b: B) {
-  const all = b.t.map(([c, f]) => ({ c, w: floorOf(b.a, c, f), k: b.m && c.startsWith(b.m[1]) ? 'mm' : b.g && c.startsWith(b.g) ? 'gn' : '' }));
+  const all = b.t.map(([c, f]) => ({ c, w: floorOf(FLOORS, b.a, c, f), k: b.m && c.startsWith(b.m[1]) ? 'mm' : b.g && c.startsWith(b.g) ? 'gn' : '' }));
   const height = (x: (typeof all)[number]) => (x.w!.label.startsWith('Top') ? 999 : x.w!.high);
   const known = all.filter((x) => x.w).sort((x, y) => height(y) - height(x)), rest = all.filter((x) => !x.w);
   const row = ({ c, w, k }: (typeof all)[number]) => { const r = el('div', `bd-row ${k}`), [name, ...note] = c.split(' ('), who = el('span', '', name); if (note.length) who.append(el('small', '', note.join(' (').replace(/\)$/, ''))); r.append(el('em', '', w?.label ?? ''), who); return r; };
@@ -157,7 +158,15 @@ export function mountBD(en: any) {
   addEventListener('pointerup', (e) => { if ((e.target as HTMLElement).tagName === 'CANVAS' && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { open = null; panel.hidden = true; drawer.hidden = true; unmark(); } }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
   const inside = (b: B, x: number, z: number) => !!b.f?.some(([x0, z0, x1, z1]) => x >= x0 - 3 && x <= x1 + 3 && z >= z0 - 3 && z <= z1 + 3);
-  const near = (x: number, z: number) => { let best: B | null = null, bd = 25; for (const b of list as unknown as B[]) { if (b.f) { if (inside(b, x, z)) return b; continue; } const d = Math.hypot(toX(b.lng) - x, toZ(b.lat) - z); if (d < bd) { bd = d; best = b; } } return best; };
+  /** A listed building whose point sits inside the building that was clicked (podiums and whole complexes aside). */
+  const within = (x: number, z: number) => {
+    const hit = en.city.pick(new THREE.Ray(new THREE.Vector3(x, 2000, z), new THREE.Vector3(0, -1, 0)));
+    if (!hit || hit.top - hit.base < 20) return null;
+    const [x0, z0, x1, z1] = hit.box, lo = Math.min(z0, z1), hi = Math.max(z0, z1);
+    if (x1 - x0 > 120 || hi - lo > 120) return null;
+    return (list as unknown as B[]).find((b) => { if (b.f) return false; const bx = toX(b.lng), bz = toZ(b.lat); return bx >= x0 && bx <= x1 && bz >= lo && bz <= hi; }) ?? null;
+  };
+  const near = (x: number, z: number) => { let best: B | null = null, bd = 25; for (const b of list as unknown as B[]) { if (b.f) { if (inside(b, x, z)) return b; continue; } const d = Math.hypot(toX(b.lng) - x, toZ(b.lat) - z); if (d < bd) { bd = d; best = b; } } return best ?? within(x, z); };
   const extend = () => {
     const app = (window as any).lb?.app, s = app?.sel, card = document.querySelector('.panel') as HTMLElement | null;
     if (!card || card.hidden || !s || s.t === 'entity' || s.x === undefined || card.querySelector('.bd-add')) return;

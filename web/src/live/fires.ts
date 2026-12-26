@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { toX, toZ } from '../../../shared/geo.ts';
 import type { CityEvent } from '../../../shared/model.ts';
 import type { Engine } from '../engine/engine.ts';
-import { ringBell } from './bell.ts';
 import { FireWatch, parkHeading, parkTrucks, truckKind, type Truck } from './fire-scene.ts';
 import { layer } from './layers.ts';
 import { Batch, MODELS } from './models.ts';
@@ -11,7 +10,7 @@ import type { Live } from './store.ts';
 /**
  * Each fire's trucks, parked in the street with their lights flashing: one truck for each unit the fire service sent
  * (fireboats aside), at most 24, so a bigger alarm brings a bigger crowd. The street's direction comes with the fire;
- * when it does not, the trucks park side-on to the building the fire is drawn on. A new fire rings the bell.
+ * when it does not, the trucks park side-on to the building the fire is drawn on. No sound plays.
  */
 const KINDS: Truck[] = ['pumper', 'aerial', 'rescue', 'command'];
 export class FireTrucks {
@@ -23,8 +22,7 @@ export class FireTrucks {
     for (const k of KINDS) this.batch.set(k, new Batch(MODELS[k].geo, false, this.group, (o) => this.en.casters.push(o), 16));
     live.onEvents.push(() => {
       this.dirty = true;
-      const fresh = this.watch.update([...live.events.values()].filter((e) => e.kind === 'fire').map((e) => e.id));
-      if (fresh.length && this.isLive() && layer('fires').on && layer('firebell').on && document.visibilityState === 'visible') ringBell();
+      this.watch.update([...live.events.values()].filter((e) => e.kind === 'fire').map((e) => e.id));
     });
     setInterval(() => (this.dirty = true), 30000);   // building tiles load later than the fire arrives
   }
