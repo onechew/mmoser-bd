@@ -22,14 +22,14 @@ const HOK_BOX: [number, number, number, number] = [-752, -592, -704, -531];
 const home = (b: B) => b.m?.[1] === 'M Moser';
 const floorOrder = (f: string) => (/^floor/i.test(f) ? Number(/\d+/.exec(f)?.[0] ?? 800) : 900);
 const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
-/** The whole building, top floor first; companies whose floor is not published come after. */
+/** The whole building, top floor first. */
 function companies(b: B) {
   const all = b.t.map(([c, f]) => ({ c, w: floorOf(FLOORS, b.a, c, f), k: b.m && c.startsWith(b.m[1]) ? 'mm' : b.g && c.startsWith(b.g) ? 'gn' : '' }));
   const height = (x: (typeof all)[number]) => (x.w!.label.startsWith('Top') ? 999 : x.w!.high);
   const known = all.filter((x) => x.w).sort((x, y) => height(y) - height(x)), rest = all.filter((x) => !x.w);
   const row = ({ c, w, k }: (typeof all)[number]) => { const r = el('div', `bd-row ${k}`), [name, ...note] = c.split(' ('), who = el('span', '', name); if (note.length) who.append(el('small', '', note.join(' (').replace(/\)$/, ''))); r.append(el('em', '', w?.label ?? ''), who); return r; };
   const floors = el('div', 'bd-floors'); floors.append(...known.map(row));
-  if (rest.length) floors.append(el('h4', '', 'Floor not published'), ...rest.map(row));
+  floors.append(...rest.map(row));
   const storeys = STOREYS[b.a];
   // "Top 9" of a tower whose height is known sits on its last nine floors
   if (storeys) for (const x of known) { const top = /^Top (\d+)$/.exec(x.w!.label); if (top) x.w = { ...x.w!, low: storeys - +top[1] + 1, high: storeys }; }
@@ -43,7 +43,7 @@ function companies(b: B) {
   return [whole];
 }
 const work = (b: B, who: string) => (who === b.m?.[1] && b.ind ? `${who} · ${b.ind}` : who === b.g && b.ind && !b.m ? `${who} · ${b.ind}` : who);
-const tags = (b: B) => [...(b.m && !home(b) ? [el('p', 'bd-tag', (b.m[0] === 'built' ? 'M Moser project: ' : 'M Moser client: ') + work(b, b.m[1]))] : []), ...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
+const tags = (b: B) => [...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
 export function mountBD(en: any) {
   let towers = false, hokSlot = -1;
   en.onFrame.push(() => { if (!towers && en.city.heightData && en.city.mats) { towers = true; addTall(en, hokSlot); } });
