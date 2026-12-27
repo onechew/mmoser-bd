@@ -30,7 +30,10 @@ function companies(b: B) {
   const row = ({ c, w, k }: (typeof all)[number]) => { const r = el('div', `bd-row ${k}`), [name, ...note] = c.split(' ('), who = el('span', '', name); if (note.length) who.append(el('small', '', note.join(' (').replace(/\)$/, ''))); r.append(el('em', '', w?.label ?? ''), who); return r; };
   const floors = el('div', 'bd-floors'); floors.append(...known.map(row));
   if (rest.length) floors.append(el('h4', '', 'Floor not published'), ...rest.map(row));
-  const storeys = STOREYS[b.a], placed = known.filter((x) => x.w!.high > 0);
+  const storeys = STOREYS[b.a];
+  // "Top 9" of a tower whose height is known sits on its last nine floors
+  if (storeys) for (const x of known) { const top = /^Top (\d+)$/.exec(x.w!.label); if (top) x.w = { ...x.w!, low: storeys - +top[1] + 1, high: storeys }; }
+  const placed = known.filter((x) => x.w!.high > 0);
   if (!storeys || !placed.length) return [floors];
   // a small drawing of the whole tower, each company at its height
   const tower = el('div', 'bd-tower'), shaft = el('div', 'bd-shaft');
