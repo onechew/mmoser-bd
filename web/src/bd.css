@@ -104,3 +104,9 @@ html.embed .mast,html.embed .feedbox{left:16px!important}
 .bd-key label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 0}
 .bd-key input{width:15px;height:15px;margin:0;cursor:pointer}
 .bd-hok b{background:#2f6fe0;color:#fff;animation:none}.bd-hok i,.bd-hok i:after{background:#2f6fe0}.bd-hok i:after{animation:none}
+
+/* the tower drawing runs the full height of the list beside it */
+.bd-building{align-items:stretch}
+.bd-tower{flex:0 0 28px}
+.bd-shaft{flex:1;height:auto;min-height:200px;width:28px}
+.bd-shaft i{min-height:4px}

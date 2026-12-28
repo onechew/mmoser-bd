@@ -1,5 +1,9 @@
 import * as THREE from 'three';
-export const USE = { uByUse: { value: 0 }, uUse: { value: Array.from({ length: 70 }, () => new THREE.Vector2(1e9, 1e9)) }, uUseC: { value: Array.from({ length: 70 }, () => new THREE.Color(0, 0, 0)) } };
+export const USE = { uByUse: { value: 0 }, uUse: { value: Array.from({ length: 70 }, () => new THREE.Vector2(1e9, 1e9)) }, uUseC: { value: Array.from({ length: 70 }, () => new THREE.Color(0, 0, 0)) },
+  /** The building that was picked: its box (west, north, east, south), its height in metres (below zero for none) and how strongly to tint it. */
+  uSel: { value: new THREE.Vector4(0, 0, 0, 0) }, uSelH: { value: -1 }, uSelA: { value: 0 },
+  /** How many of the first slots keep their colour in the plain view as well. */
+  uKeep: { value: 0 } };
 
 /** Footprints to colour: west, north, east, south edges in metres and the slot in uUseC. */
 export const TARGETS: [number, number, number, number, number][] = [];
