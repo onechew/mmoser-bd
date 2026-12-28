@@ -54,13 +54,14 @@ export function tallNear(en: any, x: number, z: number, reach = 45) {
 }
 
 /** Put the towers in the scene, drawn with the city's own building material so they light up like the rest. */
-export function addTall(en: any, firstColour: number) {
+export function addTall(en: any, firstColour: number, more: { h: number; p: number[]; bu: number }[] = []) {
   const pos: number[] = [], attr: number[] = [], bu: number[] = [];
-  TALL.forEach(([h, ...p], n) => {
+  for (const m of more) { const xs = m.p.filter((_, i) => !(i % 2)), zs = m.p.filter((_, i) => i % 2); boxes.push({ h: m.h, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
+  [...TALL.map(([h, ...p], n) => ({ h, p, bu: n ? 0 : firstColour + 1 })), ...more].forEach(({ h, p, bu: own }, n) => {
     const ring: THREE.Vector2[] = [];
     for (let i = 0; i < p.length; i += 2) ring.push(new THREE.Vector2(p[i], p[i + 1]));
     const g = en.city.height(ring[0].x, ring[0].y), style = h > 100 ? 5 : 9;   // glass for the towers, modern for the rest
-    const put = (v: THREE.Vector2, up: number) => { pos.push(v.x / S, (g + up) / S, v.y / S, up / 4095.875); attr.push(style / 255, ((n * 53) % 256) / 255, Math.min(255, h <= 200 ? h : 200 + (h - 200) / 4) / 255, 0); bu.push(n ? 0 : firstColour + 1); };
+    const put = (v: THREE.Vector2, up: number) => { pos.push(v.x / S, (g + up) / S, v.y / S, up / 4095.875); attr.push(style / 255, ((n * 53) % 256) / 255, Math.min(255, h <= 200 ? h : 200 + (h - 200) / 4) / 255, 0); bu.push(own); };
     ring.forEach((a, i) => { const b = ring[(i + 1) % ring.length]; put(a, -2); put(b, -2); put(b, h); put(a, -2); put(b, h); put(a, h); });
     for (const f of THREE.ShapeUtils.triangulateShape(ring, [])) for (const i of f) put(ring[i], h);
   });

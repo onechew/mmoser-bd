@@ -5,7 +5,7 @@ import { toX, toZ } from '../../shared/geo.ts';
 const secret = (() => { try { return JSON.parse(sessionStorage.getItem('bd-map') ?? 'null'); } catch { return null; } })();
 const list: unknown = secret?.list ?? [];
 const FLOORS: Floors = secret?.floors ?? [], STOREYS: Record<string, number> = secret?.storeys ?? {};
-import { TARGETS, USE } from './use.ts';
+import { TARGETS, POINTS, USE } from './use.ts';
 import { score, places } from './search.ts';
 import './bd.css';
 import { floorOf, type Floors } from './floors.ts';
@@ -14,7 +14,7 @@ type B = { id: string; n: string; a: string; lat: number; lng: number; m: [strin
 if (window.top !== window) document.documentElement.classList.add('embed');
 // the map is only reached through the password page
 if (window.top === window && !secret) location.replace('../');
-const MM = '#f26a21', GN = '#e82011', HOK = '#2f6fe0';
+const MM = '#f26a21', GN = '#e82011', HOK = '#2f6fe0', COM = '#1f9d8a';
 /** HOK's studio address as published on hok.com. */
 const HOK_AT = '480 University Avenue';
 /** Footprint of that address in OpenStreetMap, in map metres. */
@@ -27,7 +27,7 @@ function companies(b: B) {
   const all = b.t.map(([c, f]) => ({ c, w: floorOf(FLOORS, b.a, c, f), k: b.m && c.startsWith(b.m[1]) ? 'mm' : b.g && c.startsWith(b.g) ? 'gn' : '' }));
   const height = (x: (typeof all)[number]) => (x.w!.label.startsWith('Top') ? 999 : x.w!.high);
   const known = all.filter((x) => x.w).sort((x, y) => height(y) - height(x)), rest = all.filter((x) => !x.w);
-  const row = ({ c, w, k }: (typeof all)[number]) => { const r = el('div', `bd-row ${k}`), [name, ...note] = c.split(' ('), who = el('span', '', name); if (note.length) who.append(el('small', '', note.join(' (').replace(/\)$/, ''))); r.append(el('i', `bd-cell ${w && w.high > 0 ? k || 'on' : ''}`), el('em', '', w?.label ?? ''), who); return r; };
+  const row = ({ c, w, k }: (typeof all)[number]) => { const r = el('div', `bd-row ${k}`), [name, ...note] = c.split(' ('), who = el('span', '', name); if (note.length) who.append(el('small', '', note.join(' (').replace(/\)$/, ''))); r.append(el('i', `bd-cell ${k || (w ? 'on' : '')}`), el('em', '', w?.label ?? ''), who); return r; };
   // top floor first; each row carries its own piece of the tower drawing, so the drawing lines up with the names
   const floors = el('div', 'bd-floors'); floors.append(...rest.filter((x) => x.k === 'mm').map(row), ...known.map(row), ...rest.filter((x) => x.k !== 'mm').map(row));
   return [floors];
@@ -36,7 +36,7 @@ const work = (b: B, who: string) => (who === b.m?.[1] && b.ind ? `${who} · ${b.
 const tags = (b: B) => [...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
 export function mountBD(en: any) {
   let towers = false, hokSlot = -1;
-  en.onFrame.push(() => { if (!towers && en.city.heightData && en.city.mats) { towers = true; addTall(en, hokSlot); } });
+  en.onFrame.push(() => { if (!towers && en.city.heightData && en.city.mats) { towers = true; addTall(en, hokSlot, ((secret?.more ?? []) as [string, number, ...number[]][]).filter(([id]) => modelSlot[id] !== undefined).map(([id, h, ...p]) => ({ h, p, bu: modelSlot[id] + 1 }))); } });
   const panel = el('aside', 'bd-panel');
   panel.hidden = true; document.body.append(panel);
   let open: string | null = null;
@@ -47,20 +47,25 @@ export function mountBD(en: any) {
     panel.replaceChildren(x, el('h2', '', b.n), el('small', '', b.a === b.n ? '' : b.a), ...tags(b), ...companies(b));
   };
   // only buildings whose footprint is confirmed take a colour; everything else stays grey
+  // one colour slot per group, so the number of buildings never runs into the limit of slots
   let slot = 0;
-  const painted: [number, string][] = [], shown: Record<string, boolean> = { [MM]: true, [GN]: true, [HOK]: true };
-  // M Moser's own office, projects and clients come first
-  [...(list as unknown as B[])].sort((p, q) => (p.m ? 0 : 1) - (q.m ? 0 : 1)).forEach((b) => {
-    const c = b.m ? MM : b.g ? GN : null;
-    if (!c || !b.f) return;
-    for (const [x0, z0, x1, z1] of b.f) { if (slot >= 70) return; TARGETS.push([x0, z0, x1, z1, slot]); painted.push([slot, c]); USE.uUseC.value[slot++].set(c); }
-  });
-  { const [x0, z0, x1, z1] = HOK_BOX; TARGETS.push([x0, z0, x1, z1, slot]); painted.push([slot, HOK]); hokSlot = slot; USE.uUseC.value[slot++].set(HOK); }
+  const painted: [number, string][] = [], shown: Record<string, boolean> = { [MM]: true, [GN]: true, [HOK]: true, [COM]: true };
+  const slotOf: Record<string, number> = {}, modelSlot: Record<string, number> = {};
+  for (const c of [HOK, MM, GN, COM]) { slotOf[c] = slot; painted.push([slot, c]); if (c === COM) USE.uUseA.value[slot] = 0.3; USE.uUseC.value[slot++].set(c); }
+  hokSlot = slotOf[HOK];
+  { const [x0, z0, x1, z1] = HOK_BOX; TARGETS.push([x0, z0, x1, z1, hokSlot]); }
+  for (const b of list as unknown as B[]) {
+    const c = b.m ? MM : b.g ? GN : COM;
+    // a footprint on file colours exactly that box; otherwise the model at the address takes the colour
+    if (b.f) { for (const [x0, z0, x1, z1] of b.f) TARGETS.push([x0, z0, x1, z1, slotOf[c]]); continue; }
+    if ((b as any).nc) continue;
+    POINTS.push([toX(b.lng), toZ(b.lat), slotOf[c]]); modelSlot[b.id] = slotOf[c];
+  }
   const apply = () => { for (const [i, c] of painted) if (shown[c]) USE.uUseC.value[i].set(c); else USE.uUseC.value[i].setRGB(-1, -1, -1); };
   // tick which firms to show, or all of them
   const key = el('div', 'bd-key'); key.hidden = true; document.body.append(key);
   const tick = (name: string, colour: string | null) => { const r = el('label', ''), box = document.createElement('input'); box.type = 'checkbox'; box.checked = true; if (colour) box.style.accentColor = colour; r.append(box, document.createTextNode(name)); key.append(r); return box; };
-  const all = tick('All', null), each = ([[MM, 'M Moser'], [GN, 'Gensler'], [HOK, 'HOK']] as const).map(([c, name]) => [c, tick(name, c)] as const);
+  const all = tick('All', null), each = ([[MM, 'M Moser'], [GN, 'Gensler'], [HOK, 'HOK'], [COM, 'Offices']] as const).map(([c, name]) => [c, tick(name, c)] as const);
   const sync = () => { for (const [c, box] of each) shown[c] = box.checked; all.checked = each.every(([, box]) => box.checked); apply(); };
   all.onchange = () => { for (const [, box] of each) box.checked = all.checked; sync(); };
   for (const [, box] of each) box.onchange = sync;
@@ -102,7 +107,8 @@ export function mountBD(en: any) {
         const hit = hits.sort((m, n) => n.top - m.top)[0], [x0, z0, x1, z1] = hit.box, tall = hit.top - hit.base;
         USE.uSel.value.set(Math.min(x0, x1) - 1.5, Math.min(z0, z1) - 1.5, Math.max(x0, x1) + 1.5, Math.max(z0, z1) + 1.5); USE.uSelH.value = Math.max(1, tall);
         at.x = hit.x; at.z = hit.z; at.top = hit.top;
-        en.rig.flyTo({ x: at.x, z: at.z, dist: Math.min(1600, Math.max(600, tall * 7)), tilt: 48 });
+        // on a phone the list covers the lower half and the bar the top, so stand further back to keep the building and its label clear of both
+        en.rig.flyTo({ x: at.x, z: at.z, dist: Math.min(1600, Math.max(600, tall * 7)) * (innerWidth <= 760 ? 1.45 : 1), tilt: 48 });
       }
     }
     USE.uSelA.value = 0.55 + 0.2 * Math.sin(performance.now() / 260);
@@ -175,6 +181,19 @@ export function mountBD(en: any) {
   addEventListener('pointerdown', (e) => { if ((e.target as HTMLElement).tagName === 'CANVAS') dragging = false; });
   addEventListener('pointermove', (e) => { const c = e.target as HTMLElement; if (c.tagName !== 'CANVAS') return; dragging = e.buttons > 0 && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5; c.classList.toggle('bd-drag', dragging); });
   addEventListener('pointerup', () => document.querySelector('canvas.bd-drag')?.classList.remove('bd-drag'));
+  // By use: the listed building under the pointer shows in full colour
+  let hovT = 0;
+  addEventListener('pointermove', (e) => {
+    const c = e.target as HTMLElement, off = () => { USE.uHovH.value = -1; c.classList?.remove('bd-over'); };
+    if (c.tagName !== 'CANVAS' || e.buttons || !USE.uByUse.value) { off(); return; }
+    if (performance.now() - hovT < 50) return; hovT = performance.now();
+    const hit = en.city.pick(en.rig.ray(e.clientX, e.clientY));
+    if (!hit) { off(); return; }
+    const [x0, z0, x1, z1] = hit.box, lo = Math.min(z0, z1), hi = Math.max(z0, z1);
+    const b = (list as unknown as B[]).find((v) => (v.f ? inside(v, hit.x, hit.z) : (() => { const bx = toX(v.lng), bz = toZ(v.lat); return bx >= x0 && bx <= x1 && bz >= lo && bz <= hi; })()));
+    if (!b || x1 - x0 > 250 || hi - lo > 250) { off(); return; }
+    USE.uHov.value.set(x0 - 1.5, lo - 1.5, x1 + 1.5, hi + 1.5); USE.uHovH.value = Math.max(1, hit.top - hit.base); c.classList.add('bd-over');
+  });
   q.oninput = fill; find.onclick = () => { const was = !drawer.hidden || !panel.hidden; shut(); drawer.hidden = was; if (was) return; const r = find.getBoundingClientRect(); drawer.style.left = `${Math.max(12, Math.min(r.left, innerWidth - 312))}px`; drawer.style.top = `${r.bottom + 8}px`; drawer.style.maxHeight = `${innerHeight - r.bottom - 24}px`; fill(); };
 }
 

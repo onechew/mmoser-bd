@@ -2,14 +2,33 @@ import * as THREE from 'three';
 export const USE = { uByUse: { value: 0 }, uUse: { value: Array.from({ length: 70 }, () => new THREE.Vector2(1e9, 1e9)) }, uUseC: { value: Array.from({ length: 70 }, () => new THREE.Color(0, 0, 0)) },
   /** The building that was picked: its box (west, north, east, south), its height in metres (below zero for none) and how strongly to tint it. */
   uSel: { value: new THREE.Vector4(0, 0, 0, 0) }, uSelH: { value: -1 }, uSelA: { value: 0 },
+  /** How strongly each slot shows in By use (1 = full colour), and the building under the pointer: its box and height (below zero for none). */
+  uUseA: { value: Array.from({ length: 70 }, () => 1) }, uHov: { value: new THREE.Vector4(0, 0, 0, 0) }, uHovH: { value: -1 },
   /** How many of the first slots keep their colour in the plain view as well. */
   uKeep: { value: 0 } };
 
 /** Footprints to colour: west, north, east, south edges in metres and the slot in uUseC. */
 export const TARGETS: [number, number, number, number, number][] = [];
 /** Mark every mesh that lies wholly inside one of the footprints, so only that building takes the colour. */
-export function paint(pos: ArrayLike<number>, attr: ArrayLike<number>, idx: ArrayLike<number>, cx: number, cz: number, sc: number, norm: number, half: number): Uint8Array | null {
+/** Addresses to colour without a footprint on file: x, z in metres and the slot. The building whose own box holds the point takes the colour. */
+export const POINTS: [number, number, number][] = [];
+export function paint(pos: ArrayLike<number>, attr: ArrayLike<number>, idx: ArrayLike<number>, cx: number, cz: number, sc: number, norm: number, half: number, info?: Int16Array): Uint8Array | null {
   const near = TARGETS.filter(([x0, z0, x1, z1]) => x1 > cx - half - 200 && x0 < cx + half + 200 && z1 > cz - half - 200 && z0 < cz + half + 200);
+  if (info) for (const [px, pz, slot] of POINTS) {
+    if (Math.abs(px - cx) > half + 200 || Math.abs(pz - cz) > half + 200) continue;
+    let best: [number, number, number, number, number] | null = null, top = -1; let hold = false, nd = Infinity;
+    // downtown the towers stand wall to wall, so stay close; on suburban lots the pin sits out by the road
+    const core = Math.abs(px) < 3000 && Math.abs(pz) < 3000, reach = core ? 30 : 70, low = core ? 80 : 24;
+    for (let k = 0; k < info.length; k += 7) {
+      const x0 = cx + info[k] / 4, x1 = cx + info[k + 2] / 4, za = cz - info[k + 3] / 4, zb = cz - info[k + 1] / 4, z0 = Math.min(za, zb), z1 = Math.max(za, zb);
+      if (x1 - x0 > 250 || z1 - z0 > 250) continue;
+      const d = Math.hypot(Math.max(x0 - px, 0, px - x1), Math.max(z0 - pz, 0, pz - z1)), h = info[k + 5] - info[k + 4];
+      // the model that holds the address; failing that, the nearest one close by (pins often sit at the street door)
+      if (d === 0) { if (!hold || h > top) { hold = true; top = h; best = [x0, z0, x1, z1, slot]; } }
+      else if (!hold && d <= reach && h >= low && d < nd) { nd = d; best = [x0, z0, x1, z1, slot]; }
+    }
+    if (best) near.push(best);
+  }
   if (!near.length) return null;
   const n = pos.length / 4, k = norm * sc;
   const par = new Int32Array(n); for (let i = 0; i < n; i++) par[i] = i;

@@ -114,3 +114,4 @@ html.embed .mast,html.embed .feedbox{left:16px!important}
 .bd-cell.mm{background:#f26a21}
 .bd-cell.gn{background:#ff6a5c}
 .bd-row:first-child .bd-cell{border-radius:3px 3px 0 0}
+canvas.bd-over{cursor:pointer}

@@ -108,7 +108,7 @@ export class City {
       if (s.wp) { const o = new THREE.Mesh(geom(s.wp, s.wa, s.wi, R), this.mats.waterFar); masked(o, 'gmask'); add(o, 4); }
       if (s.op) { const o = new THREE.Mesh(geom(s.op, s.oa, s.oi, R), this.mats.farov); masked(o, 'gmask'); add(o, 1); }
     } else if (t.kind === 'b' || t.kind === 'm') {
-      const o = new THREE.Mesh(geom(s.p, s.a, s.i, R + 200), this.mats.bld); add(o, 7, true); { const p = o.geometry.getAttribute('pos4'), bu = paint(s.p, s.a, s.i, t.cx, t.cz, SC, p.normalized ? 1 / 32767 : 1, 500); if (bu) o.geometry.setAttribute('bu', once(new THREE.BufferAttribute(bu, 1))); } if (t.kind === 'b') { t.info = s.info.slice(); t.names = head.names; } (t as any).bmesh = o; (t as any).dated = false; if (this.yearOn) void this.dated(t);
+      const o = new THREE.Mesh(geom(s.p, s.a, s.i, R + 200), this.mats.bld); add(o, 7, true); { const p = o.geometry.getAttribute('pos4'), bu = paint(s.p, s.a, s.i, t.cx, t.cz, SC, p.normalized ? 1 / 32767 : 1, 500, t.kind === 'b' ? s.info : undefined); if (bu) o.geometry.setAttribute('bu', once(new THREE.BufferAttribute(bu, 1))); } if (t.kind === 'b') { t.info = s.info.slice(); t.names = head.names; } (t as any).bmesh = o; (t as any).dated = false; if (this.yearOn) void this.dated(t);
     } else if (t.kind === 'l') { const o = new THREE.Mesh(geom(s.p, s.a, s.i, R), this.mats.bldFar); masked(o, 'bmask'); add(o, 7, true); { const p = o.geometry.getAttribute('pos4'), bu = paint(s.p, s.a, s.i, t.cx, t.cz, SC, p.normalized ? 1 / 32767 : 1, 2000); if (bu) o.geometry.setAttribute('bu', once(new THREE.BufferAttribute(bu, 1))); } (t as any).bmesh = o; (t as any).dated = false; if (this.yearOn) void this.dated(t); }
     else if (t.kind === 't') {
       if (s.t) {
