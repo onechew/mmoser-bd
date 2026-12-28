@@ -105,8 +105,12 @@ html.embed .mast,html.embed .feedbox{left:16px!important}
 .bd-key input{width:15px;height:15px;margin:0;cursor:pointer}
 .bd-hok b{background:#2f6fe0;color:#fff;animation:none}.bd-hok i,.bd-hok i:after{background:#2f6fe0}.bd-hok i:after{animation:none}
 
-/* the tower drawing runs the full height of the list beside it */
-.bd-building{align-items:stretch}
-.bd-tower{flex:0 0 28px}
-.bd-shaft{flex:1;height:auto;min-height:200px;width:28px}
-.bd-shaft i{min-height:4px}
+/* each row carries its piece of the tower drawing, so floors and names line up */
+.bd-floors{margin-top:8px}
+.bd-row{padding:0;align-items:stretch;gap:10px}
+.bd-row em,.bd-row span{padding:5px 0}
+.bd-cell{flex:0 0 14px;background:#2b2f39}
+.bd-cell.on{background:#9aa6bd}
+.bd-cell.mm{background:#f26a21}
+.bd-cell.gn{background:#ff6a5c}
+.bd-row:first-child .bd-cell{border-radius:3px 3px 0 0}

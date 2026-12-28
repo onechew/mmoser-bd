@@ -27,21 +27,10 @@ function companies(b: B) {
   const all = b.t.map(([c, f]) => ({ c, w: floorOf(FLOORS, b.a, c, f), k: b.m && c.startsWith(b.m[1]) ? 'mm' : b.g && c.startsWith(b.g) ? 'gn' : '' }));
   const height = (x: (typeof all)[number]) => (x.w!.label.startsWith('Top') ? 999 : x.w!.high);
   const known = all.filter((x) => x.w).sort((x, y) => height(y) - height(x)), rest = all.filter((x) => !x.w);
-  const row = ({ c, w, k }: (typeof all)[number]) => { const r = el('div', `bd-row ${k}`), [name, ...note] = c.split(' ('), who = el('span', '', name); if (note.length) who.append(el('small', '', note.join(' (').replace(/\)$/, ''))); r.append(el('em', '', w?.label ?? ''), who); return r; };
-  // the M Moser client or project leads the list, then the rest from the top floor down
-  const lead = (x: (typeof all)[number]) => (x.k === 'mm' ? 0 : 1);
-  const floors = el('div', 'bd-floors'); floors.append(...[...known, ...rest].sort((x, y) => lead(x) - lead(y)).map(row));
-  const storeys = STOREYS[b.a];
-  // "Top 9" of a tower whose height is known sits on its last nine floors
-  if (storeys) for (const x of known) { const top = /^Top (\d+)$/.exec(x.w!.label); if (top) x.w = { ...x.w!, low: storeys - +top[1] + 1, high: storeys }; }
-  const placed = known.filter((x) => x.w!.high > 0);
-  if (!storeys || !placed.length) return [floors];
-  // a small drawing of the whole tower, each company at its height
-  const tower = el('div', 'bd-tower'), shaft = el('div', 'bd-shaft');
-  for (const { w, k } of placed) { const part = el('i', k); part.style.bottom = `${((w!.low - 1) / storeys) * 100}%`; part.style.height = `${((w!.high - w!.low + 1) / storeys) * 100}%`; shaft.append(part); }
-  tower.append(el('b', '', String(storeys)), shaft, el('b', '', '1'));
-  const whole = el('div', 'bd-building'); whole.append(tower, floors);
-  return [whole];
+  const row = ({ c, w, k }: (typeof all)[number]) => { const r = el('div', `bd-row ${k}`), [name, ...note] = c.split(' ('), who = el('span', '', name); if (note.length) who.append(el('small', '', note.join(' (').replace(/\)$/, ''))); r.append(el('i', `bd-cell ${w && w.high > 0 ? k || 'on' : ''}`), el('em', '', w?.label ?? ''), who); return r; };
+  // top floor first; each row carries its own piece of the tower drawing, so the drawing lines up with the names
+  const floors = el('div', 'bd-floors'); floors.append(...rest.filter((x) => x.k === 'mm').map(row), ...known.map(row), ...rest.filter((x) => x.k !== 'mm').map(row));
+  return [floors];
 }
 const work = (b: B, who: string) => (who === b.m?.[1] && b.ind ? `${who} · ${b.ind}` : who === b.g && b.ind && !b.m ? `${who} · ${b.ind}` : who);
 const tags = (b: B) => [...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
@@ -60,32 +49,18 @@ export function mountBD(en: any) {
   // only buildings whose footprint is confirmed take a colour; everything else stays grey
   let slot = 0;
   const painted: [number, string][] = [], shown: Record<string, boolean> = { [MM]: true, [GN]: true, [HOK]: true };
-  // M Moser's own office, projects and clients come first: those slots stay orange in the plain view too
+  // M Moser's own office, projects and clients come first
   [...(list as unknown as B[])].sort((p, q) => (p.m ? 0 : 1) - (q.m ? 0 : 1)).forEach((b) => {
     const c = b.m ? MM : b.g ? GN : null;
-    if (b.m && b.f) USE.uKeep.value = slot + b.f.length;
     if (!c || !b.f) return;
     for (const [x0, z0, x1, z1] of b.f) { if (slot >= 70) return; TARGETS.push([x0, z0, x1, z1, slot]); painted.push([slot, c]); USE.uUseC.value[slot++].set(c); }
   });
   { const [x0, z0, x1, z1] = HOK_BOX; TARGETS.push([x0, z0, x1, z1, slot]); painted.push([slot, HOK]); hokSlot = slot; USE.uUseC.value[slot++].set(HOK); }
-  // every listed building carries a dot in its colour, in both views: orange M Moser, red Gensler, teal head offices, blue the rest
-  const HQ = '#19b3a6', CO = '#8ea6d8', headOffice = (b: B) => /\bHQ\b|head office|headquarters|home office/i.test(b.n + ' ' + b.t.map(([c]) => c).join(' '));
-  const kind = (b: B) => (b.m ? MM : b.g ? GN : headOffice(b) ? HQ : CO);
-  const all0 = list as unknown as B[], dotAt = new Float32Array(all0.length * 3), dotC = new Float32Array(all0.length * 3), dotY = all0.map(() => 0);
-  const disc = document.createElement('canvas'); disc.width = disc.height = 64; { const g = disc.getContext('2d')!; g.fillStyle = '#15171c'; g.beginPath(); g.arc(32, 32, 30, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(32, 32, 22, 0, 7); g.fill(); }
-  const dotG = new THREE.BufferGeometry(); dotG.setAttribute('position', new THREE.BufferAttribute(dotAt, 3)); dotG.setAttribute('color', new THREE.BufferAttribute(dotC, 3));
-  const dots = new THREE.Points(dotG, new THREE.PointsMaterial({ size: 13, sizeAttenuation: false, vertexColors: true, map: new THREE.CanvasTexture(disc), alphaTest: 0.5, depthTest: false, transparent: true, fog: false }));
-  dots.frustumCulled = false; dots.renderOrder = 45; en.scene.add(dots);
-  shown[HQ] = true; shown[CO] = true;
-  const setDots = () => { const col = new THREE.Color(); all0.forEach((b, i) => { const on = shown[kind(b)]; dotAt[i * 3] = toX(b.lng); dotAt[i * 3 + 1] = on ? dotY[i] + 8 : -9999; dotAt[i * 3 + 2] = toZ(b.lat); col.set(kind(b)); dotC[i * 3] = col.r; dotC[i * 3 + 1] = col.g; dotC[i * 3 + 2] = col.b; }); dotG.attributes.position.needsUpdate = true; dotG.attributes.color.needsUpdate = true; };
-  setDots();
-  // a dot rides on its roof once that part of the city has loaded
-  let seen = 0; en.onFrame.push(() => { if (performance.now() - seen < 900) return; seen = performance.now(); let moved = false; all0.forEach((b, i) => { if (dotY[i]) return; const r = en.city.roofNear(toX(b.lng), toZ(b.lat), 20, true); if (r) { dotY[i] = r.top; moved = true; } }); if (moved) setDots(); });
-  const apply = () => { setDots(); for (const [i, c] of painted) if (shown[c]) USE.uUseC.value[i].set(c); else USE.uUseC.value[i].setRGB(-1, -1, -1); };
+  const apply = () => { for (const [i, c] of painted) if (shown[c]) USE.uUseC.value[i].set(c); else USE.uUseC.value[i].setRGB(-1, -1, -1); };
   // tick which firms to show, or all of them
   const key = el('div', 'bd-key'); key.hidden = true; document.body.append(key);
   const tick = (name: string, colour: string | null) => { const r = el('label', ''), box = document.createElement('input'); box.type = 'checkbox'; box.checked = true; if (colour) box.style.accentColor = colour; r.append(box, document.createTextNode(name)); key.append(r); return box; };
-  const all = tick('All', null), each = ([[MM, 'M Moser'], [GN, 'Gensler'], [HOK, 'HOK'], [HQ, 'Head offices'], [CO, 'Other listed buildings']] as const).map(([c, name]) => [c, tick(name, c)] as const);
+  const all = tick('All', null), each = ([[MM, 'M Moser'], [GN, 'Gensler'], [HOK, 'HOK']] as const).map(([c, name]) => [c, tick(name, c)] as const);
   const sync = () => { for (const [c, box] of each) shown[c] = box.checked; all.checked = each.every(([, box]) => box.checked); apply(); };
   all.onchange = () => { for (const [, box] of each) box.checked = all.checked; sync(); };
   for (const [, box] of each) box.onchange = sync;
@@ -159,7 +134,7 @@ export function mountBD(en: any) {
   const row = (name: string, note: string, cls: string, f: () => void) => { const r = el('button', cls); r.append(el('span', '', name), el('em', '', note)); r.onclick = f; return r; };
   const fill = () => {
     const t = q.value.trim();
-    const hit = t ? found(t).map((x) => x.b) : (list as unknown as B[]).slice().sort((a, b) => Number(!!b.m) - Number(!!a.m));
+    const hit = t ? found(t).map((x) => x.b) : (list as unknown as B[]).slice().sort((a, b) => Number(!!b.m) - Number(!!a.m) || b.t.length - a.t.length || a.n.localeCompare(b.n)); // M Moser first, then the buildings with the most companies, then A to Z
     rows.replaceChildren(...hit.map((b) => row(b.n, b.m ? b.m[1] : b.g ?? String(b.t.length), b.m ? 'mm' : b.g ? 'gn' : '', () => go(b))));
     if (t.length < 3) return;
     clearTimeout(wait); wait = window.setTimeout(async () => {
