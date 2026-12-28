@@ -14,7 +14,7 @@ type B = { id: string; n: string; a: string; lat: number; lng: number; m: [strin
 if (window.top !== window) document.documentElement.classList.add('embed');
 // the map is only reached through the password page
 if (window.top === window && !secret) location.replace('../');
-const MM = '#f26a21', GN = '#e82011', HOK = '#2f6fe0', COM = '#1f9d8a';
+const MM = '#f26a21', GN = '#e82011', HOK = '#2f6fe0', COM = '#6db3ff';
 /** HOK's studio address as published on hok.com. */
 const HOK_AT = '480 University Avenue';
 /** Footprint of that address in OpenStreetMap, in map metres. */
@@ -51,7 +51,7 @@ export function mountBD(en: any) {
   let slot = 0;
   const painted: [number, string][] = [], shown: Record<string, boolean> = { [MM]: true, [GN]: true, [HOK]: true, [COM]: true };
   const slotOf: Record<string, number> = {}, modelSlot: Record<string, number> = {};
-  for (const c of [HOK, MM, GN, COM]) { slotOf[c] = slot; painted.push([slot, c]); if (c === COM) USE.uUseA.value[slot] = 0.3; USE.uUseC.value[slot++].set(c); }
+  for (const c of [HOK, MM, GN, COM]) { slotOf[c] = slot; painted.push([slot, c]); if (c === COM) USE.uUseA.value[slot] = 0.5; USE.uUseC.value[slot++].set(c); }
   hokSlot = slotOf[HOK];
   { const [x0, z0, x1, z1] = HOK_BOX; TARGETS.push([x0, z0, x1, z1, hokSlot]); }
   for (const b of list as unknown as B[]) {
@@ -171,7 +171,8 @@ export function mountBD(en: any) {
     if (!card || card.hidden || !s || s.t === 'entity' || s.x === undefined || card.querySelector('.bd-add')) return;
     const b = near(s.x, s.z); if (!b) return;
     // a building we know: zoom in on it and show who is on which floor
-    if (s.t === 'building' || s.t === 'place') { app.select(null); open = null; show(b); mark(s.x, s.z, b.n); return; }
+    // a building clicked on the map opens exactly as it does from the list
+    if (s.t === 'building' || s.t === 'place') { app.select(null); go(b); return; }
     const box = el('div', 'bd-add'); box.append(...tags(b), el('h3', '', 'Companies'), ...companies(b));
     const head = card.firstElementChild; if (head) head.after(box); else card.append(box);
   };

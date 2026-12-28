@@ -101,7 +101,7 @@ void main(){
   if(H>120.&&vH>H-1.6&&up<.5&&fract((vP.x+vP.z)*.06+r)>.93) c+=vec3(1.,.05,.02)*uLamps*.9*(.35+.65*smoothstep(-.2,.8,sin(uTime*1.6+r*20.)));
   if(uXray>.01){ c=mix(c,c*.28+vec3(.012,.018,.026),uXray); }
   if(uByUse<.5&&vBu>.5&&vBu<uKeep+.5){ vec3 own=uUseC[int(vBu+.5)-1]; if(own.r>=0.) c=mix(c,own*(up>.32?1.15:.82),.86); }
-  if(uByUse>.5){ int k=int(vBu+.5)-1; vec3 own=k>=0?uUseC[k]:vec3(-1.); vec3 g=mix(c,vec3(dot(c,vec3(.3,.59,.11))),.92)*.72; if(own.r>=0.){ float a=uUseA[k]; bool hv=uHovH>0.&&vW.x>uHov.x&&vW.x<uHov.z&&vW.z>uHov.y&&vW.z<uHov.w&&abs(H-uHovH)<max(6.,uHovH*.12); if(hv) a=1.; c=mix(g,own*(up>.32?1.2:.85)*(hv?1.12:1.)+emit*.3,a); } else c=g; }
+  if(uByUse>.5){ int k=int(vBu+.5)-1; vec3 own=k>=0?uUseC[k]:vec3(-1.); vec3 g=mix(c,vec3(dot(c,vec3(.3,.59,.11))),.92)*.72; if(own.r>=0.){ float a=uUseA[k]; bool hv=uHovH>0.&&vW.x>uHov.x&&vW.x<uHov.z&&vW.z>uHov.y&&vW.z<uHov.w&&abs(H-uHovH)<max(6.,uHovH*.12); if(a<.99) c=mix(c,own*(up>.32?1.15:.8),hv?.82:a); else c=own*(up>.32?1.2:.85)*(hv?1.12:1.)+emit*.3; } else c=g; }
   ${'' /* the picked building takes a blue wash on its own walls and roof, so the mark has the shape of the building */}
   if(uSelH>0.&&vW.x>uSel.x&&vW.x<uSel.z&&vW.z>uSel.y&&vW.z<uSel.w&&abs(H-uSelH)<max(6.,uSelH*.12)) c=mix(c,vec3(.24,.48,1.)*(up>.32?1.15:.8),uSelA);
   gl_FragColor=vec4(fog(c,vW,cameraPosition),1.);
