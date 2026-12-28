@@ -12,9 +12,12 @@ export const TARGETS: [number, number, number, number, number][] = [];
 /** Mark every mesh that lies wholly inside one of the footprints, so only that building takes the colour. */
 /** Addresses to colour without a footprint on file: x, z in metres and the slot. The building whose own box holds the point takes the colour. */
 export const POINTS: [number, number, number][] = [];
+/** The building each address took its colour on: its box and the address's place in POINTS. A click inside one opens that address. */
+export const PAINTED: [number, number, number, number, number][] = [];
 export function paint(pos: ArrayLike<number>, attr: ArrayLike<number>, idx: ArrayLike<number>, cx: number, cz: number, sc: number, norm: number, half: number, info?: Int16Array): Uint8Array | null {
   const near = TARGETS.filter(([x0, z0, x1, z1]) => x1 > cx - half - 200 && x0 < cx + half + 200 && z1 > cz - half - 200 && z0 < cz + half + 200);
-  if (info) for (const [px, pz, slot] of POINTS) {
+  if (info) for (let pi = 0; pi < POINTS.length; pi++) {
+    const [px, pz, slot] = POINTS[pi];
     if (Math.abs(px - cx) > half + 200 || Math.abs(pz - cz) > half + 200) continue;
     let best: [number, number, number, number, number] | null = null, top = -1; let hold = false, nd = Infinity;
     // downtown the towers stand wall to wall, so stay close; on suburban lots the pin sits out by the road
@@ -27,7 +30,7 @@ export function paint(pos: ArrayLike<number>, attr: ArrayLike<number>, idx: Arra
       if (d === 0) { if (!hold || h > top) { hold = true; top = h; best = [x0, z0, x1, z1, slot]; } }
       else if (!hold && d <= reach && h >= low && d < nd) { nd = d; best = [x0, z0, x1, z1, slot]; }
     }
-    if (best) near.push(best);
+    if (best) { near.push(best); const [x0, z0, x1, z1] = best; if (!PAINTED.some((q) => q[4] === pi && q[0] === x0 && q[1] === z0 && q[2] === x1 && q[3] === z1)) PAINTED.push([x0, z0, x1, z1, pi]); }
   }
   if (!near.length) return null;
   const n = pos.length / 4, k = norm * sc;

@@ -5,7 +5,7 @@ import { toX, toZ } from '../../shared/geo.ts';
 const secret = (() => { try { return JSON.parse(sessionStorage.getItem('bd-map') ?? 'null'); } catch { return null; } })();
 const list: unknown = secret?.list ?? [];
 const FLOORS: Floors = secret?.floors ?? [], STOREYS: Record<string, number> = secret?.storeys ?? {};
-import { TARGETS, POINTS, USE } from './use.ts';
+import { TARGETS, POINTS, PAINTED, USE } from './use.ts';
 import { score, places } from './search.ts';
 import './bd.css';
 import { floorOf, type Floors } from './floors.ts';
@@ -51,15 +51,21 @@ export function mountBD(en: any) {
   let slot = 0;
   const painted: [number, string][] = [], shown: Record<string, boolean> = { [MM]: true, [GN]: true, [HOK]: true, [COM]: true };
   const slotOf: Record<string, number> = {}, modelSlot: Record<string, number> = {};
+  /** The listed building behind each entry of POINTS, and the outline of each added model. */
+  const pointB: B[] = [], modelBox: [number, number, number, number, B, number][] = [];
   for (const c of [HOK, MM, GN, COM]) { slotOf[c] = slot; painted.push([slot, c]); if (c === COM) USE.uUseA.value[slot] = 0.5; USE.uUseC.value[slot++].set(c); }
   hokSlot = slotOf[HOK];
   { const [x0, z0, x1, z1] = HOK_BOX; TARGETS.push([x0, z0, x1, z1, hokSlot]); }
   for (const b of list as unknown as B[]) {
     const c = b.m ? MM : b.g ? GN : COM;
+    // a tower drawn from its own outline: it carries the colour and is the one picked for this address
+    const mo = ((secret?.more ?? []) as [string, number, ...number[]][]).find(([id]) => id === b.id);
+    if (mo) { const p = mo.slice(2) as number[], xs = p.filter((_, i) => !(i % 2)), zs = p.filter((_, i) => i % 2); modelBox.push([Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), b, mo[1]]); modelSlot[b.id] = slotOf[c]; }
     // a footprint on file colours exactly that box; otherwise the model at the address takes the colour
     if (b.f) { for (const [x0, z0, x1, z1] of b.f) TARGETS.push([x0, z0, x1, z1, slotOf[c]]); continue; }
     if ((b as any).nc) continue;
-    POINTS.push([toX(b.lng), toZ(b.lat), slotOf[c]]); modelSlot[b.id] = slotOf[c];
+    POINTS.push([toX(b.lng), toZ(b.lat), slotOf[c]]); pointB.push(b); modelSlot[b.id] = slotOf[c];
+
   }
   const apply = () => { for (const [i, c] of painted) if (shown[c]) USE.uUseC.value[i].set(c); else USE.uUseC.value[i].setRGB(-1, -1, -1); };
   // tick which firms to show, or all of them
@@ -86,22 +92,32 @@ export function mountBD(en: any) {
   addEventListener('resize', place); setInterval(place, 1000); requestAnimationFrame(place);
   // a pin with a pulsing ring over whatever was searched for
   const pin = el('div', 'bd-pin'), pinName = el('b', ''); pin.hidden = true; pin.append(pinName, el('i', '')); document.body.append(pin);
-  let at: { x: number; z: number; top: number | null } | null = null;
+  let at: { x: number; z: number; top: number | null; b?: B } | null = null;
   // the building that was found is tinted on its own walls and roof
   const clear = () => { USE.uSelH.value = -1; };
   const unmark = () => { at = null; pin.hidden = true; clear(); };
-  const mark = (x: number, z: number, name: string) => { clear(); at = { x, z, top: null }; pinName.textContent = name; en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
+  const mark = (x: number, z: number, name: string, b?: B) => { clear(); at = { x, z, top: null, b }; pinName.textContent = name; en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
   (window as any).bdMark = mark;
   en.onFrame.push(() => {
     if (!at) return;
     // once the buildings are loaded, wrap the one at the address and frame the whole of it
     if (at.top === null && en.mpp < 3) {
-      // the tallest block at or right beside the address: towers sit on wider podiums
-      const hits: any[] = [], tower = tallNear(en, at.x, at.z);
-      if (tower) hits.push(tower);
-      for (const r of [0, 15, 30, 45]) for (let k = 0; k < (r ? 8 : 1); k++) {
-        const hit = en.city.pick(new THREE.Ray(new THREE.Vector3(at.x + r * Math.cos((k * Math.PI) / 4), 2000, at.z + r * Math.sin((k * Math.PI) / 4)), new THREE.Vector3(0, -1, 0)));
-        if (hit) hits.push(hit);
+      // the building's own tower when one is drawn; else the tallest block inside its footprint; else the block at the address and any tower standing on it
+      const hits: any[] = [], down = (x: number, z: number) => en.city.pick(new THREE.Ray(new THREE.Vector3(x, 2000, z), new THREE.Vector3(0, -1, 0)));
+      const own = at.b && modelBox.find((q) => q[4] === at!.b);
+      if (own) { const [x0, z0, x1, z1, , h] = own, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, base = en.city.height(cx, cz); hits.push({ x: cx, z: cz, base, top: base + h, box: [x0, z0, x1, z1] }); }
+      else if (at.b?.f) { for (const [x0, z0, x1, z1] of at.b.f) for (let i = 1; i < 6; i++) for (let j = 1; j < 6; j++) { const hit = down(x0 + ((x1 - x0) * i) / 6, z0 + ((z1 - z0) * j) / 6); if (hit) hits.push(hit); } }
+      else {
+        const tower = tallNear(en, at.x, at.z, 8), here = down(at.x, at.z);
+        if (tower) hits.push(tower);
+        if (here) hits.push(here);
+        const span = (h: any) => { const [x0, z0, x1, z1] = h.box; return [Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1), Math.max(z0, z1)]; };
+        for (const r of [15, 30, 45]) {
+          const ring: any[] = [];
+          for (let k = 0; k < 8; k++) { const hit = down(at.x + r * Math.cos((k * Math.PI) / 4), at.z + r * Math.sin((k * Math.PI) / 4)); if (hit) ring.push(hit); }
+          if (here) { const [a0, b0, a1, b1] = span(here); hits.push(...ring.filter((h) => { const [x0, z0, x1, z1] = span(h); return x0 >= a0 - 3 && x1 <= a1 + 3 && z0 >= b0 - 3 && z1 <= b1 + 3; })); }
+          else if (!hits.length && ring.length) hits.push(...ring);
+        }
       }
       if (hits.length) {
         const hit = hits.sort((m, n) => n.top - m.top)[0], [x0, z0, x1, z1] = hit.box, tall = hit.top - hit.base;
@@ -116,7 +132,7 @@ export function mountBD(en: any) {
     pin.hidden = v.z > 1;
     pin.style.transform = `translate(${r.left + ((v.x + 1) / 2) * r.width}px, ${r.top + ((1 - v.y) / 2) * r.height}px)`;
   });
-  const go = (b: B) => { drawer.hidden = true; open = null; show(b); mark(toX(b.lng), toZ(b.lat), b.m && !home(b) ? `${b.m[1]} · ${b.n}` : b.n); };
+  const go = (b: B) => { drawer.hidden = true; open = null; show(b); mark(toX(b.lng), toZ(b.lat), b.m && !home(b) ? `${b.m[1]} · ${b.n}` : b.n, b); };
   const found = (q: string) => {
     if (q.trim().length < 2) return [];
     return (list as unknown as B[]).flatMap((b) => {
@@ -154,7 +170,20 @@ export function mountBD(en: any) {
   q.addEventListener('keydown', (e) => { if (e.key === 'Enter') rows.querySelector('button')?.click(); });
   let down: [number, number] = [0, 0];
   addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
-  addEventListener('pointerup', (e) => { if ((e.target as HTMLElement).tagName === 'CANVAS' && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { open = null; panel.hidden = true; drawer.hidden = true; unmark(); } }, true);
+  // a click on a tower drawn from its own outline opens that building, even above the roof of the city model under it
+  let forced: B | null = null;
+  const tower = (e: PointerEvent): B | null => {
+    const ray = en.rig.ray(e.clientX, e.clientY) as THREE.Ray, at = new THREE.Vector3(); let hit: B | null = null, t = Infinity;
+    for (const [x0, z0, x1, z1, b, h] of modelBox) { const base = en.city.height((x0 + x1) / 2, (z0 + z1) / 2); if (ray.intersectBox(new THREE.Box3(new THREE.Vector3(x0, base, z0), new THREE.Vector3(x1, base + h, z1)), at)) { const d = at.distanceTo(ray.origin); if (d < t) { t = d; hit = b; } } }
+    const city = en.city.pick(ray);
+    return hit && (!city || t <= city.point.distanceTo(ray.origin) + 2) ? hit : null;
+  };
+  addEventListener('pointerup', (e) => {
+    if ((e.target as HTMLElement).tagName !== 'CANVAS' || Math.hypot(e.clientX - down[0], e.clientY - down[1]) >= 6) return;
+    open = null; panel.hidden = true; drawer.hidden = true; unmark();
+    forced = tower(e);
+    if (forced) setTimeout(() => { const b = forced; forced = null; if (b) { (window as any).lb?.app?.select(null); go(b); } }, 80);
+  }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
   const inside = (b: B, x: number, z: number) => !!b.f?.some(([x0, z0, x1, z1]) => x >= x0 - 3 && x <= x1 + 3 && z >= z0 - 3 && z <= z1 + 3);
   /** A listed building whose point sits inside the building that was clicked (podiums and whole complexes aside). */
@@ -165,9 +194,18 @@ export function mountBD(en: any) {
     if (x1 - x0 > 120 || hi - lo > 120) return null;
     return (list as unknown as B[]).find((b) => { if (b.f) return false; const bx = toX(b.lng), bz = toZ(b.lat); return bx >= x0 && bx <= x1 && bz >= lo && bz <= hi; }) ?? null;
   };
-  const near = (x: number, z: number) => { let best: B | null = null, bd = 25; for (const b of list as unknown as B[]) { if (b.f) { if (inside(b, x, z)) return b; continue; } const d = Math.hypot(toX(b.lng) - x, toZ(b.lat) - z); if (d < bd) { bd = d; best = b; } } return best ?? within(x, z); };
+  /** The listed building whose colour the clicked model carries in By use, so every coloured building opens the same panel. */
+  const coloured = (x: number, z: number) => {
+    let best: B | null = null, area = Infinity;
+    const take = (x0: number, z0: number, x1: number, z1: number, b: B) => { const s = (x1 - x0) * (z1 - z0); if (x >= x0 - 3 && x <= x1 + 3 && z >= z0 - 3 && z <= z1 + 3 && s < area) { area = s; best = b; } };
+    for (const [x0, z0, x1, z1, pi] of PAINTED) take(x0, z0, x1, z1, pointB[pi]);
+    for (const [x0, z0, x1, z1, b] of modelBox) take(x0, z0, x1, z1, b);
+    return best;
+  };
+  const near = (x: number, z: number) => { let best: B | null = null, bd = 25; for (const b of list as unknown as B[]) { if (b.f) { if (inside(b, x, z)) return b; continue; } const d = Math.hypot(toX(b.lng) - x, toZ(b.lat) - z); if (d < bd) { bd = d; best = b; } } return best ?? within(x, z) ?? coloured(x, z); };
   const extend = () => {
     const app = (window as any).lb?.app, s = app?.sel, card = document.querySelector('.panel') as HTMLElement | null;
+    if (forced) return;
     if (!card || card.hidden || !s || s.t === 'entity' || s.x === undefined || card.querySelector('.bd-add')) return;
     const b = near(s.x, s.z); if (!b) return;
     // a building we know: zoom in on it and show who is on which floor
