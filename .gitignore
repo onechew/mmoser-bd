@@ -5,3 +5,4 @@ web/public/city*
 data/
 make-password.html
 
+.env
