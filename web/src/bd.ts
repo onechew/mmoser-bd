@@ -35,6 +35,7 @@ function companies(b: B) {
 const work = (b: B, who: string) => (who === b.m?.[1] && b.ind ? `${who} · ${b.ind}` : who === b.g && b.ind && !b.m ? `${who} · ${b.ind}` : who);
 const tags = (b: B) => [...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
 export function mountBD(en: any) {
+  let box: DOMRect | null = null; const cityBox = () => (box ??= document.getElementById('city')!.getBoundingClientRect()); addEventListener('resize', () => { box = null; }); new ResizeObserver(() => { box = null; }).observe(document.getElementById('city')!); addEventListener('scroll', () => { box = null; }, true);
   // on-screen camera controls: turn, north, tilt, zoom
   {
     const rig = en.rig, nav = el('div', 'bd-nav'), cl = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -53,14 +54,15 @@ export function mountBD(en: any) {
       const b = document.createElement('button'); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label); b.innerHTML = icon; nav.append(b);
       if (label === 'Face north') { north = b.firstElementChild as HTMLElement; b.addEventListener('click', () => { rig.user?.(true); act(1); }); continue; }
       let held = 0, last = 0;
-      const step = (t: number) => { const dt = Math.min(0.05, (t - last) / 1000); last = t; rig.user?.(true); act(dt); held = requestAnimationFrame(step); };
+      const step = (t: number) => { const dt = Math.min(0.05, (t - last) / 1000); last = t; act(dt); held = requestAnimationFrame(step); };
       const stop = () => { cancelAnimationFrame(held); held = 0; };
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (held) return; b.setPointerCapture(e.pointerId); rig.user?.(true); act(0.12); last = performance.now(); held = requestAnimationFrame(step); });
       for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, stop);
       b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rig.user?.(true); act(0.2); } });
     }
+    nav.addEventListener('contextmenu', (e) => e.preventDefault());
     document.body.append(nav);
-    en.onFrame.push(() => { if (north) north.style.transform = `rotate(${-rig.pose.az}deg)`; });
+    let shownAz = NaN; en.onFrame.push(() => { const a = Math.round(rig.pose.az * 2) / 2; if (north && a !== shownAz) { shownAz = a; north.style.transform = `rotate(${-a}deg)`; } });
   }
   let towers = false, hokSlot = -1;
   en.onFrame.push(() => { if (!towers && en.city.heightData && en.city.mats) { towers = true; addTall(en, hokSlot, ((secret?.more ?? []) as [string, number, ...number[]][]).filter(([id]) => modelSlot[id] !== undefined).map(([id, h, ...p]) => ({ h, p, bu: modelSlot[id] + 1 }))); } });
@@ -155,7 +157,7 @@ export function mountBD(en: any) {
       }
     }
     USE.uSelA.value = 0.55 + 0.2 * Math.sin(performance.now() / 260);
-    const v = new THREE.Vector3(at.x, at.top ?? en.city.height(at.x, at.z), at.z).project(en.rig.cam), r = document.getElementById('city')!.getBoundingClientRect();
+    const v = new THREE.Vector3(at.x, at.top ?? en.city.height(at.x, at.z), at.z).project(en.rig.cam), r = cityBox();
     pin.hidden = v.z > 1;
     pin.style.transform = `translate(${r.left + ((v.x + 1) / 2) * r.width}px, ${r.top + ((1 - v.y) / 2) * r.height}px)`;
   });
@@ -173,7 +175,7 @@ export function mountBD(en: any) {
   const flag = el('div', 'bd-pin bd-hok'); flag.hidden = true; flag.append(el('b', '', 'HOK'), el('i', '')); document.body.append(flag);
   en.onFrame.push(() => {
     if (!USE.uByUse.value || !shown[HOK]) { flag.hidden = true; return; }
-    const v = new THREE.Vector3(hok.x, en.city.height(hok.x, hok.z) + 180, hok.z).project(en.rig.cam), r = document.getElementById('city')!.getBoundingClientRect();
+    const v = new THREE.Vector3(hok.x, en.city.height(hok.x, hok.z) + 180, hok.z).project(en.rig.cam), r = cityBox();
     flag.hidden = v.z > 1;
     flag.style.transform = `translate(${r.left + ((v.x + 1) / 2) * r.width}px, ${r.top + ((1 - v.y) / 2) * r.height}px)`;
   });
