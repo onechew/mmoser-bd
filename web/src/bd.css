@@ -115,3 +115,10 @@ html.embed .mast,html.embed .feedbox{left:16px!important}
 .bd-cell.gn{background:#ff6a5c}
 .bd-row:first-child .bd-cell{border-radius:3px 3px 0 0}
 canvas.bd-over{cursor:pointer}
+.bd-nav{position:fixed;right:12px;top:120px;z-index:5;display:flex;flex-direction:column;padding:4px;border-radius:10px;background:#15171cf2}
+.bd-nav button{width:38px;height:38px;display:grid;place-items:center;background:none;border:0;padding:0;border-radius:7px;color:#ece9e2;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.bd-nav button:hover,.bd-nav button:active{background:#ffffff1f}
+.bd-nav button:focus-visible{background:#ffffff33;outline:0}
+body:has(.bd-panel:not([hidden])) .bd-nav{right:344px}
+@media (max-width:760px){.bd-nav{top:70px}.bd-nav button{width:34px;height:34px}body:has(.bd-panel:not([hidden])) .bd-nav,body:has(.bd-list:not([hidden])) .bd-nav{display:none}}
+html.embed .bd-nav{top:64px}

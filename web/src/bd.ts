@@ -35,6 +35,33 @@ function companies(b: B) {
 const work = (b: B, who: string) => (who === b.m?.[1] && b.ind ? `${who} · ${b.ind}` : who === b.g && b.ind && !b.m ? `${who} · ${b.ind}` : who);
 const tags = (b: B) => [...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
 export function mountBD(en: any) {
+  // on-screen camera controls: turn, north, tilt, zoom
+  {
+    const rig = en.rig, nav = el('div', 'bd-nav'), cl = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+    const svg = (d: string) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const acts: [string, string, (k: number) => void][] = [
+      ['Turn left', svg('<path d="M4 4v5h5"/><path d="M4.6 9A8 8 0 1 1 4 12"/>'), (k) => { rig.goal.az -= 70 * k; }],
+      ['Face north', '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l4.5 9L12 21l-4.5-9z" fill="#e5533c"/></svg>', () => { rig.goal.az = Math.round(rig.goal.az / 360) * 360; }],
+      ['Turn right', svg('<path d="M20 4v5h-5"/><path d="M19.4 9A8 8 0 1 0 20 12"/>'), (k) => { rig.goal.az += 70 * k; }],
+      ['Tilt up', svg('<path d="M6 15l6-6 6 6"/>'), (k) => { rig.goal.tilt = cl(rig.goal.tilt - 40 * k, 12, 89); }],
+      ['Tilt down', svg('<path d="M6 9l6 6 6-6"/>'), (k) => { rig.goal.tilt = cl(rig.goal.tilt + 40 * k, 12, 89); }],
+      ['Zoom in', svg('<path d="M12 5v14M5 12h14"/>'), (k) => { rig.goal.dist = cl(rig.goal.dist * Math.exp(-1.4 * k), 220, 130000); }],
+      ['Zoom out', svg('<path d="M5 12h14"/>'), (k) => { rig.goal.dist = cl(rig.goal.dist * Math.exp(1.4 * k), 220, 130000); }],
+    ];
+    let north: HTMLElement | null = null;
+    for (const [label, icon, act] of acts) {
+      const b = document.createElement('button'); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label); b.innerHTML = icon; nav.append(b);
+      if (label === 'Face north') { north = b.firstElementChild as HTMLElement; b.addEventListener('click', () => { rig.user?.(true); act(1); }); continue; }
+      let held = 0, last = 0;
+      const step = (t: number) => { const dt = Math.min(0.05, (t - last) / 1000); last = t; rig.user?.(true); act(dt); held = requestAnimationFrame(step); };
+      const stop = () => { cancelAnimationFrame(held); held = 0; };
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (held) return; b.setPointerCapture(e.pointerId); rig.user?.(true); act(0.12); last = performance.now(); held = requestAnimationFrame(step); });
+      for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, stop);
+      b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rig.user?.(true); act(0.2); } });
+    }
+    document.body.append(nav);
+    en.onFrame.push(() => { if (north) north.style.transform = `rotate(${-rig.pose.az}deg)`; });
+  }
   let towers = false, hokSlot = -1;
   en.onFrame.push(() => { if (!towers && en.city.heightData && en.city.mats) { towers = true; addTall(en, hokSlot, ((secret?.more ?? []) as [string, number, ...number[]][]).filter(([id]) => modelSlot[id] !== undefined).map(([id, h, ...p]) => ({ h, p, bu: modelSlot[id] + 1 }))); } });
   const panel = el('aside', 'bd-panel');
