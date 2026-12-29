@@ -7,8 +7,8 @@
   "description": "A miniature Toronto that runs on the real city's data.",
   "tz": "America/Toronto",
   "center": {
-    "lat": 43.65,
-    "lon": -79.38
+    "lat": 43.651,
+    "lon": -79.381
   },
   "bounds": {
     "south": 43.29,

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { depthMaterial } from './engine/buildings.ts';
+import { toX, toZ } from '../../shared/geo.ts';
 
 /** Towers that the city tiles do not have: 480 University Ave and Humber Bay Shores.
     Outlines and heights from OpenStreetMap (ODbL), outlines simplified. Each row: height in metres, then x,z pairs in map metres. */
@@ -38,6 +39,8 @@ const TALL: number[][] = [
   [37, -7688,2196, -7716,2208, -7728,2227, -7707,2284, -7693,2267, -7702,2232, -7662,2227, -7637,2215],
 ];
 
+// the rows above are metres from 43.65 N, 79.38 W; the map counts from the city's centre
+{ const ox = toX(-79.38), oz = toZ(43.65); for (const r of TALL) for (let i = 1; i < r.length; i++) r[i] += i % 2 ? ox : oz; }
 const S = 2047.9375;   // the city shader reads positions in these units
 const boxes = TALL.map(([h, ...p]) => {
   const xs = p.filter((_, i) => !(i % 2)), zs = p.filter((_, i) => i % 2);

@@ -1,5 +1,5 @@
 /** Static hosting: city files come out of packs, and traffic is simulated in the page. */
-import { toLat, toLon } from '../../shared/geo.ts';
+import { toLat, toLon, toX, toZ } from '../../shared/geo.ts';
 const real = window.fetch.bind(window);
 const cityFile = (path: string) => real('city/' + path);
 /** The always-running copy of the server (render.yaml). Until it answers, the 15 minute snapshot is shown. */
@@ -22,7 +22,7 @@ const at = (l: Line, d: number) => { let a = 0, b = l.s.length - 1; while (b - a
 
 interface V { id: string; kind: string; label: string; line: Line; off: number; v: number; dir: number; color?: string; route?: string; alt?: [number, number]; loop?: boolean }
 const fleet: V[] = [];
-const ll = (pts: [number, number][]) => { const a: number[] = []; const M = 111105.4, L = 80676.15; for (const [la, lo] of pts) a.push((lo + 79.38) * L, -(la - 43.65) * M); return mk(a, 0, 2); };
+const ll = (pts: [number, number][]) => { const a: number[] = []; for (const [la, lo] of pts) a.push(toX(lo), toZ(la)); return mk(a, 0, 2); };
 function fixed() {
   const T: [number, number] = [43.6398, -79.3755];
   ([['Centre Island', [[43.6345, -79.3748], [43.6228, -79.3742]]], ['Wards Island', [[43.6360, -79.3660], [43.6316, -79.3572]]], ['Hanlans Point', [[43.6345, -79.3825], [43.6297, -79.3880]]]] as [string, [number, number][]][]).forEach(([n, p], i) => { const line = ll([T, ...p]); for (let k = 0; k < 2; k++) fleet.push({ id: `f${i}${k}`, kind: 'ferry', label: n + ' ferry', line, off: (k + i * 0.2) * line.s[line.s.length - 1], v: 5, dir: 1 }); });

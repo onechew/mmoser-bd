@@ -4,6 +4,10 @@ import { toX, toZ } from '../../shared/geo.ts';
 // Client data is never in the source: it arrives after the password unlocks it.
 const secret = (() => { try { return JSON.parse(sessionStorage.getItem('bd-map') ?? 'null'); } catch { return null; } })();
 const list: unknown = secret?.list ?? [];
+// outlines and boxes on file are metres from 43.65 N, 79.38 W; the map counts from the city's centre, so they move by the difference
+const OX = toX(-79.38), OZ = toZ(43.65);
+for (const b of list as { f?: number[][] }[]) if (b.f) b.f = b.f.map(([x0, z0, x1, z1]) => [x0 + OX, z0 + OZ, x1 + OX, z1 + OZ]);
+for (const r of (secret?.more ?? []) as number[][]) for (let i = 2; i < r.length; i++) r[i] += i % 2 ? OZ : OX;
 const FLOORS: Floors = secret?.floors ?? [], STOREYS: Record<string, number> = secret?.storeys ?? {};
 import { TARGETS, POINTS, PAINTED, USE } from './use.ts';
 import { score, places } from './search.ts';
@@ -18,7 +22,7 @@ const MM = '#f26a21', GN = '#e82011', HOK = '#2f6fe0', COM = '#6db3ff';
 /** HOK's studio address as published on hok.com. */
 const HOK_AT = '480 University Avenue';
 /** Footprint of that address in OpenStreetMap, in map metres. */
-const HOK_BOX: [number, number, number, number] = [-752, -592, -704, -531];
+const HOK_BOX: [number, number, number, number] = [-752 + OX, -592 + OZ, -704 + OX, -531 + OZ];
 const home = (b: B) => b.m?.[1] === 'M Moser';
 const floorOrder = (f: string) => (/^floor/i.test(f) ? Number(/\d+/.exec(f)?.[0] ?? 800) : 900);
 const el = (tag: string, cls: string, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
@@ -39,10 +43,10 @@ export function mountBD(en: any) {
   // on-screen camera controls: turn, north, tilt, zoom
   {
     const rig = en.rig, nav = el('div', 'bd-nav'), cl = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-    const svg = (d: string) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const svg = (d: string) => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${d}</svg>`;
     const acts: [string, string, (k: number) => void][] = [
       ['Turn left', svg('<path d="M4 4v5h5"/><path d="M4.6 9A8 8 0 1 1 4 12"/>'), (k) => { rig.goal.az -= 70 * k; }],
-      ['Face north', '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l4.5 9L12 21l-4.5-9z" fill="#e5533c"/></svg>', () => { rig.goal.az = Math.round(rig.goal.az / 360) * 360; }],
+      ['Face north', svg('<path d="M12 3l4 9-4 9-4-9z"/><path class="bd-n" d="M12 3l4 9H8z"/>'), () => { rig.goal.az = Math.round(rig.goal.az / 360) * 360; }],
       ['Turn right', svg('<path d="M20 4v5h-5"/><path d="M19.4 9A8 8 0 1 0 20 12"/>'), (k) => { rig.goal.az += 70 * k; }],
       ['Tilt up', svg('<path d="M6 15l6-6 6 6"/>'), (k) => { rig.goal.tilt = cl(rig.goal.tilt - 40 * k, 12, 89); }],
       ['Tilt down', svg('<path d="M6 9l6 6 6-6"/>'), (k) => { rig.goal.tilt = cl(rig.goal.tilt + 40 * k, 12, 89); }],
