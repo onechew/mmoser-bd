@@ -112,7 +112,9 @@ export function mountBD(en: any) {
   info.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 11v5M12 8v.1"/></svg>';
   info.setAttribute('aria-label', 'Colour key');
   const legend = (on: boolean) => { key.hidden = !on; info.classList.toggle('on', on); if (on) { const r = seg.getBoundingClientRect(); key.style.top = `${r.bottom + 8}px`; key.style.left = `${Math.max(12, Math.min(r.left, innerWidth - key.offsetWidth - 12))}px`; } };
-  const shut = () => { legend(false); unmark(); open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); };
+  const shut = () => { legend(false); unmark(); open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); app?.close?.(); };
+  // a toolbar button opens its own panel, so the building panel and the building list step aside
+  addEventListener('click', (e) => { if ((e.target as Element | null)?.closest?.('.rail .ib')) { open = null; panel.hidden = true; drawer.hidden = true; unmark(); } }, true);
   const mode = (on: boolean) => { shut(); legend(on); USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
   norm.onclick = () => mode(false); use.onclick = () => mode(true); info.onclick = () => { const on = !!key.hidden; shut(); legend(on); }; seg.append(norm, use, info); bar.append(seg, find); document.body.append(bar);
   bar.hidden = !(list as unknown[]).length;
@@ -191,11 +193,19 @@ export function mountBD(en: any) {
     const t = q.value.trim();
     const hit = t ? found(t).map((x) => x.b) : (list as unknown as B[]).slice().sort((a, b) => Number(!!b.m) - Number(!!a.m) || b.t.length - a.t.length || a.n.localeCompare(b.n)); // M Moser first, then the buildings with the most companies, then A to Z
     rows.replaceChildren(...hit.map((b) => row(b.n, b.m ? b.m[1] : b.g ?? String(b.t.length), b.m ? 'mm' : b.g ? 'gn' : '', () => go(b))));
-    if (t.length < 3) return;
+    // stations, landmarks and streets from the map itself, the same ones the toolbar search knows
+    if (t.length >= 2) {
+      const app = (window as any).lb?.app, near: { n: string; s: string; w: number; x: number; z: number }[] = [], st = /^\d+[a-z]?\s+(.+)$/i.exec(t)?.[1] ?? t;
+      for (const p of (app?.poi ?? []) as { n: string; k: string; x: number; z: number; w: number }[]) { const w = Math.max(score(t, p.n), /station/i.test(p.k) ? score(t, p.n + ' station subway ttc') * 1.2 : 0); if (w > 0) near.push({ n: p.n, s: p.k, w: w * (1 + p.w * 0.4), x: p.x, z: p.z }); }
+      for (const r of (app?.streets ?? []) as [string, number, number][]) { const w = score(st, r[0]); if (w > 1) near.push({ n: r[0], s: 'Street', w: w * 0.8, x: r[1], z: r[2] }); }
+      const once = new Set<string>(); rows.append(...near.sort((a, b) => b.w - a.w).filter((p) => !once.has(p.n + p.s) && once.add(p.n + p.s)).slice(0, 8).map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(p.x, p.z, p.n); })));
+    }
+    if (t.length < 3) { if (t && !rows.childElementCount) rows.append(el('p', '', 'No match')); return; }
     clearTimeout(wait); wait = window.setTimeout(async () => {
       const l = await places(t).catch(() => []);
       if (q.value.trim() !== t) return;
-      rows.append(...l.map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(toX(p.lon), toZ(p.lat), p.n); })));
+      // an exact address goes to the top; anything looser follows the rest
+      rows[l[0]?.s.startsWith('Address') ? 'prepend' : 'append'](...l.map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(toX(p.lon), toZ(p.lat), p.n); })));
       if (!rows.childElementCount) rows.append(el('p', '', 'No match'));
     }, 400);
   };

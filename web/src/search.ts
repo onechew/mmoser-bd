@@ -1,5 +1,5 @@
 /** Search that forgives: short forms, spaces and small typos. */
-const SHORT: Record<string, string> = { street: 'st', drive: 'dr', avenue: 'ave', road: 'rd', boulevard: 'blvd', west: 'w', east: 'e', centre: 'center' };
+const SHORT: Record<string, string> = { street: 'st', drive: 'dr', avenue: 'ave', road: 'rd', boulevard: 'blvd', west: 'w', east: 'e', north: 'n', south: 's', centre: 'center', crescent: 'cres', court: 'crt', place: 'pl', square: 'sq', circle: 'cir', terrace: 'terr', parkway: 'pky', gardens: 'gdns', trail: 'trl', heights: 'hts', grove: 'grv', highway: 'hwy' };
 const words = (s: string) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’.]/g, '').split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean).map((w) => SHORT[w] ?? w);
 /** Edits between two words, a swapped pair counting once. Stops counting past max. */
 function edits(a: string, b: string, max: number) {
@@ -40,11 +40,55 @@ export function score(query: string, name: string): number {
 }
 
 export type Place = { n: string; s: string; lat: number; lon: number };
-/** Any address, building or landmark in Toronto, as you type (OpenStreetMap data through Photon). */
-export async function places(q: string): Promise<Place[]> {
+const LONG: Record<string, string> = { ave: 'avenue', av: 'avenue', rd: 'road', blvd: 'boulevard', dr: 'drive', cres: 'crescent', crt: 'court', ct: 'court', pl: 'place', sq: 'square', ter: 'terrace', pkwy: 'parkway', hwy: 'highway', ln: 'lane', cir: 'circle', gdns: 'gardens', trl: 'trail' };
+const WAY: Record<string, string> = { w: 'west', e: 'east', n: 'north', s: 'south' };
+/** An address written out in full, the way the map data spells it: "260 Heath St W" becomes "260 Heath Street West". "St" before a name (St Clair) stays. */
+export function spell(q: string): string {
+  const t = q.trim().split(/\s+/), key = (w: string) => w.toLowerCase().replace(/[.,]$/, '');
+  return t.map((w, i) => {
+    const k = key(w), last = i === t.length - 1, next = last ? '' : key(t[i + 1]), way = i === t.length - 2 && (next in WAY || Object.values(WAY).includes(next));
+    if (k === 'st') return i > 0 && (last || way) ? 'Street' : w;
+    if (k in LONG && i > 0) return LONG[k][0].toUpperCase() + LONG[k].slice(1);
+    if (k in WAY && last && i > 0) return WAY[k][0].toUpperCase() + WAY[k].slice(1);
+    return w;
+  }).join(' ');
+}
+async function ask(q: string): Promise<Place[]> {
   const r = await (await fetch(`https://photon.komoot.io/api/?limit=6&bbox=-79.65,43.57,-79.10,43.86&q=${encodeURIComponent(q)}`)).json();
   return (r.features ?? []).map((f: any) => {
     const p = f.properties ?? {}, addr = [p.housenumber, p.street].filter(Boolean).join(' ');
     return { n: p.name ?? addr, s: [p.name ? addr : '', p.district ?? p.city].filter(Boolean).join(' · '), lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] };
   }).filter((x: Place) => x.n);
+}
+/** Street addresses on file, one file per first letter of the street: name as written, postal areas, then "number,east,north,area" for each address (east and north in 1/100000 of a degree from 79.65 W, 43.57 N). */
+type Streets = Record<string, [string, string, string]>;
+const books = new Map<string, Promise<Streets>>();
+const book = (c: string) => { let b = books.get(c); if (!b) books.set(c, (b = fetch(`addr/${c}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})))); return b; };
+/** The exact spot of a numbered address ("260 Heath St W", "80 Montclair"), from the address points on file (Overture Maps addresses, release 2026-12-16.0). */
+export async function addresses(q: string): Promise<Place[]> {
+  const m = /^(\d+[a-z]?)\s+(.+)$/i.exec(q.trim()); if (!m) return [];
+  const num = m[1].toLowerCase(), key = words(m[2]).join(' '); if (!key) return [];
+  const all = await book(/[a-z]/.test(key[0]) ? key[0] : '0'), out: (Place & { w: number })[] = [];
+  for (const k in all) {
+    if (!k.startsWith(key)) continue;
+    const fit = k === key ? 4 : k.startsWith(key + ' ') ? 2 : 0;
+    const [name, areas, rows] = all[k], fs = areas.split(',');
+    for (const row of rows.split('|')) {
+      if (!row.startsWith(num + ',')) continue;
+      const [, e, n, f] = row.split(',');
+      out.push({ n: `${num.toUpperCase()} ${name}`, s: ['Address', fs[+f] && (fs[+f][0] === 'M' ? fs[+f] : fs[+f] + ', outside Toronto')].filter(Boolean).join(' · '), lon: +e / 1e5 - 79.65, lat: +n / 1e5 + 43.57, w: fit + (fs[+f]?.[0] === 'M' ? 1 : 0) });
+    }
+  }
+  return out.sort((a, b) => b.w - a.w).slice(0, 6);
+}
+/** Any address, building or landmark in Toronto, as you type. A numbered address comes from the address points on file; anything else from OpenStreetMap data through Photon, tried spelled out, then as typed, then the street alone. */
+export async function places(q: string): Promise<Place[]> {
+  const exact = await addresses(q);
+  if (exact.length) return exact;
+  const full = spell(q);
+  let l = await ask(full);
+  if (!l.length && full !== q.trim()) l = await ask(q);
+  const street = /^\d+[a-z]?\s+(.+)$/i.exec(full)?.[1];
+  if (!l.length && street) l = await ask(street);
+  return l;
 }
