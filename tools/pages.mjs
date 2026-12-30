@@ -11,7 +11,7 @@ cpSync('web/public/city', 'dist/map/city', { recursive: true });
 let packed = 0;
 for (const f of readdirSync('dist/map/city', { recursive: true })) if (String(f).endsWith('.bin')) { const p = 'dist/map/city/' + f, b = readFileSync(p); if (b[0] !== 0x1f || b[1] !== 0x8b) { writeFileSync(p, gzipSync(b, { level: 9 })); packed++; } }
 console.log('packed', packed, 'map files');
-cpSync('site/index.html', 'dist/index.html');
+cpSync('site/index.html', 'dist/index.html'); cpSync('site/live.js', 'dist/live.js');
 cpSync('LICENSE', 'dist/LICENSE.txt');
 if (!existsSync('private.enc')) throw new Error('private.enc is missing: make it with make-password.html first');
 cpSync('private.enc', 'dist/private.enc');

@@ -17,6 +17,7 @@ import { floorOf, type Floors } from './floors.ts';
 import { addTall, planTall, tallNear } from './tall.ts';
 import { addBalfour } from './balfour.ts';
 import { addCivic } from './civic.ts';
+import { addSights } from './sights.ts';
 import { SITES, addSites, siteAt } from './real.ts';
 type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; g?: string; f?: number[][]; ind?: string; t: [string, string | null][] };
 if (window.top !== window) document.documentElement.classList.add('embed');
@@ -78,14 +79,16 @@ export function mountBD(en: any) {
     let shownAz = NaN; en.onFrame.push(() => { const a = Math.round(rig.pose.az * 2) / 2; if (north && a !== shownAz) { shownAz = a; north.style.transform = `rotate(${-a}deg)`; } });
   }
   let towers = false, hokSlot = -1;
-  en.onFrame.push(() => { if (!towers && en.city.heightData && en.city.mats) { towers = true; addTall(en); addSites(en); addBalfour(en); addCivic(en); } });
+  en.onFrame.push(() => { if (!towers && en.city.heightData && en.city.mats) { towers = true; addTall(en); addSites(en); addBalfour(en); addCivic(en); addSights(en, () => (window as any).lb?.fleet?.tracks?.values() ?? []); } });
+  /** The same small cross closes every panel. */
+  const cross = (f: () => void) => { const x = el('button', 'x'); x.setAttribute('aria-label', 'Close'); x.append(svg('M6 6l12 12M18 6L6 18', 14)); x.onclick = f; return x; };
   const panel = el('aside', 'bd-panel');
   panel.hidden = true; document.body.append(panel);
   let open: string | null = null;
   const show = (b: B) => {
     if (open === b.id) { open = null; panel.hidden = true; return; }
     open = b.id; panel.hidden = false;
-    const x = el('button', 'bd-x', 'Close'); x.onclick = () => { open = null; panel.hidden = true; unmark(); };
+    const x = cross(() => { open = null; panel.hidden = true; unmark(); if (USE.uByUse.value) legend(true); });
     panel.replaceChildren(x, el('h2', '', b.n), el('small', '', b.a === b.n ? '' : b.a), ...tags(b), ...companies(b));
   };
   // only buildings whose footprint is confirmed take a colour; everything else stays grey
@@ -132,21 +135,36 @@ export function mountBD(en: any) {
   info.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 11v5M12 8v.1"/></svg>';
   info.setAttribute('aria-label', 'Colour key');
   const legend = (on: boolean) => { key.hidden = !on; info.classList.toggle('on', on); if (on) { if (innerWidth > 760) { key.style.top = key.style.left = ''; return; } const r = seg.getBoundingClientRect(); key.style.top = `${r.bottom + 8}px`; key.style.left = `${Math.max(12, Math.min(r.left, innerWidth - key.offsetWidth - 12))}px`; } };
-  const shut = () => { legend(false); unmark(); open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); app?.close?.(); };
+  const shut = () => { legend(false); unmark(); open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; if (app?.sel) app.select(null); if (app?.open) app.close(); };
   // a toolbar button opens its own panel, so the building panel and the building list step aside
   addEventListener('click', (e) => { if ((e.target as Element | null)?.closest?.('.rail .ib')) { open = null; panel.hidden = true; drawer.hidden = true; unmark(); } }, true);
   const mode = (on: boolean) => { shut(); legend(on); USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
   norm.onclick = () => mode(false); use.onclick = () => mode(true); info.onclick = () => { const on = !!key.hidden; shut(); legend(on); }; seg.append(norm, use, info); bar.append(seg, find); document.body.append(bar);
   bar.hidden = !(list as unknown[]).length;
+  /** One panel at a time: whichever opens last puts the others away. */
+  let watching = false;
+  const one = () => {
+    const app = (window as any).lb?.app, info = document.querySelector<HTMLElement>('.panel'), tool = document.querySelector<HTMLElement>('.drawer'); if (watching || !app || !info || !tool) return; watching = true;
+    new MutationObserver((l) => {
+      const five: Node[] = [drawer, panel, key, info, tool], t = l.filter((m) => five.includes(m.target) && m.oldValue !== null && !(m.target as HTMLElement).hidden).pop()?.target; if (!t) return;
+      if (t !== drawer) drawer.hidden = true;
+      if (t !== panel && open) { open = null; panel.hidden = true; if (at?.b) unmark(); }
+      if (t !== key) legend(false);
+      if (t !== info && app.sel) app.select(null);
+      if (t !== tool && app.open) app.close();
+    }).observe(document.body, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['hidden'] });
+    const top = () => { if (!tool.hidden && !tool.querySelector(':scope > .x')) tool.prepend(cross(() => app.close())); };
+    new MutationObserver(top).observe(tool, { childList: true });
+  };
   // on a computer the search field, the view switch and the tools are one row, top right; on a phone the stylesheet keeps the small bar
-  const field = el('label', 'bd-field'); field.append(svg('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.500 4.500', 16)); let wide: boolean | null = null;
+  const field = el('label', 'bd-field'); field.append(svg('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.500 4.500', 16)); let wide: boolean | null = null; const wipeQ = cross(() => { q.value = ''; drawer.hidden = true; q.blur(); }); wipeQ.onmousedown = (e) => e.preventDefault();
   const dock = () => {
     const rail = document.querySelector('.rail'), w = innerWidth > 760; if (!rail || wide === w) return; wide = w;
-    if (w) { field.append(q); rail.prepend(field, seg); } else { bar.prepend(seg); drawer.prepend(q); field.remove(); }
+    if (w) { field.append(q, wipeQ); rail.prepend(seg); rail.append(field); } else { bar.prepend(seg); drawer.prepend(q); field.remove(); }
     q.placeholder = !w ? 'Search building, company or address' : innerWidth < 960 ? 'Search' : 'Building, company, address or route'; bar.hidden = w || !(list as unknown[]).length; drawer.hidden = true;
   };
   const place = () => {
-    dock();
+    dock(); one();
   };
   addEventListener('resize', place); setInterval(place, 1000); requestAnimationFrame(place);
   // a pin with a pulsing ring over whatever was searched for
@@ -215,11 +233,13 @@ export function mountBD(en: any) {
   const hokHit = (q: string) => (score(q, 'HOK') >= 2 || score(q, HOK_AT) >= 2 ? [{ n: 'HOK Toronto studio', s: HOK_AT, w: 8, f: (): undefined => { mark(hok.x, hok.z, 'HOK'); } }] : []);
   (window as any).bdSearch = (q: string) => (hokHit(q) as { n: string; s: string; w: number; f: () => void }[]).concat(found(q).map(({ b, w }) => ({ n: b.n, s: b.m ? b.m[1] : b.g ?? b.a, w, f: () => go(b), k: 'Office' })));
   const drawer = el('aside', 'bd-list'), q = document.createElement('input'), rows = el('div', 'bd-rows'); drawer.hidden = true; q.placeholder = 'Search building, company or address'; drawer.append(q, rows); document.body.append(drawer);
-  const row = (name: string, note: string, cls: string, f: () => void, kind = '') => { const r = el('button', cls), n = el('span', '', name); r.title = name; if (iconFor(kind, name)) n.prepend(svg(iconFor(kind, name), 14, iconClass(kind, name))); r.append(n, el('em', '', note)); r.onclick = f; return r; };
+const PIN = 'M12 21c-4-5-6-8-6-11a6 6 0 1 1 12 0c0 3-2 6-6 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4';
+  const row = (name: string, note: string, cls: string, f: () => void, kind = '') => { const r = el('button', cls), t = el('span', ''), i = iconFor(kind, name); t.append(el('b', '', name)); if (note && note !== name) t.append(el('em', '', note)); r.append(svg(i || PIN, 16, i ? iconClass(kind, name) : ''), t); r.title = name; r.onclick = f; return r; };
+  const about = (b: B) => [home(b) ? '' : b.m?.[1] ?? b.g ?? '', b.a.startsWith(b.n) ? '' : b.a, !b.m && !b.g ? `${b.t.length} ${b.t.length === 1 ? 'company' : 'companies'}` : ''].filter(Boolean).join(' · ');
   const fill = () => {
     const t = q.value.trim();
     const hit = t ? found(t).map((x) => x.b) : (list as unknown as B[]).slice().sort((a, b) => Number(!!b.m) - Number(!!a.m) || b.t.length - a.t.length || a.n.localeCompare(b.n)); // M Moser first, then the buildings with the most companies, then A to Z
-    rows.replaceChildren(...hit.map((b) => row(b.n, b.m ? b.m[1] : b.g ?? String(b.t.length), b.m ? 'mm' : b.g ? 'gn' : '', () => go(b), 'Office')));
+    rows.replaceChildren(...hit.map((b) => row(b.n, about(b), b.m ? 'mm' : b.g ? 'gn' : '', () => go(b), 'Office')));
     // stations, landmarks and streets from the map itself, the same ones the toolbar search knows
     if (t.length >= 2) {
       const app = (window as any).lb?.app, near: { n: string; s: string; w: number; x: number; z: number }[] = [], st = /^\d+[a-z]?\s+(.+)$/i.exec(t)?.[1] ?? t;
@@ -305,7 +325,7 @@ export function mountBD(en: any) {
     if (!b || x1 - x0 > 250 || hi - lo > 250) { off(); return; }
     USE.uHov.value.set(x0 - 1.5, lo - 1.5, x1 + 1.5, hi + 1.5); USE.uHovH.value = Math.max(1, hit.top - hit.base); c.classList.add('bd-over');
   });
-  const openList = () => { if (innerWidth <= 760 || !drawer.hidden) return; shut(); drawer.style.left = drawer.style.top = drawer.style.maxHeight = ''; drawer.hidden = false; fill(); };
+  const openList = () => { if (innerWidth <= 760 || !drawer.hidden) return; shut(); drawer.style.left = drawer.style.top = drawer.style.maxHeight = ''; drawer.hidden = false; fill(); if (document.activeElement !== q) q.focus(); };
   q.onfocus = openList; q.onclick = openList; addEventListener('pointerdown', (e) => { if (innerWidth > 760 && (e.target as HTMLElement).tagName === 'CANVAS') { q.blur(); drawer.hidden = true; } });
   q.onkeydown = (e) => { if (e.key === 'Escape') { q.value = ''; q.blur(); drawer.hidden = true; } else if (e.key === 'Enter') rows.querySelector('button')?.click(); };
   addEventListener('keydown', (e) => { if (e.key === '/' && innerWidth > 760 && !(e.target as HTMLElement).closest?.('input,textarea')) { e.preventDefault(); e.stopImmediatePropagation(); q.focus(); } }, true);
