@@ -10,7 +10,8 @@ for (const b of list as { f?: number[][] }[]) if (b.f) b.f = b.f.map(([x0, z0, x
 for (const r of (secret?.more ?? []) as number[][]) for (let i = 2; i < r.length; i++) r[i] += i % 2 ? OZ : OX;
 const FLOORS: Floors = secret?.floors ?? [], STOREYS: Record<string, number> = secret?.storeys ?? {};
 import { TARGETS, POINTS, PAINTED, USE } from './use.ts';
-import { score, places } from './search.ts';
+import { score, places, iconFor, iconClass } from './search.ts';
+import { svg } from './ui/dom.ts';
 import './bd.css';
 import { floorOf, type Floors } from './floors.ts';
 import { addTall, tallNear } from './tall.ts';
@@ -127,16 +128,18 @@ export function mountBD(en: any) {
   addEventListener('resize', place); setInterval(place, 1000); requestAnimationFrame(place);
   // a pin with a pulsing ring over whatever was searched for
   const pin = el('div', 'bd-pin'), pinName = el('b', ''); pin.hidden = true; pin.append(pinName, el('i', '')); document.body.append(pin);
-  let at: { x: number; z: number; top: number | null; b?: B } | null = null;
+  let at: { x: number; z: number; top: number | null; b?: B; flat?: boolean } | null = null;
   // the building that was found is tinted on its own walls and roof
   const clear = () => { USE.uSelH.value = -1; };
   const unmark = () => { at = null; pin.hidden = true; clear(); };
-  const mark = (x: number, z: number, name: string, b?: B) => { clear(); at = { x, z, top: null, b }; pinName.textContent = name; en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
+  // a station, street or park is a spot on the ground: the pin goes there and no building lights up
+  const FLAT = /station|stop|street|park|neighbou?rhood|trail|bridge|beach|square/i;
+  const mark = (x: number, z: number, name: string, b?: B, kind = '') => { clear(); at = { x, z, top: null, b, flat: !b && FLAT.test(kind) }; pinName.replaceChildren(...(iconFor(kind) ? [svg(iconFor(kind), 15, iconClass(kind))] : []), name); en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
   (window as any).bdMark = mark;
   en.onFrame.push(() => {
     if (!at) return;
     // once the buildings are loaded, wrap the one at the address and frame the whole of it
-    if (at.top === null && en.mpp < 3) {
+    if (at.top === null && !at.flat && en.mpp < 3) {
       // the building's own tower when one is drawn; else the tallest block inside its footprint; else the block at the address and any tower standing on it
       const hits: any[] = [], down = (x: number, z: number) => en.city.pick(new THREE.Ray(new THREE.Vector3(x, 2000, z), new THREE.Vector3(0, -1, 0)));
       const own = at.b && modelBox.find((q) => q[4] === at!.b);
@@ -167,7 +170,7 @@ export function mountBD(en: any) {
     pin.hidden = v.z > 1;
     pin.style.transform = `translate(${r.left + ((v.x + 1) / 2) * r.width}px, ${r.top + ((1 - v.y) / 2) * r.height}px)`;
   });
-  const go = (b: B) => { drawer.hidden = true; open = null; show(b); mark(toX(b.lng), toZ(b.lat), b.m && !home(b) ? `${b.m[1]} · ${b.n}` : b.n, b); };
+  const go = (b: B) => { drawer.hidden = true; open = null; show(b); mark(toX(b.lng), toZ(b.lat), b.m && !home(b) ? `${b.m[1]} · ${b.n}` : b.n, b, 'Office'); };
   const found = (q: string) => {
     if (q.trim().length < 2) return [];
     return (list as unknown as B[]).flatMap((b) => {
@@ -186,26 +189,27 @@ export function mountBD(en: any) {
     flag.style.transform = `translate(${r.left + ((v.x + 1) / 2) * r.width}px, ${r.top + ((1 - v.y) / 2) * r.height}px)`;
   });
   const hokHit = (q: string) => (score(q, 'HOK') >= 2 || score(q, HOK_AT) >= 2 ? [{ n: 'HOK Toronto studio', s: HOK_AT, w: 8, f: (): undefined => { mark(hok.x, hok.z, 'HOK'); } }] : []);
-  (window as any).bdSearch = (q: string) => (hokHit(q) as { n: string; s: string; w: number; f: () => void }[]).concat(found(q).map(({ b, w }) => ({ n: b.n, s: b.m ? b.m[1] : b.g ?? b.a, w, f: () => go(b) })));
+  (window as any).bdSearch = (q: string) => (hokHit(q) as { n: string; s: string; w: number; f: () => void }[]).concat(found(q).map(({ b, w }) => ({ n: b.n, s: b.m ? b.m[1] : b.g ?? b.a, w, f: () => go(b), k: 'Office' })));
   const drawer = el('aside', 'bd-list'), q = document.createElement('input'), rows = el('div', 'bd-rows'); drawer.hidden = true; q.placeholder = 'Search building, company or address'; drawer.append(q, rows); document.body.append(drawer);
-  const row = (name: string, note: string, cls: string, f: () => void) => { const r = el('button', cls); r.append(el('span', '', name), el('em', '', note)); r.onclick = f; return r; };
+  const row = (name: string, note: string, cls: string, f: () => void, kind = '') => { const r = el('button', cls), n = el('span', '', name); if (iconFor(kind)) n.prepend(svg(iconFor(kind), 14, iconClass(kind))); r.append(n, el('em', '', note)); r.onclick = f; return r; };
   const fill = () => {
     const t = q.value.trim();
     const hit = t ? found(t).map((x) => x.b) : (list as unknown as B[]).slice().sort((a, b) => Number(!!b.m) - Number(!!a.m) || b.t.length - a.t.length || a.n.localeCompare(b.n)); // M Moser first, then the buildings with the most companies, then A to Z
-    rows.replaceChildren(...hit.map((b) => row(b.n, b.m ? b.m[1] : b.g ?? String(b.t.length), b.m ? 'mm' : b.g ? 'gn' : '', () => go(b))));
+    rows.replaceChildren(...hit.map((b) => row(b.n, b.m ? b.m[1] : b.g ?? String(b.t.length), b.m ? 'mm' : b.g ? 'gn' : '', () => go(b), 'Office')));
     // stations, landmarks and streets from the map itself, the same ones the toolbar search knows
     if (t.length >= 2) {
       const app = (window as any).lb?.app, near: { n: string; s: string; w: number; x: number; z: number }[] = [], st = /^\d+[a-z]?\s+(.+)$/i.exec(t)?.[1] ?? t;
       for (const p of (app?.poi ?? []) as { n: string; k: string; x: number; z: number; w: number }[]) { const w = Math.max(score(t, p.n), /station/i.test(p.k) ? score(t, p.n + ' station subway ttc') * 1.2 : 0); if (w > 0) near.push({ n: p.n, s: p.k, w: w * (1 + p.w * 0.4), x: p.x, z: p.z }); }
       for (const r of (app?.streets ?? []) as [string, number, number][]) { const w = score(st, r[0]); if (w > 1) near.push({ n: r[0], s: 'Street', w: w * 0.8, x: r[1], z: r[2] }); }
-      const once = new Set<string>(); rows.append(...near.sort((a, b) => b.w - a.w).filter((p) => !once.has(p.n + p.s) && once.add(p.n + p.s)).slice(0, 8).map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(p.x, p.z, p.n); })));
+      const once = new Set<string>(); rows.append(...near.sort((a, b) => b.w - a.w).filter((p) => !once.has(p.n + p.s) && once.add(p.n + p.s)).slice(0, 8).map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(p.x, p.z, p.n, undefined, p.s); }, p.s)));
     }
     if (t.length < 3) { if (t && !rows.childElementCount) rows.append(el('p', '', 'No match')); return; }
     clearTimeout(wait); wait = window.setTimeout(async () => {
       const l = await places(t).catch(() => []);
       if (q.value.trim() !== t) return;
       // an exact address goes to the top; anything looser follows the rest
-      rows[l[0]?.s.startsWith('Address') ? 'prepend' : 'append'](...l.map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(toX(p.lon), toZ(p.lat), p.n); })));
+      const listed = new Set(hit.flatMap((b) => [b.n.toLowerCase(), String(b.a ?? '').toLowerCase()])); // a listed building already answers its own address
+      rows[l[0]?.s.startsWith('Address') ? 'prepend' : 'append'](...l.filter((p) => !listed.has(p.n.toLowerCase())).map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(toX(p.lon), toZ(p.lat), p.n, undefined, p.k); }, p.k)));
       if (!rows.childElementCount) rows.append(el('p', '', 'No match'));
     }, 400);
   };
@@ -276,7 +280,7 @@ export function mountBD(en: any) {
     if (!b || x1 - x0 > 250 || hi - lo > 250) { off(); return; }
     USE.uHov.value.set(x0 - 1.5, lo - 1.5, x1 + 1.5, hi + 1.5); USE.uHovH.value = Math.max(1, hit.top - hit.base); c.classList.add('bd-over');
   });
-  q.oninput = fill; find.onclick = () => { const was = !drawer.hidden || !panel.hidden; shut(); drawer.hidden = was; if (was) return; const r = find.getBoundingClientRect(); drawer.style.left = `${Math.max(12, Math.min(r.left, innerWidth - 312))}px`; drawer.style.top = `${r.bottom + 8}px`; drawer.style.maxHeight = `${innerHeight - r.bottom - 24}px`; fill(); };
+  q.oninput = fill; find.onclick = () => { const was = !drawer.hidden || !panel.hidden; shut(); drawer.hidden = was; if (was) return; const r = find.getBoundingClientRect(); drawer.style.left = `${Math.max(12, Math.min(r.left, innerWidth - (innerWidth > 760 ? 378 : 312)))}px`; drawer.style.top = `${r.bottom + 8}px`; drawer.style.maxHeight = `${innerHeight - r.bottom - 24}px`; fill(); };
 }
 
 addEventListener('click', (e) => {
