@@ -1,3 +1,4 @@
+import { unpack } from '../unpack.ts';
 import { paint } from '../use.ts';
 import * as THREE from 'three';
 import { nearestRoof, type Boxes } from './roofs.ts';
@@ -52,16 +53,18 @@ export class City {
     return new Promise((ok, no) => { const id = ++this.jid; this.jobs.set(id, { ok, no }); this.workers[id % this.workers.length].postMessage({ id, url: new URL(url, location.href).href }); });
   }
   async init(onProgress: (s: string) => void) {
-    this.meta = await (await fetch('city/meta.json', { cache: 'no-cache' })).json(); this.version = this.meta.v ?? this.meta.built; setLooks(this.meta.looks ?? []);
+    const early = (window as any).early ?? {}; // the page starts these downloads before this code has arrived
+    this.meta = await ((await early.meta) ?? fetch('city/meta.json', { cache: 'no-cache' }).then((r) => r.json())); this.version = this.meta.v ?? this.meta.built; setLooks(this.meta.looks ?? []);
     for (const [k, v] of Object.entries(this.meta.tiles)) this.have[k] = new Set(v.map(([x, y]) => `${x}_${y}`));
     onProgress('terrain');
-    const m = this.meta, h = decodeHeight(await (await fetch('city/height.bin?v=' + this.version)).arrayBuffer(), m.gw, m.gh);
+    const shoreFile = early.shore ?? fetch('city/shore.bin?v=' + this.version);
+    const m = this.meta, h = decodeHeight(await unpack((await early.height) ?? (await fetch('city/height.bin?v=' + this.version))), m.gw, m.gh);
     this.heightData = new Float32Array(h.length); const tex = new Uint16Array(m.gw * m.gh);
     for (let r = 0; r < m.gh; r++) for (let c = 0; c < m.gw; c++) { const v = h[r * m.gw + c] / 16; this.heightData[r * m.gw + c] = v; tex[(m.gh - 1 - r) * m.gw + c] = THREE.DataUtils.toHalfFloat(v); }
     const t = new THREE.DataTexture(tex, m.gw, m.gh, THREE.RedFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
     U.uHeight.value = t; const z0 = -(m.gn0 + (m.gh - 1) * m.cell); U.uHeightBox.value.set(m.gx0 - m.cell / 2, z0 - m.cell / 2, m.gw * m.cell, m.gh * m.cell);
     try {
-      const b = await (await fetch('city/shore.bin?v=' + this.version)).arrayBuffer(), dv = new Float32Array(b, 0, 6), [x, z, w, hh, nw, nh] = dv; this.shoreData = new Uint8Array(b, 24); this.shoreBox = [x, z, w, hh, nw, nh];
+      const b = await unpack(await shoreFile), dv = new Float32Array(b, 0, 6), [x, z, w, hh, nw, nh] = dv; this.shoreData = new Uint8Array(b, 24); this.shoreBox = [x, z, w, hh, nw, nh];
       const st = new THREE.DataTexture(new Uint8Array(b, 24), nw, nh, THREE.RedFormat); st.minFilter = st.magFilter = THREE.LinearFilter; st.wrapS = st.wrapT = THREE.ClampToEdgeWrapping; st.needsUpdate = true;
       shore.uShore.value = st; shore.uShoreBox.value.set(x, z, w, hh);
     } catch { /* sea still renders, without depth tint */ }
@@ -202,7 +205,7 @@ export class City {
   private async dated(t: Tile) {
     const m = (t as any).bmesh as THREE.Mesh | undefined, key = `${t.tx}_${t.ty}`; if (!m || (t as any).dated || !this.yearHas.has(t.kind + key)) return; (t as any).dated = true;
     try {
-      const r = await fetch(`city/years/${t.kind}/${key}.bin?v=${this.yearMeta!.v}`); if (!r.ok) return; const runs = new Uint16Array(await r.arrayBuffer()), n = m.geometry.getAttribute('pos4')?.count ?? 0, a = new Uint8Array(n * 4); let v = 0;
+      const r = await fetch(`city/years/${t.kind}/${key}.bin?v=${this.yearMeta!.v}`); if (!r.ok) return; const runs = new Uint16Array(await unpack(r)), n = m.geometry.getAttribute('pos4')?.count ?? 0, a = new Uint8Array(n * 4); let v = 0;
       for (let i = 0; i + 1 < runs.length && v < n; i += 2) { const y = runs[i + 1], end = Math.min(n, v + runs[i]); if (y) for (; v < end; v++) { a[v * 4] = y & 255; a[v * 4 + 1] = y >> 8; } else v = end; }
       if ((t as any).bmesh === m) m.geometry.setAttribute('yr4', once(new THREE.BufferAttribute(a, 4, true)));
     } catch { (t as any).dated = false; }

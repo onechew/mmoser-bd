@@ -134,3 +134,27 @@ body:has(.drawer:not([hidden])) .bd-nav{right:344px}
 svg.solid{fill:currentColor;stroke:none;fill-rule:evenodd}
 .bd-pin b svg,.bd-rows span svg,.res span svg{vertical-align:-3px;margin-right:6px}
 .bd-pin b svg{stroke-width:1.8}
+
+/* phone: time, temperature, filters and the folded control share one row; one toolbar at the bottom */
+@media (max-width:760px){
+  .mast,html.embed .mast{top:10px!important;display:flex;gap:6px;align-items:center;height:34px;white-space:nowrap}
+  .mast p{font-size:12px!important;line-height:34px;margin:0}.mast .clock{margin:0}.mast .date{display:none}
+  .bd-bar,html.embed .bd-bar{left:auto;right:56px;top:10px;gap:6px;font-size:12px}
+  .bd-bar .bd-seg,.bd-bar .bd-find{height:34px;border-radius:9px}
+  .bd-bar .bd-seg{padding:3px}.bd-bar .bd-seg button{height:28px;padding:0 8px;border-radius:7px}
+  .bd-bar .bd-find{padding:0 9px}.bd-bar .bd-seg button.bd-i{width:26px;padding:0;min-width:0}
+  .bd-seg button.bd-i svg{width:16px;height:16px}
+  .rail{left:16px!important;right:16px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;padding:3px;border-radius:10px}
+  .feedbox{bottom:calc(58px + env(safe-area-inset-bottom))!important;padding:0!important;margin:0!important}
+  .feedhead{padding:0!important}
+  .panel,.drawer,.d-sources{left:16px!important;right:16px!important;bottom:calc(60px + env(safe-area-inset-bottom))!important}
+  .panel{width:auto!important}
+  .bd-panel,.bd-full{bottom:calc(60px + env(safe-area-inset-bottom))}.bd-panel{left:16px;right:16px;width:auto}
+  body:has(.bd-panel:not([hidden])) .feedbox{display:none}
+  .attrib:not(.open){bottom:0!important;padding:0 6px!important;line-height:11px!important}
+  .bd-nav,html.embed .bd-nav{right:16px;top:10px;padding:3px;gap:0;border-radius:9px}
+  .bd-nav button{width:28px;height:28px}
+  .bd-nav:not(.open) button:not(.north){display:none}
+  .bd-nav.open button{height:36px}
+}
+@media (max-width:370px){.mast{gap:4px!important}.bd-bar .bd-seg button{padding:0 6px}.bd-bar .bd-find{padding:0 7px}.bd-bar,html.embed .bd-bar{gap:5px;right:55px}}

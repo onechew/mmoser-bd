@@ -1,3 +1,4 @@
+import { unpack } from '../unpack.ts';
 import * as THREE from 'three';
 import { COMMON_FRAG, COMMON_VERT, U } from '../engine/env.ts';
 import type { BuildingRecord } from './records.ts';
@@ -38,7 +39,7 @@ export class Future {
 
   private async build() {
     try {
-      const b = await (await fetch(`city/future/mesh.bin?v=${this.meta!.v}`)).arrayBuffer(), dv = new DataView(b);
+      const b = await unpack(await fetch(`city/future/mesh.bin?v=${this.meta!.v}`)), dv = new DataView(b);
       if (dv.getUint32(0, true) !== 0x3246424c) throw new Error('not a future mesh');          // "LBF2"
       const nv = dv.getUint32(4, true), ni = dv.getUint32(8, true), g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(b, 12, nv * 3), 3)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, 12 + nv * 12, ni), 1));

@@ -57,7 +57,11 @@ export function mountBD(en: any) {
     let north: HTMLElement | null = null;
     for (const [label, icon, act] of acts) {
       const b = document.createElement('button'); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label); b.innerHTML = icon; nav.append(b);
-      if (label === 'Face north') { north = b.firstElementChild as HTMLElement; b.addEventListener('click', () => { rig.user?.(true); act(1); }); continue; }
+      if (label === 'Face north') { b.classList.add('north'); north = b.firstElementChild as HTMLElement; b.addEventListener('click', () => {
+        // on a phone the column is folded to this one button: the first tap opens it, a tap once open turns the map north
+        if (innerWidth <= 760 && !nav.classList.contains('open')) { nav.classList.add('open'); return; }
+        rig.user?.(true); act(1);
+      }); continue; }
       let held = 0, last = 0;
       const step = (t: number) => { const dt = Math.min(0.05, (t - last) / 1000); last = t; act(dt); held = requestAnimationFrame(step); };
       const stop = () => { cancelAnimationFrame(held); held = 0; };
@@ -66,6 +70,7 @@ export function mountBD(en: any) {
       b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rig.user?.(true); act(0.2); } });
     }
     nav.addEventListener('contextmenu', (e) => e.preventDefault());
+    addEventListener('pointerdown', (e) => { if (!nav.contains(e.target as Node)) nav.classList.remove('open'); }, true);
     document.body.append(nav);
     let shownAz = NaN; en.onFrame.push(() => { const a = Math.round(rig.pose.az * 2) / 2; if (north && a !== shownAz) { shownAz = a; north.style.transform = `rotate(${-a}deg)`; } });
   }
@@ -122,6 +127,7 @@ export function mountBD(en: any) {
   const place = () => {
     const rail = document.querySelector('.rail')?.getBoundingClientRect(), mast = document.querySelector('.mast')?.getBoundingClientRect();
     if (!rail || !mast) return;
+    if (innerWidth <= 760) { bar.style.left = bar.style.right = bar.style.top = ''; return; } // on a phone the stylesheet puts it in the top row
     if (innerWidth > 1100) { bar.style.left = 'auto'; bar.style.right = `${innerWidth - rail.left + 8}px`; bar.style.top = `${rail.top + (rail.height - bar.offsetHeight) / 2}px`; }
     else { bar.style.right = 'auto'; bar.style.left = `${mast.left}px`; bar.style.top = `${mast.bottom + 10}px`; }
   };

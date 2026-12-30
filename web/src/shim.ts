@@ -7,12 +7,13 @@ const LIVE = 'https://mmoser-bd-live.onrender.com';
 /** Photos, tour audio and old maps are relayed by the live server too. */
 (window as any).LIVE = LIVE;
 const RealStream = window.EventSource;
-let live = false;
+let live = false, shapes: Promise<Response> | null = null;
 window.fetch = ((input: any, init?: any) => {
   const u = String(input?.url ?? input);
   if (live && u.startsWith('/api/')) return real(LIVE + u, init);
   if (u.startsWith('/api/sources')) return real('api/sources.json');
   if (u.startsWith('/api/')) return Promise.resolve(new Response('', { status: 404 }));
+  if (u.startsWith('city/shapes.json')) return (shapes ??= real(input, { priority: 'low' } as RequestInit)).then((r) => r.clone()); // two parts of the map read this file: one download serves both
   return real(input, init);
 }) as typeof fetch;
 
@@ -41,7 +42,7 @@ function fixed() {
 async function transit() {
   // the same address the map itself asks for, so the file is fetched once
   const meta = await (await cityFile('meta.json')).json();
-  const d = await (await cityFile('shapes.json?v=' + (meta.v ?? meta.built))).json(); let n = 0;
+  const d = await (await fetch('city/shapes.json?v=' + (meta.v ?? meta.built))).json(); let n = 0;
   const add = (kind: string, route: string, label: string, line: Line, gap: number, v: number, color?: string) => { const L = line.s[line.s.length - 1]; if (L < 500) return; for (let o = (n * 137) % gap; o < L; o += gap) fleet.push({ id: 't' + n++, kind, label, line, off: o, v, dir: 1, route, color, loop: true }); };
   for (const [id, r] of Object.entries<any>(d.rail)) r.lines.forEach((l: number[]) => add(r.type, id, r.name, mk(l, 0, 4), r.type === 'subway' ? 2600 : 2800, r.type === 'subway' ? 11 : 6, r.color));
   for (const [id, ls] of Object.entries<any>(d.bus)) ls.slice(0, 2).forEach((l: number[]) => add('bus', id, 'Bus ' + id, mk(l, 1, 3), 8000, 7, '#c8323c'));
