@@ -81,8 +81,17 @@ export class Engine {
   frame(dt: number, now: number) { this.time += dt; U.uTime.value = this.time % 3600; this.r.info.reset(); this.rig.update(dt); const cam = this.rig.cam; this.frustum.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); U.uFocusDist.value = this.rig.pose.dist; this.city.update(cam, this.frustum, this.rig.focus); for (const f of this.onFrame) f(dt, now); this.shadow(); this.reflect(); this.post.render(this.scene, cam, { night: this.night, soft: this.soft, dist: this.rig.pose.dist, time: now / 1000, expo: this.exposure, flash: this.flash }); }
   manual = false;
   start() {
-    let last = performance.now(), acc = 0, n = 0; const loop = () => {
-      requestAnimationFrame(loop); if (document.hidden || this.manual) { last = performance.now(); acc = n = 0; return; } const now = performance.now(), raw = now - last; last = now; const dt = Math.min(0.1, raw / 1000); acc += raw; n++; if (acc > 500) { this.fps = (n * 1000) / acc; this.frameMs = acc / n; acc = 0; n = 0; this.adapt(now); } this.frame(dt, now);
+    let last = performance.now(), acc = 0, n = 0, awake = last + 20e3, px = 0, pz = 0, pd = 0, pa = 0, pt = 0;
+    // 60 frames a second while someone is looking around or the city is still loading, 30 when the view rests, 12 when another window is in front
+    for (const ev of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchmove']) addEventListener(ev, () => { awake = Math.max(awake, performance.now() + 3000); }, { passive: true, capture: true });
+    const front = () => { try { return (window.top ?? window).document.hasFocus(); } catch { return document.hasFocus(); } };
+    const loop = () => {
+      requestAnimationFrame(loop); if (document.hidden || this.manual) { last = performance.now(); acc = n = 0; return; } const now = performance.now(), raw = now - last;
+      const full = now < awake || this.city.pending > 0, rate = full ? 60 : front() ? 30 : 12; if (raw < 1000 / rate - 4) return;
+      last = now; const dt = Math.min(0.1, raw / 1000);
+      if (full) { acc += raw; n++; if (acc > 500) { this.fps = (n * 1000) / acc; this.frameMs = acc / n; acc = 0; n = 0; this.adapt(now); } } else acc = n = 0; // only a full-rate stretch says how fast this device is
+      this.frame(dt, now);
+      const p = this.rig.pose; if (Math.abs(p.x - px) + Math.abs(p.z - pz) > p.dist * 1e-4 || Math.abs(p.dist - pd) > p.dist * 1e-4 || Math.abs(p.az - pa) + Math.abs(p.tilt - pt) > 0.01) { awake = Math.max(awake, now + 1000); px = p.x; pz = p.z; pd = p.dist; pa = p.az; pt = p.tilt; }
     }; loop();
   }
   /**
