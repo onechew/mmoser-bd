@@ -18,8 +18,22 @@ function edits(a: string, b: string, max: number) {
   return one[b.length];
 }
 const cache = new Map<string, string[]>();
+/** What people call a place, and what the map calls it. The first name listed ranks highest. */
+const CALLED: Record<string, string[]> = {
+  uoft: ['university of toronto st george', 'university of toronto'], utoronto: ['university of toronto st george', 'university of toronto'], universityoftoronto: ['university of toronto st george', 'university of toronto'],
+  utsc: ['university of toronto scarborough'], utm: ['university of toronto mississauga'], tmu: ['toronto metropolitan university'], ryerson: ['toronto metropolitan university'], yorku: ['york university'],
+  ocad: ['ocad university', 'ocad'], ocadu: ['ocad university', 'ocad'], gbc: ['george brown'], sickkids: ['hospital for sick children', 'sick children'], tgh: ['toronto general hospital'], twh: ['toronto western hospital'], stmikes: ['st michaels hospital'],
+  rom: ['royal ontario museum'], ago: ['art gallery of ontario'], skydome: ['rogers centre'], acc: ['scotiabank arena'], yyz: ['toronto pearson', 'pearson'], pearson: ['toronto pearson', 'pearson'], islandairport: ['billy bishop'], mars: ['mars discovery district', 'mars centre'], mtcc: ['metro toronto convention centre'],
+};
+const called = (query: string) => { const k = query.toLowerCase().replace(/[^a-z]/g, ''); return Object.hasOwn(CALLED, k) ? CALLED[k] : null; };
 /** 0 is no match; the higher the closer. */
 export function score(query: string, name: string): number {
+  const names = called(query), own = match(query, name); if (!names) return own;
+  // a nickname means its own place: only a real appearance of the letters typed still counts beside it
+  let best = own >= 2 ? own * 0.6 : 0; names.forEach((n, i) => { const w = match(n, name); if (w >= 2) best = Math.max(best, i ? w * 0.9 : w + 1); });
+  return best;
+}
+function match(query: string, name: string): number {
   const q = words(query); if (!q.length) return 0;
   let n = cache.get(name); if (!n) cache.set(name, (n = words(name)));
   const a = q.join(' '), b = n.join(' '), ac = q.join(''), bc = n.join('');
@@ -93,6 +107,7 @@ export async function addresses(q: string): Promise<Place[]> {
 export async function places(q: string): Promise<Place[]> {
   const exact = await addresses(q);
   if (exact.length) return exact;
+  q = called(q)?.[0] ?? q; // the wider map is asked for the full name
   const full = spell(q);
   let l = await ask(full);
   if (!l.length && full !== q.trim()) l = await ask(q);

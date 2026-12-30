@@ -138,8 +138,8 @@ export function mountBD(en: any) {
   // the building that was found is tinted on its own walls and roof
   const clear = () => { USE.uSelH.value = -1; };
   const unmark = () => { at = null; pin.hidden = true; clear(); };
-  // a station, street or park is a spot on the ground: the pin goes there and no building lights up
-  const FLAT = /station|stop|street|park|neighbou?rhood|trail|bridge|beach|square/i;
+  // a station, street, campus or park is a spot on the ground: the pin goes there and no building lights up
+  const FLAT = /station|university|stop|street|park|neighbou?rhood|trail|bridge|beach|square/i;
   const mark = (x: number, z: number, name: string, b?: B, kind = '') => { clear(); at = { x, z, top: null, b, flat: !b && FLAT.test(kind) }; pinName.replaceChildren(...(iconFor(kind) ? [svg(iconFor(kind), 15, iconClass(kind))] : []), name); en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
   (window as any).bdMark = mark;
   en.onFrame.push(() => {

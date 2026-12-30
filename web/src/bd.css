@@ -149,6 +149,10 @@ svg.solid{fill:currentColor;stroke:none;fill-rule:evenodd}
   .feedhead{padding:0!important}
   .panel,.drawer,.d-sources{left:16px!important;right:16px!important;bottom:calc(60px + env(safe-area-inset-bottom))!important}
   .panel{width:auto!important}
+  /* searching: the panel opens under the top row, clear of the keyboard; 16px type keeps the phone from zooming in */
+  .drawer.d-search{top:52px!important;bottom:auto!important;max-height:min(300px,calc(100% - 120px))!important;padding:8px 14px 12px}
+  .drawer.d-search input{font-size:16px}.drawer.d-search .res{margin-top:4px}
+  .bd-list{left:16px!important;right:16px!important;top:52px!important;max-height:min(300px,calc(100% - 120px))!important}
   .bd-panel,.bd-full{bottom:calc(60px + env(safe-area-inset-bottom))}.bd-panel{left:16px;right:16px;width:auto}
   body:has(.bd-panel:not([hidden])) .feedbox{display:none}
   .attrib:not(.open){bottom:0!important;padding:0 6px!important;line-height:11px!important}
