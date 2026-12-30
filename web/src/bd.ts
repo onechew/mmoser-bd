@@ -14,7 +14,10 @@ import { score, places, iconFor, iconClass } from './search.ts';
 import { svg } from './ui/dom.ts';
 import './bd.css';
 import { floorOf, type Floors } from './floors.ts';
-import { addTall, tallNear } from './tall.ts';
+import { addTall, planTall, tallNear } from './tall.ts';
+import { addBalfour } from './balfour.ts';
+import { addCivic } from './civic.ts';
+import { SITES, addSites, siteAt } from './real.ts';
 type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; g?: string; f?: number[][]; ind?: string; t: [string, string | null][] };
 if (window.top !== window) document.documentElement.classList.add('embed');
 // the map is only reached through the password page
@@ -75,7 +78,7 @@ export function mountBD(en: any) {
     let shownAz = NaN; en.onFrame.push(() => { const a = Math.round(rig.pose.az * 2) / 2; if (north && a !== shownAz) { shownAz = a; north.style.transform = `rotate(${-a}deg)`; } });
   }
   let towers = false, hokSlot = -1;
-  en.onFrame.push(() => { if (!towers && en.city.heightData && en.city.mats) { towers = true; addTall(en, hokSlot, ((secret?.more ?? []) as [string, number, ...number[]][]).filter(([id]) => modelSlot[id] !== undefined).map(([id, h, ...p]) => ({ h, p, bu: modelSlot[id] + 1 }))); } });
+  en.onFrame.push(() => { if (!towers && en.city.heightData && en.city.mats) { towers = true; addTall(en); addSites(en); addBalfour(en); addCivic(en); } });
   const panel = el('aside', 'bd-panel');
   panel.hidden = true; document.body.append(panel);
   let open: string | null = null;
@@ -106,6 +109,17 @@ export function mountBD(en: any) {
     POINTS.push([toX(b.lng), toZ(b.lat), slotOf[c]]); pointB.push(b); modelSlot[b.id] = slotOf[c];
 
   }
+  // a listed building whose tower comes from open map data takes its shape, colour and clicks from there
+  for (const q of SITES) {
+    const [x0, z0, x1, z1] = q.box, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, old = modelBox.findIndex((m) => (m[0] + m[2]) / 2 > x0 - 5 && (m[0] + m[2]) / 2 < x1 + 5 && (m[1] + m[3]) / 2 > z0 - 5 && (m[1] + m[3]) / 2 < z1 + 5);
+    const b = old >= 0 ? modelBox[old][4] : (list as unknown as B[]).find((v) => (v.f ? v.f.some(([a, c, d, e]) => cx > a && cx < d && cz > c && cz < e) : toX(v.lng) > x0 && toX(v.lng) < x1 && toZ(v.lat) > z0 && toZ(v.lat) < z1));
+    if (!b) continue;
+    const row: (typeof modelBox)[number] = [x0, z0, x1, z1, b, q.h]; if (old >= 0) modelBox[old] = row; else modelBox.push(row);
+    modelSlot[b.id] ??= slotOf[b.m ? MM : b.g ? GN : COM]; q.bu = modelSlot[b.id] + 1;
+  }
+  planTall(hokSlot, ((secret?.more ?? []) as [string, number, ...number[]][]).filter(([id]) => modelSlot[id] !== undefined).map(([id, h, ...p]) => ({ h, p, bu: modelSlot[id] + 1 })));
+  // where the city already draws a tower itself, that model takes the colour
+  for (const [x0, z0, x1, z1, b] of modelBox) TARGETS.push([x0, z0, x1, z1, modelSlot[b.id]]);
   const apply = () => { for (const [i, c] of painted) if (shown[c]) USE.uUseC.value[i].set(c); else USE.uUseC.value[i].setRGB(-1, -1, -1); };
   // tick which firms to show, or all of them
   const key = el('div', 'bd-key'); key.hidden = true; document.body.append(key);
@@ -117,19 +131,22 @@ export function mountBD(en: any) {
   const bar = el('div', 'bd-bar'), seg = el('div', 'bd-seg'), norm = el('button', 'on', 'Normal'), use = el('button', '', 'By use'), find = el('button', 'bd-find', 'Buildings'), info = el('button', 'bd-i');
   info.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 11v5M12 8v.1"/></svg>';
   info.setAttribute('aria-label', 'Colour key');
-  const legend = (on: boolean) => { key.hidden = !on; info.classList.toggle('on', on); if (on) { const r = seg.getBoundingClientRect(); key.style.top = `${r.bottom + 8}px`; key.style.left = `${Math.max(12, Math.min(r.left, innerWidth - key.offsetWidth - 12))}px`; } };
+  const legend = (on: boolean) => { key.hidden = !on; info.classList.toggle('on', on); if (on) { if (innerWidth > 760) { key.style.top = key.style.left = ''; return; } const r = seg.getBoundingClientRect(); key.style.top = `${r.bottom + 8}px`; key.style.left = `${Math.max(12, Math.min(r.left, innerWidth - key.offsetWidth - 12))}px`; } };
   const shut = () => { legend(false); unmark(); open = null; panel.hidden = true; drawer.hidden = true; const app = (window as any).lb?.app; app?.select(null); app?.close?.(); };
   // a toolbar button opens its own panel, so the building panel and the building list step aside
   addEventListener('click', (e) => { if ((e.target as Element | null)?.closest?.('.rail .ib')) { open = null; panel.hidden = true; drawer.hidden = true; unmark(); } }, true);
   const mode = (on: boolean) => { shut(); legend(on); USE.uByUse.value = on ? 1 : 0; use.classList.toggle('on', on); norm.classList.toggle('on', !on); };
   norm.onclick = () => mode(false); use.onclick = () => mode(true); info.onclick = () => { const on = !!key.hidden; shut(); legend(on); }; seg.append(norm, use, info); bar.append(seg, find); document.body.append(bar);
   bar.hidden = !(list as unknown[]).length;
+  // on a computer the search field, the view switch and the tools are one row, top right; on a phone the stylesheet keeps the small bar
+  const field = el('label', 'bd-field'); field.append(svg('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.500 4.500', 16)); let wide: boolean | null = null;
+  const dock = () => {
+    const rail = document.querySelector('.rail'), w = innerWidth > 760; if (!rail || wide === w) return; wide = w;
+    if (w) { field.append(q); rail.prepend(field, seg); } else { bar.prepend(seg); drawer.prepend(q); field.remove(); }
+    q.placeholder = !w ? 'Search building, company or address' : innerWidth < 960 ? 'Search' : 'Building, company, address or route'; bar.hidden = w || !(list as unknown[]).length; drawer.hidden = true;
+  };
   const place = () => {
-    const rail = document.querySelector('.rail')?.getBoundingClientRect(), mast = document.querySelector('.mast')?.getBoundingClientRect();
-    if (!rail || !mast) return;
-    if (innerWidth <= 760) { bar.style.left = bar.style.right = bar.style.top = ''; return; } // on a phone the stylesheet puts it in the top row
-    if (innerWidth > 1100) { bar.style.left = 'auto'; bar.style.right = `${innerWidth - rail.left + 8}px`; bar.style.top = `${rail.top + (rail.height - bar.offsetHeight) / 2}px`; }
-    else { bar.style.right = 'auto'; bar.style.left = `${mast.left}px`; bar.style.top = `${mast.bottom + 10}px`; }
+    dock();
   };
   addEventListener('resize', place); setInterval(place, 1000); requestAnimationFrame(place);
   // a pin with a pulsing ring over whatever was searched for
@@ -140,7 +157,7 @@ export function mountBD(en: any) {
   const unmark = () => { at = null; pin.hidden = true; clear(); };
   // a station, street, campus or park is a spot on the ground: the pin goes there and no building lights up
   const FLAT = /station|university|stop|street|park|neighbou?rhood|trail|bridge|beach|square/i;
-  const mark = (x: number, z: number, name: string, b?: B, kind = '') => { clear(); at = { x, z, top: null, b, flat: !b && FLAT.test(kind) }; pinName.replaceChildren(...(iconFor(kind) ? [svg(iconFor(kind), 15, iconClass(kind))] : []), name); en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
+  const mark = (x: number, z: number, name: string, b?: B, kind = '') => { clear(); at = { x, z, top: null, b, flat: !b && FLAT.test(kind) }; pinName.replaceChildren(...(iconFor(kind, name) ? [svg(iconFor(kind, name), 15, iconClass(kind, name))] : []), name); en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
   (window as any).bdMark = mark;
   en.onFrame.push(() => {
     if (!at) return;
@@ -153,6 +170,7 @@ export function mountBD(en: any) {
       else if (at.b?.f) { for (const [x0, z0, x1, z1] of at.b.f) for (let i = 1; i < 6; i++) for (let j = 1; j < 6; j++) { const hit = down(x0 + ((x1 - x0) * i) / 6, z0 + ((z1 - z0) * j) / 6); if (hit) hits.push(hit); } }
       else {
         const tower = tallNear(en, at.x, at.z, 8), here = down(at.x, at.z);
+        const real = siteAt(en, at.x, at.z); if (real) hits.push(real);
         if (tower) hits.push(tower);
         if (here) hits.push(here);
         const span = (h: any) => { const [x0, z0, x1, z1] = h.box; return [Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1), Math.max(z0, z1)]; };
@@ -197,7 +215,7 @@ export function mountBD(en: any) {
   const hokHit = (q: string) => (score(q, 'HOK') >= 2 || score(q, HOK_AT) >= 2 ? [{ n: 'HOK Toronto studio', s: HOK_AT, w: 8, f: (): undefined => { mark(hok.x, hok.z, 'HOK'); } }] : []);
   (window as any).bdSearch = (q: string) => (hokHit(q) as { n: string; s: string; w: number; f: () => void }[]).concat(found(q).map(({ b, w }) => ({ n: b.n, s: b.m ? b.m[1] : b.g ?? b.a, w, f: () => go(b), k: 'Office' })));
   const drawer = el('aside', 'bd-list'), q = document.createElement('input'), rows = el('div', 'bd-rows'); drawer.hidden = true; q.placeholder = 'Search building, company or address'; drawer.append(q, rows); document.body.append(drawer);
-  const row = (name: string, note: string, cls: string, f: () => void, kind = '') => { const r = el('button', cls), n = el('span', '', name); if (iconFor(kind)) n.prepend(svg(iconFor(kind), 14, iconClass(kind))); r.append(n, el('em', '', note)); r.onclick = f; return r; };
+  const row = (name: string, note: string, cls: string, f: () => void, kind = '') => { const r = el('button', cls), n = el('span', '', name); r.title = name; if (iconFor(kind, name)) n.prepend(svg(iconFor(kind, name), 14, iconClass(kind, name))); r.append(n, el('em', '', note)); r.onclick = f; return r; };
   const fill = () => {
     const t = q.value.trim();
     const hit = t ? found(t).map((x) => x.b) : (list as unknown as B[]).slice().sort((a, b) => Number(!!b.m) - Number(!!a.m) || b.t.length - a.t.length || a.n.localeCompare(b.n)); // M Moser first, then the buildings with the most companies, then A to Z
@@ -207,6 +225,7 @@ export function mountBD(en: any) {
       const app = (window as any).lb?.app, near: { n: string; s: string; w: number; x: number; z: number }[] = [], st = /^\d+[a-z]?\s+(.+)$/i.exec(t)?.[1] ?? t;
       for (const p of (app?.poi ?? []) as { n: string; k: string; x: number; z: number; w: number }[]) { const w = Math.max(score(t, p.n), /station/i.test(p.k) ? score(t, p.n + ' station subway ttc') * 1.2 : 0); if (w > 0) near.push({ n: p.n, s: p.k, w: w * (1 + p.w * 0.4), x: p.x, z: p.z }); }
       for (const r of (app?.streets ?? []) as [string, number, number][]) { const w = score(st, r[0]); if (w > 1) near.push({ n: r[0], s: 'Street', w: w * 0.8, x: r[1], z: r[2] }); }
+      const live = new Set<string>(); rows.append(...((app?.liveHits?.(t.toLowerCase()) ?? []) as { n: string; s: string; w: number; f: () => void }[]).sort((a, b) => b.w - a.w).filter((v) => !live.has(v.n) && live.add(v.n)).slice(0, 6).map((v) => row(v.n, v.s, '', () => { drawer.hidden = true; v.f(); }, v.s)));
       const once = new Set<string>(); rows.append(...near.sort((a, b) => b.w - a.w).filter((p) => !once.has(p.n + p.s) && once.add(p.n + p.s)).slice(0, 8).map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(p.x, p.z, p.n, undefined, p.s); }, p.s)));
     }
     if (t.length < 3) { if (t && !rows.childElementCount) rows.append(el('p', '', 'No match')); return; }
@@ -286,7 +305,11 @@ export function mountBD(en: any) {
     if (!b || x1 - x0 > 250 || hi - lo > 250) { off(); return; }
     USE.uHov.value.set(x0 - 1.5, lo - 1.5, x1 + 1.5, hi + 1.5); USE.uHovH.value = Math.max(1, hit.top - hit.base); c.classList.add('bd-over');
   });
-  q.oninput = fill; find.onclick = () => { const was = !drawer.hidden || !panel.hidden; shut(); drawer.hidden = was; if (was) return; const r = find.getBoundingClientRect(); drawer.style.left = `${Math.max(12, Math.min(r.left, innerWidth - (innerWidth > 760 ? 378 : 312)))}px`; drawer.style.top = `${r.bottom + 8}px`; drawer.style.maxHeight = `${innerHeight - r.bottom - 24}px`; fill(); };
+  const openList = () => { if (innerWidth <= 760 || !drawer.hidden) return; shut(); drawer.style.left = drawer.style.top = drawer.style.maxHeight = ''; drawer.hidden = false; fill(); };
+  q.onfocus = openList; q.onclick = openList; addEventListener('pointerdown', (e) => { if (innerWidth > 760 && (e.target as HTMLElement).tagName === 'CANVAS') { q.blur(); drawer.hidden = true; } });
+  q.onkeydown = (e) => { if (e.key === 'Escape') { q.value = ''; q.blur(); drawer.hidden = true; } else if (e.key === 'Enter') rows.querySelector('button')?.click(); };
+  addEventListener('keydown', (e) => { if (e.key === '/' && innerWidth > 760 && !(e.target as HTMLElement).closest?.('input,textarea')) { e.preventDefault(); e.stopImmediatePropagation(); q.focus(); } }, true);
+  q.oninput = () => { openList(); fill(); }; find.onclick = () => { const was = !drawer.hidden; shut(); drawer.hidden = was; if (was) return; const r = find.getBoundingClientRect(); drawer.style.left = `${Math.max(12, Math.min(r.left, innerWidth - (innerWidth > 760 ? 378 : 312)))}px`; drawer.style.top = `${r.bottom + 8}px`; drawer.style.maxHeight = `${innerHeight - r.bottom - 24}px`; fill(); };
 }
 
 addEventListener('click', (e) => {

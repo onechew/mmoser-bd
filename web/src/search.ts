@@ -1,3 +1,4 @@
+import { placeIcon } from './icons.ts';
 /** Search that forgives: short forms, spaces and small typos. */
 const SHORT: Record<string, string> = { street: 'st', drive: 'dr', avenue: 'ave', road: 'rd', boulevard: 'blvd', west: 'w', east: 'e', north: 'n', south: 's', centre: 'center', crescent: 'cres', court: 'crt', place: 'pl', square: 'sq', circle: 'cir', terrace: 'terr', parkway: 'pky', gardens: 'gdns', trail: 'trl', heights: 'hts', grove: 'grv', highway: 'hwy' };
 const words = (s: string) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’.]/g, '').split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean).map((w) => SHORT[w] ?? w);
@@ -58,9 +59,9 @@ const TRAIN = 'M3 21V11a9 9 0 0 1 18 0v10zM9.5 6.5h5a2 2 0 0 1 2 2V15a2 2 0 0 1-
 const BUS = 'M6.5 3h11A2.5 2.5 0 0 1 20 5.5V17a1 1 0 0 1-1 1v1.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V19h-7v.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V18a1 1 0 0 1-1-1V5.5A2.5 2.5 0 0 1 6.5 3zM6.5 6h11v5h-11zM6.75 14.5a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0-2.5 0zM14.75 14.5a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0-2.5 0z';
 const OFFICE = 'M7 21V4h10v17M4 21h16M7 8.25h10M7 12.5h10M7 16.75h10';
 const HOMES = 'M6 21V3h9v18M4 21h16M15 6.5h3.5v2H15M15 11.5h3.5v2H15M15 16.5h3.5v2H15M9.5 21v-3.5h2V21M9 7h3M9 11h3M9 15h3';
-/** Which class the drawing takes: transit shapes are filled, the rest are drawn in line. */
-export const iconClass = (kind = '') => (/bus|station|subway/i.test(kind) ? 'solid' : '');
-export const iconFor = (kind = '') => (/bus/i.test(kind) ? BUS : /station|subway/i.test(kind) ? TRAIN : /^office$/i.test(kind) ? OFFICE : /^homes$/i.test(kind) ? HOMES : '');
+/** Which classes the drawing takes: places are filled in the colour of their group, buildings are drawn in line. */
+export const iconClass = (kind = '', name = '') => { const p = placeIcon(kind, name); return p ? 'shape ' + p.group : /bus|station|subway/i.test(kind) ? 'solid transit' : ''; };
+export const iconFor = (kind = '', name = '') => placeIcon(kind, name)?.d ?? (/bus/i.test(kind) ? BUS : /station|subway/i.test(kind) ? TRAIN : /^office$/i.test(kind) ? OFFICE : /^homes$/i.test(kind) ? HOMES : '');
 export type Place = { n: string; s: string; lat: number; lon: number; k?: string };
 const LONG: Record<string, string> = { ave: 'avenue', av: 'avenue', rd: 'road', blvd: 'boulevard', dr: 'drive', cres: 'crescent', crt: 'court', ct: 'court', pl: 'place', sq: 'square', ter: 'terrace', pkwy: 'parkway', hwy: 'highway', ln: 'lane', cir: 'circle', gdns: 'gardens', trl: 'trail' };
 const WAY: Record<string, string> = { w: 'west', e: 'east', n: 'north', s: 'south' };
@@ -79,7 +80,7 @@ async function ask(q: string): Promise<Place[]> {
   const r = await (await fetch(`https://photon.komoot.io/api/?limit=6&bbox=-79.65,43.57,-79.10,43.86&q=${encodeURIComponent(q)}`)).json();
   return (r.features ?? []).map((f: any) => {
     const p = f.properties ?? {}, addr = [p.housenumber, p.street].filter(Boolean).join(' ');
-    return { n: p.name ?? addr, s: [p.name ? addr : '', p.district ?? p.city].filter(Boolean).join(' · '), lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], k: p.osm_key === 'highway' ? 'Street' : p.osm_key === 'railway' || p.osm_key === 'public_transport' ? 'Station' : p.osm_key === 'leisure' && p.osm_value === 'park' ? 'Park' : '' };
+    return { n: p.name ?? addr, s: [p.name ? addr : '', p.district ?? p.city].filter(Boolean).join(' · '), lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], k: p.osm_key === 'highway' ? 'Street' : p.osm_key === 'railway' || p.osm_key === 'public_transport' ? 'Station' : ['leisure', 'amenity', 'tourism', 'shop', 'historic', 'aeroway', 'natural', 'man_made'].includes(p.osm_key) ? (p.osm_key === 'shop' && !/supermarket|convenience|grocery|mall/.test(p.osm_value) ? 'Shop' : String(p.osm_value ?? '').replace(/_/g, ' ').replace(/^./, (c: string) => c.toUpperCase())) : '' };
   }).filter((x: Place) => x.n);
 }
 /** Street addresses on file, one file per first letter of the street: name as written, postal areas, then "number,east,north,area" for each address, with ",1" after it where 40 or more units share that number (east and north in 1/100000 of a degree from 79.65 W, 43.57 N). */

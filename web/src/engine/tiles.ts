@@ -1,5 +1,9 @@
 import { unpack } from '../unpack.ts';
 import { paint } from '../use.ts';
+import { dress, loadReal, wipe } from '../real.ts';
+import { seeTile } from '../tall.ts';
+import { BALFOUR_LOOKS, clearOld } from '../balfour.ts';
+import { CIVIC_LOOKS } from '../civic.ts';
 import * as THREE from 'three';
 import { nearestRoof, type Boxes } from './roofs.ts';
 import { setLooks, type Look } from './looks.ts';
@@ -53,8 +57,8 @@ export class City {
     return new Promise((ok, no) => { const id = ++this.jid; this.jobs.set(id, { ok, no }); this.workers[id % this.workers.length].postMessage({ id, url: new URL(url, location.href).href }); });
   }
   async init(onProgress: (s: string) => void) {
-    const early = (window as any).early ?? {}; // the page starts these downloads before this code has arrived
-    this.meta = await ((await early.meta) ?? fetch('city/meta.json', { cache: 'no-cache' }).then((r) => r.json())); this.version = this.meta.v ?? this.meta.built; setLooks(this.meta.looks ?? []);
+    const early = (window as any).early ?? {}, real = loadReal(); // the page starts these downloads before this code has arrived
+    this.meta = await ((await early.meta) ?? fetch('city/meta.json', { cache: 'no-cache' }).then((r) => r.json())); this.version = this.meta.v ?? this.meta.built; setLooks([...(this.meta.looks ?? []), ...(await real), ...BALFOUR_LOOKS, ...CIVIC_LOOKS]);
     for (const [k, v] of Object.entries(this.meta.tiles)) this.have[k] = new Set(v.map(([x, y]) => `${x}_${y}`));
     onProgress('terrain');
     const shoreFile = early.shore ?? fetch('city/shore.bin?v=' + this.version);
@@ -111,8 +115,9 @@ export class City {
       if (s.wp) { const o = new THREE.Mesh(geom(s.wp, s.wa, s.wi, R), this.mats.waterFar); masked(o, 'gmask'); add(o, 4); }
       if (s.op) { const o = new THREE.Mesh(geom(s.op, s.oa, s.oi, R), this.mats.farov); masked(o, 'gmask'); add(o, 1); }
     } else if (t.kind === 'b' || t.kind === 'm') {
+      seeTile(s.p, t.cx, t.cz, 500, SC / 32767, (x, z) => this.height(x, z)); clearOld(s.p, s.i, t.cx, t.cz, 500, SC / 32767, s.info); wipe(s.p, s.a, s.i, t.cx, t.cz, 500, SC / 32767, t.kind === 'b' ? s.info : undefined); dress(s.p, s.a, s.i, t.cx, t.cz, SC / 32767);
       const o = new THREE.Mesh(geom(s.p, s.a, s.i, R + 200), this.mats.bld); add(o, 7, true); { const p = o.geometry.getAttribute('pos4'), bu = paint(s.p, s.a, s.i, t.cx, t.cz, SC, p.normalized ? 1 / 32767 : 1, 500, t.kind === 'b' ? s.info : undefined); if (bu) o.geometry.setAttribute('bu', once(new THREE.BufferAttribute(bu, 1))); } if (t.kind === 'b') { t.info = s.info.slice(); t.names = head.names; } (t as any).bmesh = o; (t as any).dated = false; if (this.yearOn) void this.dated(t);
-    } else if (t.kind === 'l') { const o = new THREE.Mesh(geom(s.p, s.a, s.i, R), this.mats.bldFar); masked(o, 'bmask'); add(o, 7, true); { const p = o.geometry.getAttribute('pos4'), bu = paint(s.p, s.a, s.i, t.cx, t.cz, SC, p.normalized ? 1 / 32767 : 1, 2000); if (bu) o.geometry.setAttribute('bu', once(new THREE.BufferAttribute(bu, 1))); } (t as any).bmesh = o; (t as any).dated = false; if (this.yearOn) void this.dated(t); }
+    } else if (t.kind === 'l') { seeTile(s.p, t.cx, t.cz, 2000, SC / 32767, (x, z) => this.height(x, z)); clearOld(s.p, s.i, t.cx, t.cz, 2000, SC / 32767); wipe(s.p, s.a, s.i, t.cx, t.cz, 2000, SC / 32767); dress(s.p, s.a, s.i, t.cx, t.cz, SC / 32767); const o = new THREE.Mesh(geom(s.p, s.a, s.i, R), this.mats.bldFar); masked(o, 'bmask'); add(o, 7, true); { const p = o.geometry.getAttribute('pos4'), bu = paint(s.p, s.a, s.i, t.cx, t.cz, SC, p.normalized ? 1 / 32767 : 1, 2000); if (bu) o.geometry.setAttribute('bu', once(new THREE.BufferAttribute(bu, 1))); } (t as any).bmesh = o; (t as any).dated = false; if (this.yearOn) void this.dated(t); }
     else if (t.kind === 't') {
       if (s.t) {
         const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', this.treeGeo[0].getAttribute('position')); g.setAttribute('inst', once(new THREE.InstancedBufferAttribute(s.t, 4, true))); g.instanceCount = s.t.length / 4; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 20, 0), R);

@@ -123,15 +123,28 @@ canvas.bd-over{cursor:pointer}
 .bd-nav button:focus-visible{color:var(--ink);outline:0;background:#f2eee51a}
 .bd-nav svg{width:18px;height:18px}
 .bd-nav .bd-n{fill:currentColor;stroke:none}
-/* a panel opened under the toolbar: the controls stand beside it, level with its top */
-body:has(.panel:not([hidden])) .bd-nav{right:306px}
-body:has(.drawer:not([hidden])) .bd-nav{right:344px}
-/* the building panel sits at the bottom and stops short of the controls */
-@media (min-width:761px){.bd-panel{max-height:min(560px,calc(100vh - 348px))}}
-@media (min-width:761px) and (max-height:620px){.bd-panel{max-height:calc(100vh - 120px)}body:has(.bd-panel:not([hidden])) .bd-nav{display:none}}
+/* the controls keep their place at the edge; every panel opens in its own column beside them */
+@media (min-width:761px){
+  .panel,.drawer{right:68px!important}
+  .bd-panel{right:68px;top:68px;bottom:auto;max-height:calc(100vh - 84px)}
+  .bd-list,html.embed .bd-list{left:auto;right:68px;top:68px;width:320px;max-height:calc(100vh - 84px);background:var(--bg);border-radius:11px}
+  .bd-key{right:68px;top:68px;background:var(--bg);border-radius:11px}
+  /* one row: search, then the view, then the tools */
+  .rail{align-items:center;gap:2px}#b-search,.rail .bd-seg .bd-i{display:none!important}
+  .bd-field{display:flex;align-items:center;gap:8px;height:34px;width:clamp(116px,calc(100vw - 650px),280px);padding:0 10px;border-radius:8px;background:#f2eee51f;color:var(--dim);cursor:text}
+  .bd-field input{flex:1;min-width:0;width:100%;height:34px;border:0;outline:0;background:none;padding:0;color:var(--ink);font:13px 'Instrument Sans Variable',system-ui,sans-serif}
+  .bd-field input::placeholder{color:var(--dim);opacity:1}.bd-field:focus-within{background:#f2eee533}
+  .rail .bd-seg{background:none;padding:0;margin:0 6px;gap:0}
+  .rail .bd-seg button{height:34px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--dim);opacity:1;font:13px 'Instrument Sans Variable',system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+  .rail .bd-seg button.on{background:#f2eee5!important;color:#15171c!important;font-weight:600}
+}
 @media (max-width:760px){.bd-nav{right:12px;top:70px}body:has(.bd-panel:not([hidden])) .bd-nav,body:has(.bd-list:not([hidden])) .bd-nav,body:has(.panel:not([hidden])) .bd-nav,body:has(.drawer:not([hidden])) .bd-nav{display:none}}
 /* results carry a small drawing of what they are; transit ones are filled shapes */
 svg.solid{fill:currentColor;stroke:none;fill-rule:evenodd}
+svg.shape{fill:currentColor;stroke:none;fill-rule:nonzero}
+svg.transit{color:#4aaeee}svg.nature{color:#67b45a}svg.service{color:#929ade}svg.health{color:#e98583}svg.food{color:#f2a26c}svg.shop{color:#6496ec}svg.fun{color:#4fb2c6}svg.civic{color:#86a2b6}
+.lb svg{vertical-align:-2px;margin-right:4px;filter:drop-shadow(0 0 2px #1a1c1e)}
+.bd-pin svg.transit{color:#1c86cf}.bd-pin svg.nature{color:#3f8f33}.bd-pin svg.service{color:#6a73c9}.bd-pin svg.health{color:#d0504d}.bd-pin svg.food{color:#d9712c}.bd-pin svg.shop{color:#3a6fd1}.bd-pin svg.fun{color:#23899e}.bd-pin svg.civic{color:#547489}
 .bd-pin b svg,.bd-rows span svg,.res span svg{vertical-align:-3px;margin-right:6px}
 .bd-pin b svg{stroke-width:1.8}
 
@@ -162,3 +175,7 @@ svg.solid{fill:currentColor;stroke:none;fill-rule:evenodd}
   .bd-nav.open button{height:36px}
 }
 @media (max-width:370px){.mast{gap:4px!important}.bd-bar .bd-seg button{padding:0 6px}.bd-bar .bd-find{padding:0 7px}.bd-bar,html.embed .bd-bar{gap:5px;right:55px}}
+
+/* list rows stay on one line each */
+.bd-rows button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bd-rows em{white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:761px){.bd-rows button{padding:8px 10px;border-radius:7px}.bd-rows button:hover,.bd-rows button:focus-visible{background:#f2eee51f;outline:0}}

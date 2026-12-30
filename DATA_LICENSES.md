@@ -81,3 +81,8 @@ Amtrak, MLB and NHL exist but stay off until an operator confirms permission.
 
 Living Boston is an independent experiment, not affiliated with or endorsed by the MBTA, the City of Boston or any data provider.
 Names and marks belong to their owners.
+
+## Added for the BD Dashboard
+
+- `web/static/buildings.bin`: outlines, heights and facade colours from OpenStreetMap contributors (ODbL), through Overture Maps release 2026-12-16.0.
+- `web/src/icons.ts`: shapes from Google Material Icons (Apache License 2.0).

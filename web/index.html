@@ -22,7 +22,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>
 // start the three files the map cannot draw without, before the program itself has arrived
-(function(){var e=window.early={};e.meta=fetch('city/meta.json',{cache:'no-cache'}).then(function(r){return r.json()});
+(function(){var e=window.early={};e.real=fetch('buildings.bin');e.meta=fetch('city/meta.json',{cache:'no-cache'}).then(function(r){return r.json()});
 var get=function(f){return e.meta.then(function(m){return fetch('city/'+f+'?v='+(m.v||m.built))}).then(function(r){return r.ok?r:null}).catch(function(){return null})};
 e.height=get('height.bin');e.shore=get('shore.bin').then(function(r){return r||new Response()});e.meta=e.meta.catch(function(){return null})})();
 </script>
