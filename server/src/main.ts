@@ -18,6 +18,8 @@ import { Runner } from './core/runtime.ts';
 import { Store } from './core/store.ts';
 import { userAgent } from './core/http.ts';
 import { Intelligence } from './intel/engine.ts';
+// @ts-ignore plain script, shared with the site build
+import { collect } from '../../tools/news.mjs';
 
 loadEnv(); installLog(); startWatchdog();
 const gz = promisify(gzip);
@@ -25,6 +27,8 @@ const PORT = +(process.env.PORT ?? 8787), HOST = process.env.HOST ?? '0.0.0.0';
 const DATA = join(ROOT, process.env.DATA_DIR ?? 'data');
 const FRAME_HOURS = +(process.env.FRAME_HOURS ?? 48), EVENT_DAYS = +(process.env.EVENT_DAYS ?? 30), FRAME_MS = 15000;
 
+/** The market page's headlines and rates, added to at every reading. */
+let news: any = null;
 const store = new Store();
 let db: Db | null = null;
 try { db = new Db(join(DATA, 'living.db')); } catch (e) { console.error('history disabled:', e); }
@@ -132,6 +136,7 @@ async function api(req: IncomingMessage, res: ServerResponse, u: URL) {
   switch (u.pathname) {
     case '/api/stream': if (streams.open(req, res, key) === 'full') tooMany(res, 30); return;
     case '/api/snapshot': { const raw = streams.snapshot().raw; return body(res, await cachedBody('snap', 2000, () => gz(raw, { level: 4 })), 'no-store'); }
+    case '/api/news': return send(req, res, await cached('news', 300000, async () => (news = await collect(news))));
     case '/api/health': {
       const up = runners.filter((r) => r.health.state === 'ok').length;
       return send(req, res, { ok: up > 0, sources: { ok: up, total: runners.length }, entities: store.entities.size, events: store.events.size, viewers: streams.size, uptimeS: Math.round(process.uptime()), rssMb: Math.round(process.memoryUsage().rss / 1e6) });

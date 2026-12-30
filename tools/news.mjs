@@ -1,5 +1,5 @@
 // The market page's live feed: headlines about companies opening or moving, United States news that reaches Toronto, and the local market,
-// with the exchange and policy rates. Runs in the site build (every 15 minutes) and writes dist/news.json. Only title, link, source and date are kept.
+// with the exchange and policy rates. The live server collects it afresh every five minutes (/api/news); the site build also writes dist/news.json for when that server is asleep. Only title, link, source and date are kept.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 const FEEDS = [   // [source, address, where its stories are about when the title does not say]
   ['BetaKit', 'https://betakit.com/feed/', 'ca'], ['Storeys', 'https://storeys.com/feeds/feed.rss', 'ca'], ['REMI Network', 'https://www.reminetwork.com/feed/', 'ca'],
@@ -17,6 +17,7 @@ const USKEEP = /\b(canad\w*|ontario|tariffs?|cusma|usmca|trade (deal|war|talks|p
 const MARKET = /\b(offices?|commercial real estate|vacanc\w+|return[- ]to[- ]office|rto|hybrid work|interest rates?|policy rate|inflation|gdp|recession|unemployment|job market|loonie|corporate tax|business tax|tax credit|start-?ups?|incorporat\w+|small business(es)?|productivity|foreign investment|immigration|work permits?|retrofit|fit-?out|workplace|reit|office (tower|building|conversion))\b/i;
 const NOISE = /\b(recipe|retirement fund|christmas dinner|santa|travel tips?|horoscope|podcast|webinar|sponsored|baby names|trapping|hunting|greetings|farmers|strikes on|minutes of the board|discount rate meetings|governor's challenge|real housewives|celebrity|mansion|listing of the)\b/i;
 
+const seedFile = new URL('./news-seed.json', import.meta.url), SEED = existsSync(seedFile) ? JSON.parse(readFileSync(seedFile, 'utf8')) : [];
 const text = (s = '') => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '').replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => String.fromCodePoint(parseInt(n, x ? 16 : 10))).replace(/&(amp|lt|gt|quot|apos|nbsp);/g, (_, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' })[k]).replace(/\s+/g, ' ').trim();
 /** RSS 1 and 2 and Atom, as far as a headline needs. */
 export function parse(xml, src, home) {
@@ -46,10 +47,12 @@ async function rates() {
   const j = await (await get('https://www.bankofcanada.ca/valet/observations/FXUSDCAD,V39079/json?recent=45')).json(), row = (k) => j.observations.filter((o) => o[k]?.v).map((o) => [o.d, +o[k].v]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
   return { usdcad: row('FXUSDCAD').slice(-30), policy: row('V39079').slice(-30) };
 }
-async function main() {
-  const old = await get(OLD).then((r) => r.json()).catch(() => ({})), seed = existsSync('tools/news-seed.json') ? JSON.parse(readFileSync('tools/news-seed.json', 'utf8')) : [], fresh = [];
-  await Promise.all(FEEDS.map(async ([s, u, home]) => { try { const l = parse(await (await get(u)).text(), s, home); let n = 0; for (const { home: h, ...x } of l) { const c = sort({ ...x, home: h }); if (c) { fresh.push({ ...x, c }); n++; } } console.log(s, l.length, 'read', n, 'kept'); } catch (e) { console.log(s, 'not read:', e.message); } }));
-  const rate = await rates().catch((e) => (console.log('rates not read:', e.message), old.rates ?? null)), items = merge([fresh, Array.isArray(old.items) ? old.items : [], seed]);
-  mkdirSync('dist', { recursive: true }); writeFileSync('dist/news.json', JSON.stringify({ at: new Date().toISOString(), rates: rate, items })); console.log('news', items.length);
+/** Read every feed once and add what is new to what was known. A feed that does not answer is passed over. */
+export async function collect(old, log = () => {}) {
+  old ??= await get(OLD).then((r) => r.json()).catch(() => ({})); const fresh = [];
+  await Promise.all(FEEDS.map(async ([s, u, home]) => { try { const l = parse(await (await get(u)).text(), s, home); let n = 0; for (const { home: h, ...x } of l) { const c = sort({ ...x, home: h }); if (c) { fresh.push({ ...x, c }); n++; } } log(s, l.length, 'read', n, 'kept'); } catch (e) { log(s, 'not read:', e.message); } }));
+  const rate = await rates().catch((e) => (log('rates not read:', e.message), old.rates ?? null));
+  return { at: new Date().toISOString(), rates: rate, items: merge([fresh, Array.isArray(old.items) ? old.items : [], SEED]) };
 }
+async function main() { const d = await collect(null, console.log); mkdirSync('dist', { recursive: true }); writeFileSync('dist/news.json', JSON.stringify(d)); console.log('news', d.items.length); }
 if (process.argv[1]?.endsWith('news.mjs')) await main().catch((e) => { console.log('news failed:', e.message); });

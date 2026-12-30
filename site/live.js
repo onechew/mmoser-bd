@@ -1,4 +1,4 @@
-/* The market page, kept up to date: exchange and policy rates, and headlines sorted by what they mean for office work. Reads news.json, which the site build rewrites every 15 minutes. */
+/* The market page, kept up to date: exchange and policy rates, and headlines sorted by what they mean for office work. The live server reads the feeds afresh every five minutes; news.json is the copy saved at the last site build. */
 (function () {
   var G = [['', '全部', 'All'], ['move', '辦公室異動', 'Office moves'], ['grow', '募資與徵才', 'Funding and hiring'], ['us', '美國影響', 'United States'], ['market', '本地市場', 'Local market']], pick = '', D = null, stamp = '';
   var z = function (a, b) { return lang === 'zh' ? a : b; };
@@ -28,14 +28,19 @@
   function page() {
     return rates() + '<div class="card"><div class="lvh"><h2>' + z('最新新聞', 'Latest news') + '</h2><div class="lvc">' + G.map(function (g) { return '<button data-g="' + g[0] + '" class="' + (g[0] === pick ? 'on' : '') + '">' + z(g[1], g[2]) + '</button>'; }).join('') + '</div></div><div class="lvl">' + list() + '</div></div><div style="margin-top:12px">' + market() + '</div>';
   }
-  function load() {
-    fetch('news.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (!d || !d.items) return; var k = JSON.stringify([d.items.length, d.items[0], d.rates && d.rates.usdcad]); D = d; if (k !== stamp) { stamp = k; if (tab === 'news') draw(); } else if (tab === 'news') { var l = document.querySelector('.lvl'); if (l) l.innerHTML = list(); } }).catch(function () {});
+  var LIVE = 'https://mmoser-bd-live.onrender.com/api/news', best = 0;
+  function take(d) {
+    if (!d || !d.items || !d.items.length) return; var t = +new Date(d.at) || 0; if (t < best) return; best = t; var k = JSON.stringify([d.items.length, d.items[0], d.rates && d.rates.usdcad]); D = d; if (tab !== 'news') { stamp = k; return; }
+    if (k !== stamp) { stamp = k; draw(); } else { var l = document.querySelector('.lvl'); if (l) l.innerHTML = list(); }
   }
+  /* the saved copy shows at once; the live server's fresher one replaces it when it answers */
+  function load(first) { if (first) get('news.json'); get(LIVE); }
+  function get(u) { fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(take).catch(function () {}); }
   function start() {
     if (typeof PAGES === 'undefined') return; PAGES.news = page;
     var s = document.createElement('style'); s.textContent = '.lvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.lvr .big{font-size:34px}.lvs{display:block;width:100%;height:44px;margin:8px 0;color:#2f7f86}.lvh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}.lvh h2{margin:0}.lvc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}.lvc::-webkit-scrollbar{display:none}.lvc button{border:0;border-radius:6px;padding:6px 12px;background:var(--tint);color:#4a4a47;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}.lvc button.on{background:var(--ink);color:#fff;font-weight:600}.lvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}.lvn{display:block;background:var(--tint);border-radius:6px;padding:12px 14px;color:var(--ink);text-decoration:none;min-width:0}.lvn b{display:block;text-wrap:pretty}.lvn:hover b{text-decoration:underline}.lvn small{color:#5d5d59}@media(max-width:760px){.lvg{grid-template-columns:minmax(0,1fr)}.lvs{height:36px}.lvl{grid-template-columns:minmax(0,1fr)}}'; document.head.appendChild(s);
     document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.lvc button'); if (!b) return; pick = b.dataset.g; document.querySelectorAll('.lvc button').forEach(function (x) { x.classList.toggle('on', x === b); }); document.querySelector('.lvl').innerHTML = list(); });
-    if (tab === 'news') draw(); load(); setInterval(function () { if (!document.hidden) load(); }, 3e5); document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+    if (tab === 'news') draw(); load(true); setInterval(function () { if (!document.hidden) load(); }, 3e5); document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
