@@ -25,6 +25,8 @@ export interface CityMeta {
 type Decoded = { head: any; s: Sections; bytes: number };
 interface Tile { key: string; kind: string; tx: number; ty: number; cx: number; cz: number; state: 0 | 1 | 2 | 3; objs: THREE.Object3D[]; used: number; info?: Int16Array; names?: string[]; bytes: number; wantT: number; fails: number }
 
+/** A place that is several buildings side by side, by the names they carry on the map. */
+const CAMPUS: [RegExp, string[]][] = [[/^ocad u(niversity)?$/, ['main building', 'sharp centre for design', 'rosalie sharp pavilion']]];
 /** normalized int16 -> metres */
 const SC = 32767 / 16;
 /** Free the CPU copy once the GPU has it; a lost context reloads the page. */
@@ -232,6 +234,20 @@ export class City {
       }
     }
     return best ?? wide;
+  }
+  /** A building tile as it is on file, read again when its exact shape is wanted. */
+  raw(tx: number, ty: number): Promise<Decoded | null> { return this.have.b?.has(`${tx}_${ty}`) ? this.decode(`city/b/${tx}_${ty}.bin?v=${this.version}`) : Promise.resolve(null); }
+  /** Have the buildings around a point arrived? */
+  here(x: number, z: number) { const k = `${Math.floor(x / 1000)}_${Math.floor(-z / 1000)}`; return !this.have.b?.has(k) || (this.tiles.get('b' + k)?.state ?? 0) >= 2; }
+  /** The box round every model that carries this name near a point. */
+  named(name: string, x: number, z: number) {
+    const tidy = (s: string) => s.toLowerCase().replace(/^the /, '').replace(/['’.]/g, ''), want = tidy(name), hits: number[][] = [], all = CAMPUS.find(([r]) => r.test(want))?.[1]; if (want.length < 4) return null;
+    for (const t of this.tiles.values()) {
+      if (!t.info || t.state !== 2 || Math.abs(t.cx - x) > 800 || Math.abs(t.cz - z) > 800) continue; const I = t.info;
+      for (let k = 0; k < I.length; k += 7) { const n = tidy(t.names?.[I[k + 6]] ?? ''); if (all ? !all.includes(n) : n !== want) continue; const b = [t.cx + I[k] / 4, t.cz - I[k + 3] / 4, t.cx + I[k + 2] / 4, t.cz - I[k + 1] / 4, I[k + 4] / 4, I[k + 5] / 4]; if (Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - z, 0, z - b[3])) < 60) hits.push(b); }
+    }
+    if (!hits.length) return null; const lo = (i: number) => Math.min(...hits.map((h) => h[i])), hi = (i: number) => Math.max(...hits.map((h) => h[i])), box = [lo(0), lo(1), hi(2), hi(3)];
+    return { x: (box[0] + box[2]) / 2, z: (box[1] + box[3]) / 2, base: lo(4), top: hi(5), box, parts: all && hits };
   }
   /** The building nearest a point among the tiles loaded now (the tallest one, when `tall`); null until its tile loads. */
   roofNear(x: number, z: number, r: number, tall = false) { return nearestRoof([...this.tiles.values()].filter((t) => t.info && t.state === 2) as Boxes[], x, z, r, tall); }

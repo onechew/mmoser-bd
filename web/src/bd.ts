@@ -10,7 +10,7 @@ for (const b of list as { f?: number[][] }[]) if (b.f) b.f = b.f.map(([x0, z0, x
 for (const r of (secret?.more ?? []) as number[][]) for (let i = 2; i < r.length; i++) r[i] += i % 2 ? OZ : OX;
 const FLOORS: Floors = secret?.floors ?? [], STOREYS: Record<string, number> = secret?.storeys ?? {};
 import { TARGETS, POINTS, PAINTED, USE } from './use.ts';
-import { score, places, iconFor, iconClass } from './search.ts';
+import { addressAt, score, places, iconFor, iconClass } from './search.ts';
 import { svg } from './ui/dom.ts';
 import './bd.css';
 import { floorOf, type Floors } from './floors.ts';
@@ -18,7 +18,10 @@ import { addTall, planTall, tallNear } from './tall.ts';
 import { addBalfour } from './balfour.ts';
 import { addCivic } from './civic.ts';
 import { addSights } from './sights.ts';
+import { marks } from './rating.ts';
 import { SITES, addSites, siteAt } from './real.ts';
+import { outline } from './mask.ts';
+import { standing, tint } from './shape.ts';
 type B = { id: string; n: string; a: string; lat: number; lng: number; m: [string, string] | null; g?: string; f?: number[][]; ind?: string; t: [string, string | null][] };
 if (window.top !== window) document.documentElement.classList.add('embed');
 // the map is only reached through the password page
@@ -42,7 +45,9 @@ function companies(b: B) {
   return [floors];
 }
 const work = (b: B, who: string) => (who === b.m?.[1] && b.ind ? `${who} · ${b.ind}` : who === b.g && b.ind && !b.m ? `${who} · ${b.ind}` : who);
-const tags = (b: B) => [...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
+/** LEED, WELL and leasing class, in one small line; only the level is coloured, by rank: first (Platinum, AAA), second (Gold, A), third (Silver, B), fourth (Certified, Bronze, C). */
+const grade = (b: B) => { const m = marks(b.a); if (!m.length) return []; const r = el('p', 'bd-marks'); for (const k of ['LEED', 'WELL', 'Class']) { const v = m.find(([n]) => n === k)?.[1]; if (!v) continue; const w = v.split(' ')[0]!, c = el('span', '', k + ' '); c.append(el('b', w.toLowerCase(), w)); r.append(c); } return [r]; };
+const tags = (b: B) => [...grade(b), ...(b.g ? [el('p', 'bd-tag gn', b.g === 'Gensler' ? 'Gensler Toronto studio' : 'Gensler project: ' + work(b, b.g))] : [])];
 export function mountBD(en: any) {
   let box: DOMRect | null = null; const cityBox = () => (box ??= document.getElementById('city')!.getBoundingClientRect()); addEventListener('resize', () => { box = null; }); new ResizeObserver(() => { box = null; }).observe(document.getElementById('city')!); addEventListener('scroll', () => { box = null; }, true);
   // on-screen camera controls: turn, north, tilt, zoom
@@ -169,22 +174,35 @@ export function mountBD(en: any) {
   addEventListener('resize', place); setInterval(place, 1000); requestAnimationFrame(place);
   // a pin with a pulsing ring over whatever was searched for
   const pin = el('div', 'bd-pin'), pinName = el('b', ''); pin.hidden = true; pin.append(pinName, el('i', '')); document.body.append(pin);
-  let at: { x: number; z: number; top: number | null; b?: B; flat?: boolean } | null = null;
+  let at: { x: number; z: number; top: number | null; b?: B; flat?: boolean; n?: string; t?: number; busy?: boolean; tried?: boolean } | null = null;
   // the building that was found is tinted on its own walls and roof
   const clear = () => { USE.uSelH.value = -1; };
   const unmark = () => { at = null; pin.hidden = true; clear(); };
   // a station, street, campus or park is a spot on the ground: the pin goes there and no building lights up
   const FLAT = /station|university|stop|street|park|neighbou?rhood|trail|bridge|beach|square/i;
-  const mark = (x: number, z: number, name: string, b?: B, kind = '') => { clear(); at = { x, z, top: null, b, flat: !b && FLAT.test(kind) }; pinName.replaceChildren(...(iconFor(kind, name) ? [svg(iconFor(kind, name), 15, iconClass(kind, name))] : []), name); en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
+  const mark = (x: number, z: number, name: string, b?: B, kind = '') => { clear(); at = { x, z, top: null, b, flat: !b && FLAT.test(kind), n: name, t: performance.now() }; pinName.replaceChildren(...(iconFor(kind, name) ? [svg(iconFor(kind, name), 15, iconClass(kind, name))] : []), name); en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
   (window as any).bdMark = mark;
   en.onFrame.push(() => {
     if (!at) return;
     // once the buildings are loaded, wrap the one at the address and frame the whole of it
-    if (at.top === null && !at.flat && en.mpp < 3) {
+    if (at.top === null && !at.flat && en.mpp < 3 && (en.city.here(at.x, at.z) || performance.now() - at.t! > 9000) && !at.busy) {
+      // the building whose own walls hold the address
+      const me = at, own0 = me.b && modelBox.some((q) => q[4] === me.b);
+      if (!me.tried && !own0 && !me.b?.f && !(!me.b && en.city.named(me.n!, me.x, me.z))) {
+        me.busy = true; void standing(en, me.x, me.z, 35, me.b ? floorsOf(me.b) * 3.5 : 0).catch(() => null).then((s) => {
+          me.busy = false; me.tried = true; if (at !== me || !s) return;
+          tint(s); me.x = (s.box[0] + s.box[2]) / 2; me.z = (s.box[1] + s.box[3]) / 2; me.top = s.top; const tall = s.top - s.base;
+          en.rig.flyTo({ x: me.x, z: me.z, dist: Math.min(1600, Math.max(600, tall * 7)) * (innerWidth <= 760 ? 1.45 : 1), tilt: 48 });
+        });
+      }
+    }
+    if (at.top === null && !at.flat && en.mpp < 3 && !at.busy && (at.tried || (at.b && (modelBox.some((q) => q[4] === at!.b) || at.b.f)) || (!at.b && en.city.named(at.n!, at.x, at.z))) && (en.city.here(at.x, at.z) || performance.now() - at.t! > 9000)) {
       // the building's own tower when one is drawn; else the tallest block inside its footprint; else the block at the address and any tower standing on it
       const hits: any[] = [], down = (x: number, z: number) => en.city.pick(new THREE.Ray(new THREE.Vector3(x, 2000, z), new THREE.Vector3(0, -1, 0)));
       const own = at.b && modelBox.find((q) => q[4] === at!.b);
-      if (own) { const [x0, z0, x1, z1, , h] = own, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, base = en.city.height(cx, cz); hits.push({ x: cx, z: cz, base, top: base + h, box: [x0, z0, x1, z1] }); }
+      const whole = at.b ? null : en.city.named(at.n!, at.x, at.z);
+      if (whole) hits.push(whole);
+      else if (own) { const [x0, z0, x1, z1, , h] = own, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, base = en.city.height(cx, cz); hits.push({ x: cx, z: cz, base, top: base + h, box: [x0, z0, x1, z1] }); }
       else if (at.b?.f) { for (const [x0, z0, x1, z1] of at.b.f) for (let i = 1; i < 6; i++) for (let j = 1; j < 6; j++) { const hit = down(x0 + ((x1 - x0) * i) / 6, z0 + ((z1 - z0) * j) / 6); if (hit) hits.push(hit); } }
       else {
         const tower = tallNear(en, at.x, at.z, 8), here = down(at.x, at.z);
@@ -199,9 +217,11 @@ export function mountBD(en: any) {
           else if (!hits.length && ring.length) hits.push(...ring);
         }
       }
+      // where the block at the address is drawn again as a real tower, take the tower
+      if (!whole && !own) for (const h of hits.slice()) { const r = siteAt(en, (h.box[0] + h.box[2]) / 2, (h.box[1] + h.box[3]) / 2); if (r) hits.push(r); }
       if (hits.length) {
         const hit = hits.sort((m, n) => n.top - m.top)[0], [x0, z0, x1, z1] = hit.box, tall = hit.top - hit.base;
-        USE.uSel.value.set(Math.min(x0, x1) - 1.5, Math.min(z0, z1) - 1.5, Math.max(x0, x1) + 1.5, Math.max(z0, z1) + 1.5); USE.uSelH.value = Math.max(1, tall);
+        USE.uSel.value.set(Math.min(x0, x1) - 1.5, Math.min(z0, z1) - 1.5, Math.max(x0, x1) + 1.5, Math.max(z0, z1) + 1.5); USE.uSelH.value = whole ? 1e5 : Math.max(1, tall); { const s = USE.uSel.value; void outline(en, [s.x, s.y, s.z, s.w], !!whole, whole?.parts); }
         at.x = hit.x; at.z = hit.z; at.top = hit.top;
         // on a phone the list covers the lower half and the bar the top, so stand further back to keep the building and its label clear of both
         en.rig.flyTo({ x: at.x, z: at.z, dist: Math.min(1600, Math.max(600, tall * 7)) * (innerWidth <= 760 ? 1.45 : 1), tilt: 48 });
@@ -212,6 +232,8 @@ export function mountBD(en: any) {
     pin.hidden = v.z > 1;
     pin.style.transform = `translate(${r.left + ((v.x + 1) / 2) * r.width}px, ${r.top + ((1 - v.y) / 2) * r.height}px)`;
   });
+  /** The highest floor known in a building: its storeys, or its top tenant. */
+  const floorsOf = (b: B) => Math.max(STOREYS[b.a] ?? 0, /\btower\b/i.test(b.n) ? 15 : 0, ...b.t.map(([c, f]) => { const h = floorOf(FLOORS, b.a, c, f)?.high ?? 0; return h < 100 ? h : 0; }));
   const go = (b: B) => { drawer.hidden = true; open = null; show(b); mark(toX(b.lng), toZ(b.lat), b.m && !home(b) ? `${b.m[1]} · ${b.n}` : b.n, b, 'Office'); };
   const found = (q: string) => {
     if (q.trim().length < 2) return [];
@@ -295,11 +317,20 @@ const PIN = 'M12 21c-4-5-6-8-6-11a6 6 0 1 1 12 0c0 3-2 6-6 11zM12 12a2 2 0 1 0 0
     return best;
   };
   const near = (x: number, z: number) => { let best: B | null = null, bd = 25; for (const b of list as unknown as B[]) { if (b.f) { if (inside(b, x, z)) return b; continue; } const d = Math.hypot(toX(b.lng) - x, toZ(b.lat) - z); if (d < bd) { bd = d; best = b; } } return best ?? within(x, z) ?? coloured(x, z); };
+  let lit: any = null;   // a building that is not on the list, tinted while its card is open
   const extend = () => {
     const app = (window as any).lb?.app, s = app?.sel, card = document.querySelector('.panel') as HTMLElement | null;
+    if (lit && (!s || s !== lit)) { lit = null; if (!at) clear(); }
     if (forced) return;
     if (!card || card.hidden || !s || s.t === 'entity' || s.x === undefined || card.querySelector('.bd-add')) return;
-    const b = near(s.x, s.z); if (!b) return;
+    const b = s.shape ? (list as unknown as B[]).find((v) => (v.f ? inside(v, s.x, s.z) : s.shape.has(toX(v.lng), toZ(v.lat)))) ?? modelBox.find((q) => s.shape.has((q[0] + q[2]) / 2, (q[1] + q[3]) / 2))?.[4] : near(s.x, s.z);
+    if (!b) {
+      if (s.t === 'building' && s.shape && lit !== s) {
+        lit = s; tint(s.shape); USE.uSelA.value = 0.6;
+        void addressAt(s.box, app.streets, (lon, lat) => [toX(lon), toZ(lat)], s.shape.has).catch(() => ({})).then((r) => { s.at = r; if (app.sel === s) app.refreshPanel(true); });
+      }
+      return;
+    }
     // a building we know: zoom in on it and show who is on which floor
     // a building clicked on the map opens exactly as it does from the list
     if (s.t === 'building' || s.t === 'place') { app.select(null); go(b); return; }

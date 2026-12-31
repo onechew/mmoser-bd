@@ -60,6 +60,7 @@ export function tallNear(en: any, x: number, z: number, reach = 45) {
 /** A tower and whether the city's own tiles already draw it: some map versions carry the real shape, and then ours steps aside. */
 interface Tower { h: number; p: number[]; bu: number; box: [number, number, number, number]; city: boolean; near: boolean; base: number; mesh?: THREE.Mesh }
 const towers: Tower[] = [];
+export { towers as TOWERS };
 const span = (p: number[]): [number, number, number, number] => { const xs = p.filter((_, i) => !(i % 2)), zs = p.filter((_, i) => i % 2); return [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)]; };
 const within = (p: number[], x: number, z: number) => { let c = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if (p[i + 1] > z !== p[j + 1] > z && x < ((p[j] - p[i]) * (z - p[i + 1])) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; };
 /** Called for every building tile before it is drawn. `k` turns its numbers into metres. */
