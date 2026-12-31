@@ -87,4 +87,5 @@ Names and marks belong to their owners.
 - `web/static/buildings.bin`: outlines, heights and facade colours from OpenStreetMap contributors (ODbL), through Overture Maps release 2026-12-16.0.
 - `web/src/icons.ts`: shapes from Google Material Icons (Apache License 2.0).
 - `web/static/sights.json`: coaster tracks and aircraft stands from OpenStreetMap contributors (ODbL), through Overture Maps release 2026-12-16.0. Ride heights are the published ones; the hills between are drawn from the plan.
-- `dist/news.json`, made by `tools/news.mjs`: headline, link, source and date only, from the public feeds of BetaKit, Storeys, REMI Network, Global News, Ontario Newsroom, Bank of Canada, Federal Reserve and USTR. Exchange and policy rates: Bank of Canada Valet API.
+- `dist/news.json`, made by `tools/news.mjs`: headline, link, source and date only, from the public feeds of Zweig Group, Canadian Interiors, Connect CRE, BetaKit, The Logic, Retail Insider, BNN Bloomberg, NPR, Storeys, REMI Network, Global News, Ontario Newsroom, Bank of Canada, Federal Reserve and USTR. Exchange and policy rates: Bank of Canada Valet API.
+- `web/src/rating.ts`: LEED level and year from the Canada Green Building Council project database, WELL level from Cadillac Fairview, leasing class as stated by owners and their brokers. Facts only; no marks or logos.

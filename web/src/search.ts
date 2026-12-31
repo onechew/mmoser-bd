@@ -76,12 +76,26 @@ export function spell(q: string): string {
     return w;
   }).join(' ');
 }
+/** Well-known places whose point on the wider map can land on a neighbour: the front door instead, or the spot itself. */
+const DOOR: [RegExp, string | [number, number]][] = [
+  [/^(ocad( u(niversity)?)?|ontario college of art.*|sharp cent(re|er).*)$/, [43.65295, -79.3912]],
+  [/^george brown (college|polytechnic).*casa loma/, '160 Kendal Ave'], [/^(the )?hospital for sick children|^sickkids$/, '555 University Ave'], [/^toronto general hospital$/, '200 Elizabeth St'], [/^mount sinai hospital$/, '600 University Ave'],
+  [/^princess margaret/, '610 University Ave'], [/^st michaels hospital$/, '30 Bond St'], [/^toronto western hospital$/, '399 Bathurst St'], [/^four seasons cent(re|er)/, '145 Queen St W'], [/^st lawrence market( south)?$/, '93 Front St E'],
+];
+const plain = (n: string) => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+export async function door(n: string): Promise<{ lat: number; lon: number } | null> {
+  const to = DOOR.find(([r]) => r.test(plain(n)))?.[1]; if (!to) return null;
+  if (typeof to !== 'string') return { lat: to[0], lon: to[1] };
+  const at = (await addresses(to))[0]; return at ? { lat: at.lat, lon: at.lon } : null;
+}
 async function ask(q: string): Promise<Place[]> {
   const r = await (await fetch(`https://photon.komoot.io/api/?limit=6&bbox=-79.65,43.57,-79.10,43.86&q=${encodeURIComponent(q)}`)).json();
-  return (r.features ?? []).map((f: any) => {
+  const l: Place[] = (r.features ?? []).map((f: any) => {
     const p = f.properties ?? {}, addr = [p.housenumber, p.street].filter(Boolean).join(' ');
     return { n: p.name ?? addr, s: [p.name ? addr : '', p.district ?? p.city].filter(Boolean).join(' · '), lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], k: p.osm_key === 'highway' ? 'Street' : p.osm_key === 'railway' || p.osm_key === 'public_transport' ? 'Station' : ['leisure', 'amenity', 'tourism', 'shop', 'historic', 'aeroway', 'natural', 'man_made'].includes(p.osm_key) ? (p.osm_key === 'shop' && !/supermarket|convenience|grocery|mall/.test(p.osm_value) ? 'Shop' : String(p.osm_value ?? '').replace(/_/g, ' ').replace(/^./, (c: string) => c.toUpperCase())) : '' };
   }).filter((x: Place) => x.n);
+  for (const x of l) { if (/^(Street|Station)$/.test(x.k ?? '')) continue; const d = await door(x.n).catch(() => null); if (d) Object.assign(x, d); }
+  return l.filter((x, i) => l.findIndex((y) => y.n === x.n && y.lat === x.lat && y.lon === x.lon) === i);   // several entries can share one door
 }
 /** Street addresses on file, one file per first letter of the street: name as written, postal areas, then "number,east,north,area" for each address, with ",1" after it where 40 or more units share that number (east and north in 1/100000 of a degree from 79.65 W, 43.57 N). */
 type Streets = Record<string, [string, string, string]>;
@@ -115,4 +129,23 @@ export async function places(q: string): Promise<Place[]> {
   const street = /^\d+[a-z]?\s+(.+)$/i.exec(full)?.[1];
   if (!l.length && street) l = await ask(street);
   return l;
+}
+
+/** The address of the building with this box, read from the address points on file: the one standing in it, or just outside its walls. `homes` when 40 or more units share it; `street` alone when no number is on file. */
+export async function addressAt(box: number[], streets: [string, number, number][], toXZ: (lon: number, lat: number) => [number, number], has: (x: number, z: number) => boolean = () => false): Promise<{ a?: string; homes?: boolean; street?: string }> {
+  const x0 = Math.min(box[0], box[2]), x1 = Math.max(box[0], box[2]), z0 = Math.min(box[1], box[3]), z1 = Math.max(box[1], box[3]), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  const by = new Map<string, number>(); for (const [n, x, z] of streets) { const d = Math.hypot(x - cx, z - cz); if (d < 500 && d < (by.get(n) ?? 1e9)) by.set(n, d); }
+  const close = [...by].sort((a, b) => a[1] - b[1]).slice(0, 14).map(([n]) => n), keys = [...new Set(close.map((n) => words(n).join(' ')))].filter(Boolean);
+  let best: { a: string; homes: boolean; d: number } | null = null;
+  await Promise.all(keys.map(async (key) => {
+    const all = await book(/[a-z]/.test(key[0]) ? key[0] : '0');
+    for (const k of [key, key + ' w', key + ' e', key + ' n', key + ' s']) {
+      const it = all[k]; if (!it) continue;
+      for (const row of it[2].split('|')) {
+        const [num, e, n, , big] = row.split(','), [x, z] = toXZ(+e / 1e5 - 79.65, +n / 1e5 + 43.57), out = Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1)); if (out > 25) continue;
+        const d = (has(x, z) ? 0 : 60) + out * 6 + Math.hypot(x - cx, z - cz) - (big ? 15 : 0); if (!best || d < best.d) best = { a: `${num.toUpperCase()} ${it[0]}`, homes: !!big, d };
+      }
+    }
+  }));
+  const b = best as { a: string; homes: boolean } | null; return b ? { a: b.a, homes: b.homes } : { street: close.find((n) => !/expressway|highway|ramp|parkway/i.test(n)) };
 }

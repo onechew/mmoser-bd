@@ -1,1 +1,465 @@
-[{"t":"OpenAI to open office in Toronto","u":"https://betakit.com/openai-to-open-office-in-toronto/","s":"BetaKit","d":"2026-12-22T15:00:00.000Z","c":"move"}]
+[
+ {
+  "c": "move",
+  "t": "OpenAI to open office in Toronto",
+  "u": "https://betakit.com/openai-to-open-office-in-toronto/",
+  "s": "BetaKit",
+  "d": "2026-12-22T15:00:00.000Z",
+  "co": "OpenAI",
+  "w": "https://openai.com/",
+  "hq": {
+   "zh": "美國舊金山",
+   "en": "San Francisco, USA"
+  },
+  "st": 1,
+  "n": {
+   "zh": "在市中心開第一間加拿大辦公室，地址和開幕日期還沒公布。它正在徵客服工程和風險管理的人，也不排除之後再租更多空間。",
+   "en": "Opening its first Canadian office, downtown, with no address or date yet. It is hiring support engineers and risk staff, and may take more space later."
+  },
+  "q": 8000,
+  "more": 1,
+  "p": 100,
+  "pm": 1
+ },
+ {
+  "c": "move",
+  "t": "RBC Weighs Move From Royal Bank Plaza After 50 Years",
+  "u": "https://www.connectcre.ca/stories/rbc-weighs-move-from-royal-bank-plaza-after-50-years/",
+  "s": "Connect CRE",
+  "d": "2026-12-02T15:00:00.000Z",
+  "co": "RBC",
+  "w": "https://www.rbc.com/",
+  "hq": {
+   "zh": "加拿大多倫多",
+   "en": "Toronto, Canada"
+  },
+  "st": 1,
+  "n": {
+   "zh": "在考慮把總部搬離 Royal Bank Plaza，多數租約 2034 年底前到期。市中心很難再找到這麼大的空間，所以要提早好幾年準備。",
+   "en": "Considering a move out of Royal Bank Plaza, where most leases end by late 2034. Space this large is hard to find downtown, so planning starts years ahead."
+  },
+  "q": 550000
+ },
+ {
+  "c": "move",
+  "t": "Toyota Canada plans a new head office in Toronto",
+  "u": "https://www.costar.com/article/216197265/top-sales-and-leases-recognized-in-canada",
+  "s": "CoStar",
+  "d": "2026-08-03T15:00:00.000Z",
+  "co": "Toyota Canada",
+  "w": "https://www.toyota.ca/",
+  "hq": {
+   "zh": "加拿大多倫多",
+   "en": "Toronto, Canada"
+  },
+  "st": 1,
+  "n": {
+   "zh": "要在 1 Toyota Place 蓋新總部，業務、行銷和培訓都會搬進去，施工時間還沒公布。它五月先轉租了 Consilium Place 五層樓。",
+   "en": "Building a new head office at 1 Toyota Place for sales, marketing and training, with no construction dates yet. In May it subleased five floors at Consilium Place."
+  },
+  "q": 225000
+ },
+ {
+  "c": "move",
+  "t": "Xanadu Takes Entire 94K-SF Toronto Office Building",
+  "u": "https://www.connectcre.ca/stories/xanadu-takes-entire-94k-sf-toronto-office-building/",
+  "s": "Connect CRE",
+  "d": "2026-12-01T15:00:00.000Z",
+  "co": "Xanadu",
+  "w": "https://www.xanadu.ai/",
+  "hq": {
+   "zh": "加拿大多倫多",
+   "en": "Toronto, Canada"
+  },
+  "st": 2,
+  "n": {
+   "zh": "量子電腦公司，租下 T3 Junction 整棟樓當新總部，2027 年搬入。裡面除了辦公室還會有一間小型實驗室。",
+   "en": "Quantum computing company. Leased a whole building at T3 Junction as its headquarters, moving in during 2027. It will hold offices and a small laboratory."
+  },
+  "q": 94000,
+  "p": 600
+ },
+ {
+  "c": "move",
+  "t": "Crown joins TDAM as 50/50 owner of 40 University Ave.",
+  "u": "https://renx.ca/crown-joins-tdam-as-50-50-owner-of-torontos-40-university",
+  "s": "RENX",
+  "d": "2026-12-10T15:00:00.000Z",
+  "co": "Crown Realty Partners",
+  "w": "https://www.crownrealtypartners.com/",
+  "hq": {
+   "zh": "加拿大多倫多",
+   "en": "Toronto, Canada"
+  },
+  "st": 2,
+  "n": {
+   "zh": "不動產公司，買下 40 University Ave 一半，2027 年把總部搬進去。它也要翻新整棟大樓，會做會議中心和裝修好的樣品辦公室。",
+   "en": "Real estate firm. Bought half of 40 University Ave and moves its head office there in 2027. It will also upgrade the building with a conference centre and move-in-ready suites."
+  }
+ },
+ {
+  "c": "move",
+  "t": "AI tax research platform Blue J raises $176-million USD Series E",
+  "u": "https://betakit.com/ai-tax-research-platform-blue-j-raises-176-million-usd-series-e/",
+  "s": "BetaKit",
+  "d": "2026-11-10T15:00:00.000Z",
+  "co": "Blue J",
+  "w": "https://www.bluej.com/",
+  "hq": {
+   "zh": "加拿大多倫多",
+   "en": "Toronto, Canada"
+  },
+  "st": 3,
+  "n": {
+   "zh": "AI 稅務軟體公司，募到 1.76 億美元。人數一年內翻倍，年底會超過 200 人，多數在多倫多。",
+   "en": "AI tax software company. Raised US$176 million. Its team doubled in a year and should pass 200 by year-end, mostly in Toronto."
+  },
+  "p": 200,
+  "pm": 1
+ },
+ {
+  "c": "move",
+  "t": "Ontario Teachers’ invests in Harvey as Canadian presence grows",
+  "u": "https://legaltech.ca/2026/09/24/ontario-teachers-invests-in-harvey/",
+  "s": "LegalTech.ca",
+  "d": "2026-09-24T15:00:00.000Z",
+  "co": "Harvey",
+  "w": "https://www.harvey.ai/",
+  "hq": {
+   "zh": "美國舊金山",
+   "en": "San Francisco, USA"
+  },
+  "st": 3,
+  "n": {
+   "zh": "法律 AI 公司，九月拿到安大略教師退休基金 5,000 萬美元投資。多倫多辦公室 2025 年才開，現在還在徵工程、業務和客服。",
+   "en": "Legal AI company. Ontario Teachers’ invested US$50 million in September. Its Toronto office opened in 2025 and is still hiring in engineering, sales and support."
+  },
+  "p": 30,
+  "pm": 1
+ },
+ {
+  "c": "move",
+  "t": "Ramp fully launches in Canada alongside new Toronto office",
+  "u": "https://betakit.com/ramp-fully-launches-in-canada-alongside-new-toronto-office/",
+  "s": "BetaKit",
+  "d": "2026-07-28T15:00:00.000Z",
+  "co": "Ramp",
+  "w": "https://ramp.com/",
+  "hq": {
+   "zh": "美國紐約",
+   "en": "New York, USA"
+  },
+  "st": 3,
+  "n": {
+   "zh": "企業支出管理軟體公司，八月開了多倫多辦公室。一開始大約 12 人，計畫半年內加倍。",
+   "en": "Business spending software company. Opened a Toronto office in August with about a dozen people and plans to double within six months."
+  }
+ },
+ {
+  "c": "move",
+  "t": "BuildOps Opens Dedicated Canadian Headquarters in Downtown Toronto",
+  "u": "https://www.morningstar.com/news/accesswire/1168137msn/buildops-opens-dedicated-canadian-headquarters-in-downtown-toronto-doubles-down-on-north-of-the-border-engineering-talent",
+  "s": "ACCESS Newswire",
+  "d": "2026-05-19T15:00:00.000Z",
+  "co": "BuildOps",
+  "w": "https://buildops.com/",
+  "hq": {
+   "zh": "美國聖塔莫尼卡",
+   "en": "Santa Monica, USA"
+  },
+  "st": 3,
+  "p": 93,
+  "n": {
+   "zh": "工程承包商用的軟體公司，五月從共享辦公室搬到 210 King St E。之前一年內在多倫多多請了 25 人，人數再增加就要找更大的地方。",
+   "en": "Software company for contractors. Left a coworking space for 210 King St E in May. It had added 25 people in Toronto within a year, and more growth means more space."
+  }
+ },
+ {
+  "c": "move",
+  "t": "Opendoor hiring in Canada as it looks to make Toronto a major hub",
+  "u": "https://betakit.com/opendoor-hiring-in-canada-as-it-looks-to-make-toronto-a-major-hub/",
+  "s": "BetaKit",
+  "d": "2026-03-25T15:00:00.000Z",
+  "co": "Opendoor",
+  "w": "https://www.opendoor.com/",
+  "hq": {
+   "zh": "美國舊金山",
+   "en": "San Francisco, USA"
+  },
+  "st": 3,
+  "n": {
+   "zh": "房屋買賣平台，在 King St 和 Spadina Ave 租了一層樓，大約可以坐 100 人。執行長想把多倫多變成主要據點，坐滿後就需要新空間。",
+   "en": "Home buying and selling platform. Rents a floor at King St and Spadina Ave with room for about 100. Its CEO wants Toronto to be a major hub, and a full floor means more space."
+  }
+ },
+ {
+  "c": "move",
+  "t": "Doppel opens first Canadian office in Toronto",
+  "u": "https://techtalent.ca/american-tech-firms-canadian-office-2026/#doppel",
+  "s": "Tech Talent Canada",
+  "d": "2026-09-03T15:00:00.000Z",
+  "co": "Doppel",
+  "w": "https://www.doppel.com/",
+  "hq": {
+   "zh": "美國舊金山",
+   "en": "San Francisco, USA"
+  },
+  "st": 3,
+  "n": {
+   "zh": "資安公司，九月開了多倫多辦公室，是它第六個據點。計畫一年內增加到 25 人，工程和業務團隊都在這裡。",
+   "en": "Security company. Opened its Toronto office, its sixth hub, in September. It plans to reach 25 people within a year, across engineering and sales."
+  }
+ },
+ {
+  "c": "lease",
+  "k": "team",
+  "d": "2026-12-18T14:50:51.000Z",
+  "t": "Newmark Buys Toronto Tenant Advisory Firm ENCOR",
+  "u": "https://www.connectcre.ca/stories/newmark-buys-toronto-tenant-advisory-firm-encor/",
+  "s": "Connect CRE",
+  "h": {
+   "zh": "Newmark 買下多倫多租戶顧問公司 ENCOR",
+   "en": "Newmark buys Toronto tenant advisory firm ENCOR"
+  },
+  "y": {
+   "zh": "ENCOR 在安大略做了 50 年，專門代表租戶找辦公室。公司要搬家時，常常最先找這種團隊，所以值得認識。",
+   "en": "ENCOR has represented tenants in Ontario for 50 years. A company planning a move often calls a team like this first."
+  }
+ },
+ {
+  "c": "lease",
+  "d": "2026-12-07T15:00:00.000Z",
+  "t": "Avison Young Sees Office Leasing Picking Up In 2027",
+  "u": "https://www.connectcre.ca/stories/avison-young-sees-office-leasing-picking-up-in-2027/",
+  "s": "Connect CRE",
+  "h": {
+   "zh": "Avison Young 預期 2027 年辦公室租賃回升",
+   "en": "Avison Young expects office leasing to pick up in 2027"
+  },
+  "k": "data",
+  "y": {
+   "zh": "主要原因是公司要員工回辦公室。金融、能源和國防業的需求最強，多倫多的租戶也在搶好的空間。",
+   "en": "Mainly because employers want staff back in the office. Finance, energy and defence lead, and Toronto tenants are competing for better space."
+  }
+ },
+ {
+  "c": "lease",
+  "k": "team",
+  "d": "2026-12-03T19:20:27.000Z",
+  "t": "Savills Canada has hired Adam Hall as associate vice-president in Toronto",
+  "u": "https://www.connectcre.ca/stories/people-companies-news-week-of-december-4-2026/",
+  "s": "Connect CRE",
+  "h": {
+   "zh": "Savills 多倫多市中心團隊新聘 Adam Hall",
+   "en": "Savills hires Adam Hall for its downtown Toronto team"
+  },
+  "y": {
+   "zh": "他加入的是專門代表企業租戶的團隊。仲介剛換公司時，通常最願意認識新的合作對象。",
+   "en": "He joins a team that represents corporate tenants. Brokers are often most open to new contacts just after a move."
+  }
+ },
+ {
+  "c": "lease",
+  "k": "data",
+  "d": "2026-11-05T15:00:00.000Z",
+  "t": "Financial Core Leasing Drops 80% In Toronto As Premium Offices Fill Up",
+  "u": "https://www.connectcre.ca/stories/financial-core-leasing-drops-80-in-toronto-as-premium-offices-fill-up/",
+  "s": "Connect CRE",
+  "h": {
+   "zh": "Newmark：好的辦公室快租完，金融區第三季租賃少了 80%",
+   "en": "Newmark: financial core leasing falls 80% in Q3 as premium offices fill up"
+  },
+  "y": {
+   "zh": "不是沒人要租，是好的空間快租完了。10 萬平方英尺以上的只剩 12 處，之前還有 26 處。",
+   "en": "Demand is there, but good space is running out. Only 12 blocks above 100,000 sq ft are left, down from 26."
+  }
+ },
+ {
+  "c": "firm",
+  "k": "deal",
+  "d": "2026-12-02T15:00:00.000Z",
+  "t": "Experiential Design Firm AOA Joins Gensler",
+  "u": "https://www.gensler.com/press-releases/aoa-joins-global-design-powerhouse-gensler",
+  "s": "Gensler",
+  "h": {
+   "zh": "Gensler 買下體驗設計公司 AOA",
+   "en": "Gensler acquires experiential design firm AOA"
+  },
+  "y": {
+   "zh": "AOA 專做沉浸式展覽和主題空間，名字和團隊都會保留。Gensler 想從一開始就把建築和體驗設計一起做。",
+   "en": "AOA designs immersive and themed spaces and keeps its name and team. Gensler wants to offer buildings and experiences together from day one."
+  }
+ },
+ {
+  "c": "firm",
+  "k": "sale",
+  "d": "2026-10-06T11:00:00.000Z",
+  "t": "Arcadis to sell most of its architecture business and cut 1,000 staff following WSP’s failed takeover bid",
+  "u": "https://www.bdonline.co.uk/news/arcadis-to-sell-most-of-its-architecture-business-and-cut-1000-staff-following-wsps-failed-takeover-bid/5144494.article",
+  "s": "Building Design",
+  "h": {
+   "zh": "Arcadis 要賣掉大部分建築設計部門",
+   "en": "Arcadis is selling most of its architecture business"
+  },
+  "y": {
+   "zh": "WSP 收購失敗後，Arcadis 決定重整，全公司裁 1,000 人。要賣的包括源自多倫多的 IBI Group，它的客戶可能會重新找設計公司。",
+   "en": "After WSP’s bid failed, Arcadis is restructuring and cutting 1,000 jobs. The sale includes Toronto-founded IBI Group, whose clients may look around."
+  }
+ },
+ {
+  "c": "firm",
+  "k": "off",
+  "d": "2026-09-23T09:38:00.000Z",
+  "t": "WSP abandons Arcadis takeover plan",
+  "u": "https://www.building.co.uk/news/wsp-abandons-arcadis-takeover-plan/5144256.article",
+  "s": "Building",
+  "h": {
+   "zh": "WSP 放棄收購 Arcadis",
+   "en": "WSP abandons its takeover of Arcadis"
+  },
+  "y": {
+   "zh": "兩次出價約 38 億英鎊都被 Arcadis 拒絕。之後 Arcadis 自己決定把建築設計部門賣掉。",
+   "en": "Arcadis turned down two bids of around £3.8 billion, then chose to sell its architecture business itself."
+  }
+ },
+ {
+  "c": "firm",
+  "k": "deal",
+  "d": "2026-09-09T16:19:00.000Z",
+  "t": "PE Gate Completes Two Acquisitions in the Design Industry in a Single Week",
+  "u": "https://tsx.einnews.com/pr_news/940884830/pe-gate-completes-two-acquisitions-in-the-design-industry-in-a-single-week",
+  "s": "EIN Presswire",
+  "h": {
+   "zh": "PE Gate 買下多倫多的 Naylor Design 和 Kramer Design",
+   "en": "PE Gate buys Toronto’s Naylor Design and Kramer Design"
+  },
+  "y": {
+   "zh": "Naylor 做餐廳和品牌空間，Kramer 做大樓指標和招牌。買方是多倫多的私募基金，一週內買了兩家設計公司。",
+   "en": "Naylor designs restaurants and branded spaces, Kramer does wayfinding and signs. The buyer is a Toronto private equity firm that closed both in one week."
+  }
+ },
+ {
+  "c": "us",
+  "t": "12 American Tech Firms That Opened a Canadian Office in 2026",
+  "u": "https://techtalent.ca/american-tech-firms-canadian-office-2026/",
+  "s": "Tech Talent Canada",
+  "d": "2026-12-27T15:00:00.000Z",
+  "h": {
+   "zh": "今年有 12 家美國科技公司在加拿大開辦公室",
+   "en": "12 American tech firms opened a Canadian office this year"
+  },
+  "y": {
+   "zh": "多數選在多倫多，主要是為了徵人。很多家一開始只有十幾到二十幾人，人數增加後就要換更大的地方。",
+   "en": "Most chose Toronto, mainly to hire. Many start with one or two dozen people and will need more room as they grow."
+  }
+ },
+ {
+  "c": "us",
+  "t": "A new $100,000 H-1B fee pushes U.S. tech hiring to Toronto",
+  "u": "https://www.citybiz.co/article/849321/buildops-opens-a-toronto-headquarters-and-recruits-engineers-back-from-u-s-tech/",
+  "s": "citybiz",
+  "d": "2026-05-20T15:00:00.000Z",
+  "h": {
+   "zh": "美國 H-1B 工作簽證加收 10 萬美元",
+   "en": "U.S. H-1B work visas now carry a $100,000 fee"
+  },
+  "y": {
+   "zh": "美國公司從國外請人變貴，有些就改在多倫多增加人手。BuildOps 是其中一家，把 93 人的團隊搬進了新辦公室。",
+   "en": "Hiring from abroad costs U.S. companies more, so some add people in Toronto instead. BuildOps is one, and moved a team of 93 into a new office here."
+  }
+ },
+ {
+  "c": "us",
+  "t": "Canada applies 50% tariffs to U.S. steel, aluminum and furniture",
+  "u": "https://www.cfib-fcei.ca/en/site/us-tariffs",
+  "s": "CFIB",
+  "d": "2026-09-08T15:00:00.000Z",
+  "h": {
+   "zh": "加拿大對美國的鋼、鋁和家具加 50% 關稅",
+   "en": "Canada charges 50% tariffs on U.S. steel, aluminum and furniture"
+  },
+  "y": {
+   "zh": "這是回應美國 8 月開始的 50% 關稅，兩國還沒談出結果。從美國進口的家具和金屬材料會變貴，裝修報價要早點確認。",
+   "en": "It answers the 50% U.S. tariffs that began in August, and talks have not settled it. Furniture and metal from the U.S. cost more, so fit-out quotes need early checks."
+  }
+ },
+ {
+  "c": "market",
+  "d": "2026-12-24T15:00:00.000Z",
+  "t": "9.4% Vs. 27.4%: Two Very Different Signs Of An Office Recovery",
+  "u": "https://www.connectcre.ca/stories/9-4-vs-27-4-two-very-different-signs-of-an-office-recovery/",
+  "s": "Connect CRE",
+  "h": {
+   "zh": "多倫多市中心空置率降到 9.4%，金融區只剩 3.4%",
+   "en": "Downtown Toronto vacancy falls to 9.4%, and 3.4% in the financial core"
+  },
+  "y": {
+   "zh": "下一棟大型辦公大樓要到 2030 年代初才會完工，好的空間越來越少。房東變得比較強勢，租戶要更早開始找。",
+   "en": "The next major tower is not due until the early 2030s, so good space keeps shrinking. Landlords have the upper hand and tenants need to start earlier."
+  }
+ },
+ {
+  "c": "market",
+  "t": "Toronto Downtown Office Figures Q3 2026",
+  "u": "https://www.cbre.ca/insights/figures/toronto-downtown-office-figures-q3-2026",
+  "s": "CBRE",
+  "d": "2026-10-20T15:00:00.000Z",
+  "h": {
+   "zh": "第三季有 74% 的租約選已經裝修好的空間",
+   "en": "74% of third-quarter deals went to space already built out"
+  },
+  "y": {
+   "zh": "租戶通常是想快點搬進去，也少花裝修錢。所以有些房東會先把辦公室做好再出租，房東也可以是客戶。",
+   "en": "Tenants often want to move in fast and spend less on construction. Some landlords now build offices before leasing them, which makes landlords clients too."
+  }
+ },
+ {
+  "c": "market",
+  "t": "Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+  "s": "Bank of Canada",
+  "h": {
+   "zh": "加拿大央行升息 0.25%，政策利率 2.75%",
+   "en": "Bank of Canada raises the policy rate by 25 basis points to 2¾%"
+  },
+  "y": {
+   "zh": "利率變高，公司借錢比較貴，搬遷和裝修的預算會比較保守。",
+   "en": "Borrowing costs more, so companies are more careful with moving and fit-out budgets."
+  }
+ },
+ {
+  "c": "move",
+  "t": "UHN Buys 248K-SF Bay Street Office Building To Make Room At Toronto General",
+  "u": "https://www.connectcre.ca/stories/uhn-buys-248k-sf-bay-street-office-building-to-make-room-at-toronto-general/",
+  "no": 1
+ },
+ {
+  "c": "move",
+  "t": "Leasing Gains Drive $138M Refinancing Of Toronto Office Complex",
+  "u": "https://www.connectcre.ca/stories/leasing-gains-drive-138m-refinancing-of-toronto-office-complex/",
+  "no": 1
+ },
+ {
+  "c": "move",
+  "t": "Monex Canada Doubles Office Space With Financial Core Move",
+  "u": "https://www.connectcre.ca/stories/monex-canada-doubles-office-space-with-financial-core-move/",
+  "no": 1
+ },
+ {
+  "c": "move",
+  "t": "Creating a new branch: Firecrawl comes to Toronto",
+  "u": "https://www.firecrawl.dev/blog/firecrawl-comes-to-toronto",
+  "no": 1
+ },
+ {
+  "c": "market",
+  "t": "19-Tower Proposal Reshapes Toronto's Largest Suburban Office Hub",
+  "u": "https://www.connectcre.ca/stories/19-tower-proposal-reshapes-torontos-largest-suburban-office-hub/",
+  "no": 1
+ },
+ {
+  "c": "market",
+  "t": "Crown Buys Into Toronto's Tightening Financial Core Office Market",
+  "u": "https://www.connectcre.ca/stories/crown-buys-into-torontos-tightening-financial-core-office-market/",
+  "no": 1
+ }
+]
