@@ -140,3 +140,11 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* A phone zooms the whole page into a field whose type is under 16px and stays there. Keep the page at its own size. */
+(function () {
+  if (!matchMedia('(pointer: coarse)').matches) return;
+  var m = document.querySelector('meta[name=viewport]') || document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'viewport' }));
+  m.content = 'width=device-width,initial-scale=1,maximum-scale=1';
+  document.head.appendChild(document.createElement('style')).textContent = 'input,select,textarea{font-size:16px!important}';
+})();

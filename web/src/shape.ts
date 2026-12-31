@@ -2,6 +2,8 @@
 import * as THREE from 'three';
 import { SITES, type Site } from './real.ts';
 import { USE } from './use.ts';
+import { weld } from './weld.ts';
+import { isPhone } from './engine/device.ts';
 
 type Box = [number, number, number, number];
 const UNIT = 1 / 16, N = 384;   // tiles hold sixteenths of a metre; the outline is drawn on N x N dots
@@ -15,8 +17,7 @@ export class Models {
   constructor(public p: ArrayLike<number>, public a: ArrayLike<number>, public idx: ArrayLike<number>, public cx: number, public cz: number, public k = UNIT) {
     const n = p.length / 4, par = (this.root = new Int32Array(n)); for (let i = 0; i < n; i++) par[i] = i;
     const find = (i: number) => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
-    const seen = new Map<string, number>();
-    for (let i = 0; i < n; i++) { const key = `${p[i * 4]},${p[i * 4 + 1]},${p[i * 4 + 2]},${a[i * 4 + 1]},${a[i * 4 + 2]}`, o = seen.get(key); if (o === undefined) seen.set(key, i); else par[find(i)] = find(o); }
+    { const w = weld(p, a, [1, 2]); for (let i = 0; i < n; i++) if (w[i] !== i) par[find(i)] = find(w[i]); }
     for (let i = 0; i + 2 < idx.length; i += 3) { par[find(idx[i])] = find(idx[i + 1]); par[find(idx[i + 2])] = find(idx[i + 1]); }
     for (let i = 0; i < n; i++) {
       const r = (par[i] = find(i)), x = this.x(i), z = this.z(i), y = p[i * 4 + 1] * k, q = this.box.get(r);
@@ -28,7 +29,7 @@ export class Models {
   z(i: number) { return this.cz + this.p[i * 4 + 2] * this.k; }
   /** The part under a point: the highest roof over it, else the nearest wall within `reach`. */
   at(x: number, z: number, reach: number): { r: number; d: number } | null {
-    let r = -1, y = -1e9, near = -1, d = reach; const { idx, p } = this, close = new Set<number>(); for (const [q, b] of this.box) if (holds(b, x, z, reach)) close.add(q);
+    let r = -1, y = -1e9, near = -1, d = reach; const { idx, p } = this, close = new Set<number>(); this.box.forEach((b, q) => { if (holds(b, x, z, reach)) close.add(q); });
     if (!close.size) return null;
     for (let t = 0; t + 2 < idx.length; t += 3) {
       const u = idx[t]; if (!close.has(this.root[u])) continue; const v = idx[t + 1], w = idx[t + 2];
@@ -40,7 +41,7 @@ export class Models {
   }
   /** Every part of the building a part belongs to. */
   family(r: number): Set<number> {
-    const id = this.id.get(r), out = new Set([r]), left = [...this.box].filter(([q]) => q !== r && this.id.get(q) === id); let grew = true;
+    const id = this.id.get(r), out = new Set([r]), left: [number, Box][] = []; this.box.forEach((b, q) => { if (q !== r && this.id.get(q) === id) left.push([q, b]); }); let grew = true;
     while (grew) { grew = false; for (let i = left.length - 1; i >= 0; i--) { const [q, b] = left[i]; for (const o of out) { const c = this.box.get(o)!; if (b[0] < c[2] + 1.5 && b[2] > c[0] - 1.5 && b[1] < c[3] + 1.5 && b[3] > c[1] - 1.5) { out.add(q); left.splice(i, 1); grew = true; break; } } } }
     // a mall or a campus carries one number over several blocks: there, keep to the tower or wing that was meant
     let w = [1e9, 1e9, -1e9, -1e9]; for (const o of out) { const c = this.box.get(o)!; w = [Math.min(w[0], c[0]), Math.min(w[1], c[1]), Math.max(w[2], c[2]), Math.max(w[3], c[3])]; }
@@ -53,7 +54,7 @@ export interface Shape { box: Box; base: number; top: number; name: string; /** 
 const kept = new Map<string, Promise<{ m: Models; d: any } | null>>();
 const tile = (en: any, tx: number, ty: number) => {
   const k = `${tx}_${ty}`; let t = kept.get(k);
-  if (!t) { t = en.city.raw(tx, ty).then((d: any) => (d ? { m: new Models(d.s.p, d.s.a, d.s.i, tx * 1000 + 500, -(ty * 1000 + 500)), d } : null)).catch(() => null) as Promise<{ m: Models; d: any } | null>; kept.set(k, t); if (kept.size > 8) kept.delete(kept.keys().next().value!); }
+  if (!t) { t = en.city.raw(tx, ty).then((d: any) => (d ? { m: new Models(d.s.p, d.s.a, d.s.i, tx * 1000 + 500, -(ty * 1000 + 500)), d } : null)).catch(() => null) as Promise<{ m: Models; d: any } | null>; kept.set(k, t); if (kept.size > (isPhone() ? 4 : 8)) kept.delete(kept.keys().next().value!); }
   return t;
 };
 const around = async (en: any, x: number, z: number, r = 120) => {

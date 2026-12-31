@@ -22,7 +22,7 @@ export class Post {
   private mDown = this.mat(/* glsl */ `uniform sampler2D t; uniform vec2 px; uniform float first; varying vec2 vUv;
     void main(){ vec3 c=vec3(0.); float w=0.;
       for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++){ vec3 s=texture2D(t,vUv+vec2(x,y)*px).rgb; float k=(x==0?2.:1.)*(y==0?2.:1.);
-        if(first>.5){ s=min(s,vec3(16.)); k/=1.+dot(s,vec3(.3)); } c+=s*k; w+=k; }
+        if(first>.5){ s=clamp(s,vec3(0.),vec3(16.)); k/=1.+dot(s,vec3(.3)); } c+=s*k; w+=k; }
       gl_FragColor=vec4(c/w,1.); }`, { t: null, px: new THREE.Vector2(), first: 0 });
   private mUp = this.mat(/* glsl */ `uniform sampler2D t,b; uniform vec2 px; varying vec2 vUv;
     void main(){ vec3 c=vec3(0.); float w=0.; for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++){ float k=(x==0?2.:1.)*(y==0?2.:1.); c+=texture2D(t,vUv+vec2(x,y)*px).rgb*k; w+=k; }
@@ -49,7 +49,7 @@ export class Post {
       v=M*v; v=clamp((log2(max(v,1e-10))+12.47393)/16.5,0.,1.); vec3 x2=v*v,x4=x2*x2; v=15.5*x4*x2-40.14*x4*v+31.96*x4-6.868*x2*v+.4298*x2+.1191*v-.00232;
       // look: a firmer toe by day for clarity, a gentler one at night so the dark keeps its colour
       float l=dot(v,vec3(.2126,.7152,.0722)); v=pow(max(v,0.),vec3(mix(1.44,1.27,soft))); v=l+(v-l)*mix(1.34,1.42,night); return I*clamp(v,0.,1.); }
-    void main(){ vec2 p=vUv-.5; float z=lz(texture2D(d,vUv).r); vec3 c=texture2D(t,vUv).rgb;
+    void main(){ vec2 p=vUv-.5; float z=lz(texture2D(d,vUv).r); vec3 c=clamp(texture2D(t,vUv).rgb,vec3(0.),vec3(6e4));
       float ao=mix(1.,texture2D(a,vUv).r,aoK); c*=vec3(ao,ao*.985+.015,ao*.96+.04);
       float df=dof*.8*smoothstep(.22,.74,abs(z-foc)/foc*1.6+abs(p.y)*.3-.10);
       if(df>.01){ vec3 bl=mix(c,texture2D(m1,vUv).rgb,smoothstep(0.,.55,df)); c=mix(bl,texture2D(m2,vUv).rgb,smoothstep(.55,1.2,df)); }

@@ -2,19 +2,20 @@ import { placeIcon } from './icons.ts';
 /** Search that forgives: short forms, spaces and small typos. */
 const SHORT: Record<string, string> = { street: 'st', drive: 'dr', avenue: 'ave', road: 'rd', boulevard: 'blvd', west: 'w', east: 'e', north: 'n', south: 's', centre: 'center', crescent: 'cres', court: 'crt', place: 'pl', square: 'sq', circle: 'cir', terrace: 'terr', parkway: 'pky', gardens: 'gdns', trail: 'trl', heights: 'hts', grove: 'grv', highway: 'hwy' };
 const words = (s: string) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’.]/g, '').split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean).map((w) => SHORT[w] ?? w);
+const ROWS = [[], [], []] as number[][];
 /** Edits between two words, a swapped pair counting once. Stops counting past max. */
 function edits(a: string, b: string, max: number) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  let two: number[] = [], one = Array.from({ length: b.length + 1 }, (_, j) => j);
+  let [two, one, cur] = ROWS; for (let j = 0; j <= b.length; j++) one[j] = j;
   for (let i = 1; i <= a.length; i++) {
-    const cur = [i]; let low = i;
+    cur[0] = i; let low = i;
     for (let j = 1; j <= b.length; j++) {
       let v = Math.min(one[j] + 1, cur[j - 1] + 1, one[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
       if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, two[j - 2] + 1);
       cur[j] = v; if (v < low) low = v;
     }
     if (low > max) return max + 1;
-    two = one; one = cur;
+    const old = two; two = one; one = cur; cur = old;
   }
   return one[b.length];
 }
@@ -34,8 +35,9 @@ export function score(query: string, name: string): number {
   let best = own >= 2 ? own * 0.6 : 0; names.forEach((n, i) => { const w = match(n, name); if (w >= 2) best = Math.max(best, i ? w * 0.9 : w + 1); });
   return best;
 }
+let lastQ = '', lastW: string[] = [];
 function match(query: string, name: string): number {
-  const q = words(query); if (!q.length) return 0;
+  if (query !== lastQ) { lastQ = query; lastW = words(query); } const q = lastW; if (!q.length) return 0;
   let n = cache.get(name); if (!n) cache.set(name, (n = words(name)));
   const a = q.join(' '), b = n.join(' '), ac = q.join(''), bc = n.join('');
   if (!bc) return 0;

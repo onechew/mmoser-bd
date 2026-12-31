@@ -9,6 +9,7 @@ import './style.css';
 import * as THREE from 'three';
 import { Engine, SoftwareOnly } from './engine/engine.ts';
 import { isPhone } from './engine/device.ts';
+import { light, step } from './steps.ts';
 import { U } from './engine/env.ts';
 import { applySky, phenology } from './engine/sky.ts';
 import { Weather } from './engine/weather.ts';
@@ -57,7 +58,7 @@ let left = false;
 addEventListener('pagehide', () => { left = true; en.paused = true; try { en.r.forceContextLoss(); en.r.dispose(); } catch { /* ignore */ } });
 addEventListener('pageshow', (e) => { if (e.persisted && left) location.reload(); });
 setTimeout(() => { try { sessionStorage.removeItem('lb.lost'); } catch { /* ignore */ } }, 90000);
-en.setQuality(sess('lost') ? 'mini' : pref('quality', 'auto')); en.post.dof = pref('dof', true) ? 1 : 0; U.uPlain.value = pref('plain', false) ? 1 : 0;
+en.light = light; en.setQuality(sess('lost') || light ? 'mini' : pref('quality', 'auto')); en.post.dof = pref('dof', true) ? 1 : 0; U.uPlain.value = pref('plain', false) ? 1 : 0;
 // first view: the city's own choice, with a wider one for a phone if it gives one
 const OPENING = isPhone() ? CITY.view.openPhone ?? CITY.view.open : CITY.view.open, OPEN_FROM = { dist: OPENING.dist * 1.22, az: OPENING.az - 16, tilt: OPENING.tilt + 5 };
 // shareable camera in the URL hash
@@ -122,6 +123,7 @@ canvas.addEventListener('pointermove', (e) => { if (e.buttons || performance.now
 let clicks = 0;   // a building's walls are read when it is clicked; a later click makes an earlier one moot
 canvas.addEventListener('click', (e) => { if (en.rig.wasDrag) return; clicks++; const [x, y] = at(e), m = world.pick(x, y); if (m) { app.select({ t: m.ev ? 'event' : 'entity', id: m.id }); return; } const t = fleet.pick(x, y, en.rig.cam, canvas.clientWidth, canvas.clientHeight); if (t) { app.select({ t: 'entity', id: t.e.id }); return; } const ray = en.mpp < 5 ? en.rig.ray(e.clientX, e.clientY) : null, b = ray ? en.city.pick(ray) : null, f = ray ? future.pick(ray) : null; if (f && (!b || f.dist <= ray!.origin.distanceTo(b.point))) app.select({ t: 'building', name: f.m.n, x: (f.m.b[0] + f.m.b[2]) / 2, z: (f.m.b[1] + f.m.b[3]) / 2, top: f.m.b[5], base: f.m.b[4], kick: f.m.s ? 'Under construction' : 'Approved, not yet built', prov: future.credit ? `Form: ${future.credit}` : undefined, rec: { d: f.m.p } }); else if (b) { const now = ++clicks; void struck(en, ray!, b.point.x, b.point.z).catch(() => null).then((s) => { if (now !== clicks) return; app.select(s ? { t: 'building', name: s.name, box: s.box, shape: s, x: (s.box[0] + s.box[2]) / 2, z: (s.box[1] + s.box[3]) / 2, top: s.top, base: s.base } : null); }); } else app.select(null); });
 canvas.addEventListener('dblclick', (e) => { const p = en.city.ground(en.rig.ray(e.clientX, e.clientY)); const [x, y] = at(e), t = fleet.pick(x, y, en.rig.cam, canvas.clientWidth, canvas.clientHeight); if (t) { app.select({ t: 'entity', id: t.e.id }); app.follow(); } else if (p) en.rig.flyTo({ x: p.x, z: p.z, dist: Math.max(400, en.rig.goal.dist * 0.5) }); });
-canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (left) return; try { sessionStorage.setItem('lb.lost', String(+(sess('lost') ?? 0) + 1)); sessionStorage.removeItem('lb.force'); const p = en.rig.goal; history.replaceState(null, '', '#' + [p.x, p.z, p.dist, p.az, p.tilt].map((v) => v.toFixed(1)).join(',')); /* come back to the same spot */ } catch { /* ignore */ } setTimeout(() => location.reload(), 400); });
+const restart = () => { if (left) return; left = true; step('picture lost'); try { sessionStorage.setItem('lb.lost', String(+(sess('lost') ?? 0) + 1)); sessionStorage.removeItem('lb.force'); const p = en.rig.goal; history.replaceState(null, '', '#' + [p.x, p.z, p.dist, p.az, p.tilt].map((v) => v.toFixed(1)).join(',')); /* come back to the same spot */ } catch { /* ignore */ } setTimeout(() => location.reload(), 400); };
+canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); restart(); }); en.onBlack = restart;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 mountBD(en); en.start(); (window as any).lb = { e: en, U, live, fleet, world, fires, app, clock, labels, weather };

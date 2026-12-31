@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Models } from './shape.ts';
+import { weld } from './weld.ts';
 export const USE = { uByUse: { value: 0 }, uUse: { value: Array.from({ length: 70 }, () => new THREE.Vector2(1e9, 1e9)) }, uUseC: { value: Array.from({ length: 70 }, () => new THREE.Color(0, 0, 0)) },
   /** The building that was picked: its box (west, north, east, south), its height in metres (below zero for none, 1e5 for every part whatever its height), its outline inside that box and how strongly to tint it. */
   uSel: { value: new THREE.Vector4(0, 0, 0, 0) }, uSelH: { value: -1 }, uSelA: { value: 0 }, uSelM: { value: null as THREE.DataTexture | null },
@@ -36,14 +37,13 @@ export function paint(pos: ArrayLike<number>, attr: ArrayLike<number>, idx: Arra
   const par = new Int32Array(n); for (let i = 0; i < n; i++) par[i] = i;
   const find = (i: number) => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
   const join = (a: number, b: number) => { par[find(a)] = find(b); };
-  const seen = new Map<string, number>();
-  for (let i = 0; i < n; i++) { const key = `${pos[i * 4]},${pos[i * 4 + 1]},${pos[i * 4 + 2]},${attr[i * 4]},${attr[i * 4 + 1]},${attr[i * 4 + 2]}`, o = seen.get(key); if (o === undefined) seen.set(key, i); else join(i, o); }
+  { const w = weld(pos, attr, [0, 1, 2]); for (let i = 0; i < n; i++) if (w[i] !== i) join(i, w[i]); }
   for (let i = 0; i + 2 < idx.length; i += 3) { join(idx[i], idx[i + 1]); join(idx[i], idx[i + 2]); }
   const box = new Map<number, number[]>();
   for (let i = 0; i < n; i++) { const r = find(i), x = cx + pos[i * 4] * k, z = cz + pos[i * 4 + 2] * k, b = box.get(r); if (!b) box.set(r, [x, z, x, z]); else { if (x < b[0]) b[0] = x; if (z < b[1]) b[1] = z; if (x > b[2]) b[2] = x; if (z > b[3]) b[3] = z; } }
-  const own = new Map<number, number>(), pad = 3;
+  const own = new Map<number, number>(), pad = 3; const roots = [...box.keys()], boxes = [...box.values()];
   for (const [x0, z0, x1, z1, slot, rings] of near) {
-    const may = new Map<number, [number, number]>(); for (const [r, b] of box) if (b[0] >= x0 - pad && b[1] >= z0 - pad && b[2] <= x1 + pad && b[3] <= z1 + pad) { if (rings) may.set(r, [0, 0]); else own.set(r, slot + 1); }
+    const may = new Map<number, [number, number]>(); for (let q = 0; q < roots.length; q++) { const b = boxes[q]; if (b[0] >= x0 - pad && b[1] >= z0 - pad && b[2] <= x1 + pad && b[3] <= z1 + pad) { if (rings) may.set(roots[q], [0, 0]); else own.set(roots[q], slot + 1); } }
     if (!may.size) continue;
     // a box can hold neighbours too: only what stands on the outline itself belongs to the building
     for (let i = 0; i < n; i++) { const c = may.get(find(i)); if (!c) continue; c[0]++; const x = cx + pos[i * 4] * k, z = cz + pos[i * 4 + 2] * k; if (rings!.some((p) => near2(p, x, z))) c[1]++; }

@@ -15,6 +15,7 @@ import { svg } from './ui/dom.ts';
 import './bd.css';
 import { floorOf, type Floors } from './floors.ts';
 import { addTall, planTall, tallNear } from './tall.ts';
+import { step } from './steps.ts';
 import { addBalfour } from './balfour.ts';
 import { addCivic } from './civic.ts';
 import { addSights } from './sights.ts';
@@ -181,7 +182,7 @@ export function mountBD(en: any) {
   const unmark = () => { at = null; pin.hidden = true; clear(); };
   // a station, street, campus or park is a spot on the ground: the pin goes there and no building lights up
   const FLAT = /station|university|stop|street|park|neighbou?rhood|trail|bridge|beach|square/i;
-  const mark = (x: number, z: number, name: string, b?: B, kind = '') => { clear(); at = { x, z, top: null, b, flat: !b && FLAT.test(kind), n: name, t: performance.now() }; pinName.replaceChildren(...(iconFor(kind, name) ? [svg(iconFor(kind, name), 15, iconClass(kind, name))] : []), name); en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
+  const mark = (x: number, z: number, name: string, b?: B, kind = '') => { step('flying to a result'); clear(); at = { x, z, top: null, b, flat: !b && FLAT.test(kind), n: name, t: performance.now() }; pinName.replaceChildren(...(iconFor(kind, name) ? [svg(iconFor(kind, name), 15, iconClass(kind, name))] : []), name); en.rig.flyTo({ x, z, dist: 520, tilt: 48 }); };
   (window as any).bdMark = mark;
   en.onFrame.push(() => {
     if (!at) return;
@@ -190,8 +191,8 @@ export function mountBD(en: any) {
       // the building whose own walls hold the address
       const me = at, own0 = me.b && modelBox.some((q) => q[4] === me.b);
       if (!me.tried && !own0 && !me.b?.f && !(!me.b && en.city.named(me.n!, me.x, me.z))) {
-        me.busy = true; void standing(en, me.x, me.z, 35, me.b ? floorsOf(me.b) * 3.5 : 0).catch(() => null).then((s) => {
-          me.busy = false; me.tried = true; if (at !== me || !s) return;
+        me.busy = true; step('reading the building'); void standing(en, me.x, me.z, 35, me.b ? floorsOf(me.b) * 3.5 : 0).catch(() => null).then((s) => {
+          me.busy = false; me.tried = true; step('building read'); if (at !== me || !s) return;
           tint(s); me.x = (s.box[0] + s.box[2]) / 2; me.z = (s.box[1] + s.box[3]) / 2; me.top = s.top; const tall = s.top - s.base;
           en.rig.flyTo({ x: me.x, z: me.z, dist: Math.min(1600, Math.max(600, tall * 7)) * (innerWidth <= 760 ? 1.45 : 1), tilt: 48 });
         });

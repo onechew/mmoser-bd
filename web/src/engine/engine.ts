@@ -5,6 +5,7 @@ import { CameraRig } from './camera.ts';
 import { Post } from './post.ts';
 import { depthMaterial } from './buildings.ts';
 import { SETTINGS, TIERS, guessTier, isPhone, type Tier } from './device.ts';
+import { lastCut } from '../steps.ts';
 import { treeUniforms } from './trees.ts';
 import { MODES, MODE_FADE, type ModeId, type RenderMode } from './modes.ts';
 
@@ -37,18 +38,19 @@ export class Engine {
     addEventListener('resize', () => this.resize()); new ResizeObserver(() => this.resize()).observe(canvas.parentElement!);
   }
   private setShadow(n: number) { this.sRT?.dispose(); this.sRT = new THREE.WebGLRenderTarget(n, n, { depthBuffer: true }); const d = new THREE.DepthTexture(n, n, THREE.UnsignedIntType); d.compareFunction = THREE.LessEqualCompare; d.minFilter = d.magFilter = THREE.LinearFilter; this.sRT.depthTexture = d; U.uShadowMap.value = d; U.uShadowTexel.value = 1 / n; /* allocate now: at night the shadow pass may never run, and an unallocated depth texture makes every draw invalid */ this.r.setRenderTarget(this.sRT); this.r.clear(); this.r.setRenderTarget(null); }
-  setQuality(q: Tier | 'auto') { this.auto = q === 'auto'; const g = q === 'auto' ? guessTier(this.gpu) : q; this.ceiling = isPhone() ? 1 : 3; /* a phone draws fast enough for more, but its memory runs out and the picture goes black */ this.apply(g === 'software' ? 'mini' : g); }
-  private apply(t: Tier) { const c = SETTINGS[t]; this.tier = t; this.post.aoOn = c.ao; this.post.reflOn = c.refl; this.post.dofMax = c.dof; this.city.quality = c.city; this.city.budget = c.budget; treeUniforms.uA2C.value = c.samples ? 1 : 0; if (this.sRT?.width !== c.shadow) this.setShadow(c.shadow); this.scale = 1; this.slow = this.fast = 0; this.settle = performance.now() + 2500; this.sDirty = true; this.resize(); }
+  setQuality(q: Tier | 'auto') { this.auto = q === 'auto'; const g = q === 'auto' ? guessTier(this.gpu) : q; this.ceiling = isPhone() ? 1 : 3; /* a phone draws fast enough for more, but its memory runs out and the picture goes black */ this.apply(g === 'software' ? 'mini' : TIERS[Math.min(this.ceiling, TIERS.indexOf(g))]); }
+  private apply(t: Tier) { const c = SETTINGS[t], phone = isPhone(); this.tier = t; this.post.aoOn = c.ao; this.post.reflOn = c.refl; this.post.dofMax = c.dof; this.city.quality = c.city; this.city.budget = phone ? (this.light ? 30e6 : 60e6) : c.budget; treeUniforms.uA2C.value = c.samples ? 1 : 0; const sh = phone ? 1024 : c.shadow; if (this.sRT?.width !== sh) this.setShadow(sh); this.scale = 1; this.slow = this.fast = 0; this.settle = performance.now() + 2500; this.sDirty = true; this.resize(); }
   /** overrides the tier's pixel budget, for stills */ pxBudget: number | null = null;
   /** The canvas always matches the display. The scene renders inside a pixel budget and is sharpened up to it. */
+  /** after a phone ran out of room */ light = false; private sized = '';
   resize() {
-    const p = this.canvas.parentElement!, w = Math.max(1, p.clientWidth), h = Math.max(1, p.clientHeight), c = SETTINGS[this.tier], dpr = Math.min(devicePixelRatio, c.dpr);
+    const p = this.canvas.parentElement!, w = Math.max(1, p.clientWidth), h = Math.max(1, p.clientHeight), c = SETTINGS[this.tier], dpr = Math.min(devicePixelRatio, this.light ? 1 : c.dpr);
     const ow = Math.round(w * dpr), oh = Math.round(h * dpr), s = Math.min(1, Math.sqrt((this.pxBudget ?? c.maxPx) / (ow * oh))) * this.scale, iw = Math.max(2, Math.round(ow * s)), ih = Math.max(2, Math.round(oh * s));
-    this.post.samples = c.samples > 2 && iw * ih > 3.3e6 ? 2 : c.samples; /* dense displays need less multisampling */ this.r.setPixelRatio(dpr); this.r.setSize(w, h, false); this.post.sharp = s < 0.99 ? 0.75 : 0.4; this.post.size(iw, ih, ow, oh); this.rig.resize(w, h);
+    this.post.samples = c.samples > 2 && iw * ih > 3.3e6 ? 2 : c.samples; /* dense displays need less multisampling */ const key = [w, h, dpr, iw, ih, this.post.samples].join(); if (key === this.sized) return; this.sized = key; /* the same size again would only throw every target away and make it anew */ this.r.setPixelRatio(dpr); this.r.setSize(w, h, false); this.post.sharp = s < 0.99 ? 0.75 : 0.4; this.post.size(iw, ih, ow, oh); this.rig.resize(w, h);
     U.uPx.value = (2 * Math.tan((this.rig.cam.fov * Math.PI) / 360)) / ih; U.uRes.value.set(iw, ih); U.uReflTex.value = this.post.refl.texture;
   }
   /** One line for the settings panel and bug reports. */
-  diag() { return `${this.gpu.replace(/^ANGLE \((.*)\)$/, '$1').replace(/ \(0x[0-9A-Fa-f]+\)/g, '').replace(/Direct3D11 vs_\S+ ps_\S+,?\s*/, 'D3D11 ').slice(0, 90)} · ${this.tier}${this.auto ? ' (auto)' : ''} · ${this.post.w}×${this.post.h} → ${this.post.ow}×${this.post.oh} · ${Math.round(this.fps)} fps`; }
+  diag() { return `${this.gpu.replace(/^ANGLE \((.*)\)$/, '$1').replace(/ \(0x[0-9A-Fa-f]+\)/g, '').replace(/Direct3D11 vs_\S+ ps_\S+,?\s*/, 'D3D11 ').slice(0, 90)} · ${this.tier}${this.auto ? ' (auto)' : ''} · ${this.post.w}×${this.post.h} → ${this.post.ow}×${this.post.oh} · ${Math.round(this.fps)} fps${lastCut() ? ' · stopped at: ' + lastCut() : ''}`; }
   /** metres per CSS pixel at the focus */
   get mpp() { return (this.rig.pose.dist * 2 * Math.tan((this.rig.cam.fov * Math.PI) / 360)) / this.canvas.clientHeight; }
   sDirty = true; private sKey = ''; private sAge = 0; private rTick = 0;
@@ -79,6 +81,15 @@ export class Engine {
   }
   /** Advance and draw one frame. `manual` is used by the media recorder for deterministic capture. */
   frame(dt: number, now: number) { this.time += dt; U.uTime.value = this.time % 3600; this.r.info.reset(); this.rig.update(dt); const cam = this.rig.cam; this.frustum.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); U.uFocusDist.value = this.rig.pose.dist; this.city.update(cam, this.frustum, this.rig.focus); for (const f of this.onFrame) f(dt, now); this.shadow(); this.reflect(); this.post.render(this.scene, cam, { night: this.night, soft: this.soft, dist: this.rig.pose.dist, time: now / 1000, expo: this.exposure, flash: this.flash }); }
+  /** On a phone the picture can go black without any error. Look at two rows of it once a second: black twice running drops to the lightest
+   *  settings, and if it stays black the page starts the map again at the same spot. */
+  onBlack: (() => void) | null = null; private look = 0; private black = 0;
+  private watch(now: number) {
+    if (!isPhone() || now < this.look) return; this.look = now + 1000; const gl = this.r.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(w * 4); let lit = false;
+    if (!gl.isContextLost()) for (const k of [0.35, 0.7]) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, Math.floor(h * k), w, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); for (let i = 0; i < px.length && !lit; i++) if (i % 4 < 3 && px[i] > 3) lit = true; }
+    if (lit) { this.black = 0; return; }
+    if (++this.black === 2) { this.auto = false; this.ceiling = 0; this.post.bloomOn = false; this.post.dof = 0; this.apply('mini'); } else if (this.black >= 5) { this.black = 0; this.onBlack?.(); }
+  }
   manual = false;
   start() {
     let last = performance.now(), acc = 0, n = 0, awake = last + 8e3, touched = last, px = 0, pz = 0, pd = 0, pa = 0, pt = 0, shown = true;
@@ -92,6 +103,7 @@ export class Engine {
       last = now; const dt = Math.min(0.1, raw / 1000);
       if (full) { acc += raw; n++; if (acc > 500) { this.fps = (n * 1000) / acc; this.frameMs = acc / n; acc = 0; n = 0; this.adapt(now); } } else acc = n = 0; // only a full-rate stretch says how fast this device is
       this.frame(dt, now);
+      this.watch(now);
       const p = this.rig.pose; if (Math.abs(p.x - px) + Math.abs(p.z - pz) > p.dist * 1e-4 || Math.abs(p.dist - pd) > p.dist * 1e-4 || Math.abs(p.az - pa) + Math.abs(p.tilt - pt) > 0.01) { awake = Math.max(awake, now + 1000); px = p.x; pz = p.z; pd = p.dist; pa = p.az; pt = p.tilt; }
     }; loop();
   }
