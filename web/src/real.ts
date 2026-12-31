@@ -7,10 +7,12 @@ import type { Look } from './engine/looks.ts';
 import { toX, toZ } from '../../shared/geo.ts';
 
 interface Part { h: number; min: number; look: number; ring: number[] }
-export interface Site { parts: Part[]; h: number; box: [number, number, number, number]; bu: number }
+export interface Site { parts: Part[]; h: number; box: [number, number, number, number]; bu: number; /** the address of an office tower taken out of a larger complex */ a?: string; /** a complex whose office towers were taken out */ rest?: boolean }
 export const SITES: Site[] = [];
 interface Wall { look: number; ring: number[]; box: [number, number, number, number] }
 const gone: { ring: number[]; box: [number, number, number, number]; h: number }[] = [];   // plain blocks that real shapes replace
+/** Office towers that share one model with a mall, a hotel, homes or a library: the complex in the file, the tower's address and its parts. Each stands as a building of its own, so the rest is not taken for offices. */
+const OFFICES: [number, string, number[]][] = [[1274, '33 Dundas St W', [2]], [1274, '250 Yonge St', [5, 6, 7, 8, 9, 12]], [1274, '20 Queen St W', [20]], [1188, '2 Bloor St E', [1]], [1055, '55 Bloor St W', [1]], [1053, '1 York St', [2, 3]], [1304, '2300 Yonge St', [0]], [1304, '20 Eglinton Ave W', [1]], [1318, '5160 Yonge St', [0]]];
 const cells = new Map<string, Wall[]>(), CELL = 60, FIRST = 156;   // the city's own looks end at 155
 const box = (r: number[]): [number, number, number, number] => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < r.length; i += 2) { a = Math.min(a, r[i]); c = Math.max(c, r[i]); b = Math.min(b, r[i + 1]); d = Math.max(d, r[i + 1]); } return [a, b, c, d]; };
 const within = (p: number[], x: number, z: number) => { let c = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if (p[i + 1] > z !== p[j + 1] > z && x < ((p[j] - p[i]) * (z - p[i + 1])) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; };
@@ -29,6 +31,9 @@ export async function loadReal(): Promise<Look[]> {
     }
     for (let n = num(); n > 0; n--) { const parts: Part[] = []; for (let m = num(); m > 0; m--) { const h = num() / 10, min = num() / 10, look = num(); parts.push({ h, min, look: look >= 1000 ? look - 1000 : FIRST + look, ring: open() }); } SITES.push({ parts, h: Math.max(...parts.map((q) => q.h)), box: box(parts.flatMap((q) => q.ring)), bu: 0 }); }
     for (let n = num(); n > 0; n--) { const s = num(), ring = open(); gone.push({ ring, box: box(ring), h: SITES[s].h }); }
+    const as = (q: Part[]) => ({ parts: q, h: Math.max(...q.map((o) => o.h)), box: box(q.flatMap((o) => o.ring)), bu: 0 });
+    for (const [k, a, own] of OFFICES) if (SITES[k] && own.every((i) => SITES[k].parts[i])) SITES.push({ ...as(own.map((i) => SITES[k].parts[i])), a });
+    for (const k of new Set(OFFICES.map((o) => o[0]))) if (SITES[k]) SITES[k] = { ...as(SITES[k].parts.filter((_, i) => !OFFICES.some((o) => o[0] === k && o[2].includes(i)))), rest: true };
     return d.looks.map((l: any, i: number) => ({ id: FIRST + i, ...l }));
   } catch { return []; }
 }

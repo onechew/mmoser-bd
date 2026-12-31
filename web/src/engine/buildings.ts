@@ -103,7 +103,7 @@ void main(){
   if(uByUse<.5&&vBu>.5&&vBu<uKeep+.5){ vec3 own=uUseC[int(vBu+.5)-1]; if(own.r>=0.) c=mix(c,own*(up>.32?1.15:.82),.86); }
   if(uByUse>.5){ int k=int(vBu+.5)-1; vec3 own=k>=0?uUseC[k]:vec3(-1.); vec3 g=mix(c,vec3(dot(c,vec3(.3,.59,.11))),.92)*.72; if(own.r>=0.){ float a=uUseA[k]; bool hv=uHovH>0.&&vW.x>uHov.x&&vW.x<uHov.z&&vW.z>uHov.y&&vW.z<uHov.w&&abs(H-uHovH)<max(6.,uHovH*.12); if(a<.99) c=mix(c,own*(up>.32?1.15:.8),hv?.82:a); else c=own*(up>.32?1.2:.85)*(hv?1.12:1.)+emit*.3; } else c=g; }
   ${'' /* the picked building takes a blue wash on its own walls and roof, so the mark has the shape of the building */}
-  if(uSelH>0.&&vW.x>uSel.x&&vW.x<uSel.z&&vW.z>uSel.y&&vW.z<uSel.w&&(uSelH>9e4||abs(H-uSelH)<max(6.,uSelH*.12))&&texture2D(uSelM,(vW.xz-N.xz*.6-uSel.xy)/(uSel.zw-uSel.xy)).r>.5) c=mix(c,vec3(.24,.48,1.)*(up>.32?1.15:.8),uSelA);
+  if(uSelH>0.&&vW.x>uSel.x&&vW.x<uSel.z&&vW.z>uSel.y&&vW.z<uSel.w&&(uSelH>9e4||abs(H-uSelH)<max(6.,uSelH*.12))&&texture2D(uSelM,(vW.xz-N.xz*.6-uSel.xy)/(uSel.zw-uSel.xy)).r>.5) c=mix(c,(uByUse>.5&&(int(vBu+.5)<1||uUseC[int(vBu+.5)-1].r<0.)?vec3(.95,.93,.88):vec3(.24,.48,1.))*(up>.32?1.15:.8),uSelA);
   gl_FragColor=vec4(fog(c,vW,cameraPosition),1.);
 }`;
 export function buildingMaterial(far: boolean) {

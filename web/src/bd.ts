@@ -102,7 +102,7 @@ export function mountBD(en: any) {
   const painted: [number, string][] = [], shown: Record<string, boolean> = { [MM]: true, [GN]: true, [HOK]: true, [COM]: true };
   const slotOf: Record<string, number> = {}, modelSlot: Record<string, number> = {};
   /** The listed building behind each entry of POINTS, and the outline of each added model. */
-  const pointB: B[] = [], modelBox: [number, number, number, number, B, number][] = [];
+  const pointB: B[] = [], modelBox: [number, number, number, number, B, number][] = [], rings = new Map<B, number[][]>();
   for (const c of [HOK, MM, GN, COM]) { slotOf[c] = slot; painted.push([slot, c]); if (c === COM) USE.uUseA.value[slot] = 0.5; USE.uUseC.value[slot++].set(c); }
   hokSlot = slotOf[HOK];
   { const [x0, z0, x1, z1] = HOK_BOX; TARGETS.push([x0, z0, x1, z1, hokSlot]); }
@@ -110,7 +110,7 @@ export function mountBD(en: any) {
     const c = b.m ? MM : b.g ? GN : COM;
     // a tower drawn from its own outline: it carries the colour and is the one picked for this address
     const mo = ((secret?.more ?? []) as [string, number, ...number[]][]).find(([id]) => id === b.id);
-    if (mo) { const p = mo.slice(2) as number[], xs = p.filter((_, i) => !(i % 2)), zs = p.filter((_, i) => i % 2); modelBox.push([Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), b, mo[1]]); modelSlot[b.id] = slotOf[c]; }
+    if (mo) { const p = mo.slice(2) as number[], xs = p.filter((_, i) => !(i % 2)), zs = p.filter((_, i) => i % 2); modelBox.push([Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), b, mo[1]]); rings.set(b, [p]); modelSlot[b.id] = slotOf[c]; }
     // a footprint on file colours exactly that box; otherwise the model at the address takes the colour
     if (b.f) { for (const [x0, z0, x1, z1] of b.f) TARGETS.push([x0, z0, x1, z1, slotOf[c]]); continue; }
     if ((b as any).nc) continue;
@@ -119,15 +119,16 @@ export function mountBD(en: any) {
   }
   // a listed building whose tower comes from open map data takes its shape, colour and clicks from there
   for (const q of SITES) {
-    const [x0, z0, x1, z1] = q.box, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, old = modelBox.findIndex((m) => (m[0] + m[2]) / 2 > x0 - 5 && (m[0] + m[2]) / 2 < x1 + 5 && (m[1] + m[3]) / 2 > z0 - 5 && (m[1] + m[3]) / 2 < z1 + 5);
-    const b = old >= 0 ? modelBox[old][4] : (list as unknown as B[]).find((v) => (v.f ? v.f.some(([a, c, d, e]) => cx > a && cx < d && cz > c && cz < e) : toX(v.lng) > x0 && toX(v.lng) < x1 && toZ(v.lat) > z0 && toZ(v.lat) < z1));
-    if (!b) continue;
-    const row: (typeof modelBox)[number] = [x0, z0, x1, z1, b, q.h]; if (old >= 0) modelBox[old] = row; else modelBox.push(row);
+    const [x0, z0, x1, z1] = q.box, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, old = q.rest ? -1 : q.a ? modelBox.findIndex((m) => m[4].a === q.a) : modelBox.findIndex((m) => (m[0] + m[2]) / 2 > x0 - 5 && (m[0] + m[2]) / 2 < x1 + 5 && (m[1] + m[3]) / 2 > z0 - 5 && (m[1] + m[3]) / 2 < z1 + 5);
+    if (q.rest) continue;
+    const b = old >= 0 ? modelBox[old][4] : q.a ? (list as unknown as B[]).find((v) => v.a === q.a) : (list as unknown as B[]).find((v) => (v.f ? v.f.some(([a, c, d, e]) => cx > a && cx < d && cz > c && cz < e) : toX(v.lng) > x0 && toX(v.lng) < x1 && toZ(v.lat) > z0 && toZ(v.lat) < z1));
+    if (!b || (b as any).nc) continue;
+    const row: (typeof modelBox)[number] = [x0, z0, x1, z1, b, q.h]; rings.set(b, q.parts.map((p) => p.ring)); if (old >= 0) modelBox[old] = row; else modelBox.push(row);
     modelSlot[b.id] ??= slotOf[b.m ? MM : b.g ? GN : COM]; q.bu = modelSlot[b.id] + 1;
   }
   planTall(hokSlot, ((secret?.more ?? []) as [string, number, ...number[]][]).filter(([id]) => modelSlot[id] !== undefined).map(([id, h, ...p]) => ({ h, p, bu: modelSlot[id] + 1 })));
   // where the city already draws a tower itself, that model takes the colour
-  for (const [x0, z0, x1, z1, b] of modelBox) TARGETS.push([x0, z0, x1, z1, modelSlot[b.id]]);
+  for (const [x0, z0, x1, z1, b] of modelBox) TARGETS.push([x0, z0, x1, z1, modelSlot[b.id], [...(rings.get(b) ?? [])]]);
   const apply = () => { for (const [i, c] of painted) if (shown[c]) USE.uUseC.value[i].set(c); else USE.uUseC.value[i].setRGB(-1, -1, -1); };
   // tick which firms to show, or all of them
   const key = el('div', 'bd-key'); key.hidden = true; document.body.append(key);

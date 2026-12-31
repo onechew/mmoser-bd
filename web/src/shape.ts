@@ -71,7 +71,7 @@ function whole(en: any, t: { m: Models; d: any } | null, r: number, site: Site |
   }
   const under = (x: number, z: number) => tris.some((q) => inTri(q, x, z));
   // towers drawn again from open map data that rise from this building
-  const sites = SITES.filter((s) => s === site || (s.box[0] < b[2] && s.box[2] > b[0] && s.box[1] < b[3] && s.box[3] > b[1] && under((s.box[0] + s.box[2]) / 2, (s.box[1] + s.box[3]) / 2)));
+  const sites = SITES.filter((s) => s === site || (!s.a && s.box[0] < b[2] && s.box[2] > b[0] && s.box[1] < b[3] && s.box[3] > b[1] && under((s.box[0] + s.box[2]) / 2, (s.box[1] + s.box[3]) / 2)));
   for (const s of sites) { b[0] = Math.min(b[0], s.box[0]); b[1] = Math.min(b[1], s.box[1]); b[2] = Math.max(b[2], s.box[2]); b[3] = Math.max(b[3], s.box[3]); const g = en.city.height((s.box[0] + s.box[2]) / 2, (s.box[1] + s.box[3]) / 2); base = Math.min(base, g); top = Math.max(top, g + s.h); }
   return { box: b, base: Math.max(base, en.city.height((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) - 3), top, name, tris, sites, has: (x, z) => holds(b, x, z) && (sites.some((s) => s.parts.some((q) => within(q.ring, x, z))) || under(x, z)) };
 }
@@ -80,6 +80,7 @@ export async function standing(en: any, x: number, z: number, reach = 35, tall =
   const l = await around(en, x, z), site = SITES.filter((s) => holds(s.box, x, z) && s.parts.some((q) => within(q.ring, x, z))).sort((a, b) => b.h - a.h)[0] ?? null;
   let best: { t: (typeof l)[number]; r: number; d: number } | null = null; for (const t of l) { const h = t.m.at(x, z, site ? 1 : reach); if (h && (!best || h.d < best.d)) best = { t, ...h }; }
   const away = (b: ArrayLike<number>) => Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - z, 0, z - b[3]));
+  if (site?.a) return whole(en, null, 0, site);
   const s = best || site ? whole(en, best && (!site || best.d === 0) ? best.t : null, best?.r ?? 0, site) : null, size = (q: Shape) => (q.box[2] - q.box[0]) * (q.box[3] - q.box[1]);
   // a kiosk at the door, or something lower than its tenants' floors, is not it: take the one beside it that fits
   if (s && size(s) > 250 && s.top - s.base > tall * 0.75) return s;
@@ -99,6 +100,7 @@ export async function struck(en: any, ray: THREE.Ray, x: number, z: number): Pro
     const g = en.city.height((s.box[0] + s.box[2]) / 2, (s.box[1] + s.box[3]) / 2); box.min.set(s.box[0], g, s.box[1]); box.max.set(s.box[2], g + s.h, s.box[3]); if (!ray.intersectBox(box, hit)) continue;
     for (let e = hit.distanceTo(o), end = e + 400; e < end && e < far; e += 0.7) { const px = o.x + d.x * e, pz = o.z + d.z * e, py = o.y + d.y * e - g; if (py < -1) break; if (s.parts.some((q) => py <= q.h && py >= q.min && within(q.ring, px, pz))) { far = e; site = s; break; } }
   }
+  if (site?.a) return whole(en, null, 0, site);
   if (site) { const sx = (site.box[0] + site.box[2]) / 2, sz = (site.box[1] + site.box[3]) / 2; for (const t of l) { const h = t.m.at(sx, sz, 1); if (h) return whole(en, t, h.r, site); } return whole(en, null, 0, site); }
   return best && whole(en, best.t, best.r, null);
 }
