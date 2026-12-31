@@ -235,14 +235,21 @@ export function mountBD(en: any) {
   });
   /** The highest floor known in a building: its storeys, or its top tenant. */
   const floorsOf = (b: B) => Math.max(STOREYS[b.a] ?? 0, /\btower\b/i.test(b.n) ? 15 : 0, ...b.t.map(([c, f]) => { const h = floorOf(FLOORS, b.a, c, f)?.high ?? 0; return h < 100 ? h : 0; }));
-  const go = (b: B) => { drawer.hidden = true; open = null; show(b); mark(toX(b.lng), toZ(b.lat), b.m && !home(b) ? `${b.m[1]} · ${b.n}` : b.n, b, 'Office'); };
-  const found = (q: string) => {
-    if (q.trim().length < 2) return [];
-    return (list as unknown as B[]).flatMap((b) => {
-      const own = Math.max(score(q, b.n), score(q, b.a), home(b) ? score(q, 'M Moser office') : 0), firm = Math.max(score(q, b.m?.[1] ?? ''), score(q, b.g ?? '')), other = Math.max(0, ...b.t.map((x) => score(q, x[0])));
-      const best = Math.max(own, firm, other);
-      return best ? [{ b, w: best + (own === best ? 2.5 : firm === best ? 2 : 1.5) + (home(b) && score(q, 'M Moser') >= 2 ? 3 : 0) }] : [];
+  const go = (b: B, who = '') => { drawer.hidden = true; open = null; show(b); mark(toX(b.lng), toZ(b.lat), who && who !== b.n ? `${who} · ${b.n}` : b.m && !home(b) ? `${b.m[1]} · ${b.n}` : b.n, b, 'Office'); };
+  /** "Gensler office" means Gensler: words that only say it is an office are left out when a company is looked for. */
+  const plain = (q: string) => q.replace(/\b(offices?|hq|head ?quarters?|head ?office|studio|toronto)\b/gi, ' ').replace(/\s+/g, ' ').trim() || q;
+  /** Buildings that answer a search. `who` is the company that was meant, with what is said about it; `real` tells a true appearance of the letters from a lucky guess. */
+  const found = (typed: string) => {
+    if (typed.trim().length < 2) return [];
+    const short = plain(typed), hits = (list as unknown as B[]).flatMap((b) => {
+      const own = Math.max(score(typed, b.n), score(typed, b.a), home(b) ? score(typed, 'M Moser office') : 0); let who = '', firm = '', note = '', best = 0;
+      for (const [c, f] of b.t) { const [n, ...more] = c.split(' ('), said = more.join(' (').replace(/\)$/, ''), a = Math.max(score(short, n), score(typed, n)), d = said && score(short, said) >= 2 ? 1.9 : 0; if (Math.max(a, d) > best) { best = Math.max(a, d); who = n; firm = c; note = [a >= d ? (floorOf(FLOORS, b.a, c, f)?.label ?? '') : said, b.a.startsWith(b.n) ? '' : b.n, b.a].filter(Boolean).map((x, i) => (i === 0 && a >= d && /^\d/.test(x) && !/floors/.test(x) && x !== b.n && x !== b.a ? (/\D/.test(x) ? 'Floors ' : 'Floor ') + x : x)).join(' · '); } }
+      const tag = Math.max(score(short, b.m?.[1] ?? ''), score(short, b.g ?? '')); if (tag > best && tag >= own) { best = tag; who = firm = b.m?.[1] ?? b.g!; note = b.a; }
+      const top = Math.max(own, best); if (!top) return [];
+      const named = best > own;
+      return [{ b, real: top >= 1.9, who: named ? who : '', note: named ? note : '', mine: named && (b.m && firm.startsWith(b.m[1]) ? 'mm' : b.g && firm.startsWith(b.g) ? 'gn' : ''), w: top + (named ? 2 : 2.5) + (home(b) && score(typed, 'M Moser') >= 2 ? 3 : 0) }];
     }).sort((x, y) => y.w - x.w);
+    return hits.some((x) => x.real) ? hits.filter((x) => x.real) : hits;
   };
   // HOK's studio gets a label as well as its colour
   const hok = { x: (HOK_BOX[0] + HOK_BOX[2]) / 2, z: (HOK_BOX[1] + HOK_BOX[3]) / 2 };
@@ -254,21 +261,21 @@ export function mountBD(en: any) {
     flag.style.transform = `translate(${r.left + ((v.x + 1) / 2) * r.width}px, ${r.top + ((1 - v.y) / 2) * r.height}px)`;
   });
   const hokHit = (q: string) => (score(q, 'HOK') >= 2 || score(q, HOK_AT) >= 2 ? [{ n: 'HOK Toronto studio', s: HOK_AT, w: 8, f: (): undefined => { mark(hok.x, hok.z, 'HOK'); } }] : []);
-  (window as any).bdSearch = (q: string) => (hokHit(q) as { n: string; s: string; w: number; f: () => void }[]).concat(found(q).map(({ b, w }) => ({ n: b.n, s: b.m ? b.m[1] : b.g ?? b.a, w, f: () => go(b), k: 'Office' })));
+  (window as any).bdSearch = (q: string) => (hokHit(q) as { n: string; s: string; w: number; f: () => void }[]).concat(found(q).map(({ b, w, who, note }) => ({ n: who || b.n, s: who ? note : b.m ? b.m[1] : b.g ?? b.a, w, f: () => go(b, who), k: 'Office' })));
   const drawer = el('aside', 'bd-list'), q = document.createElement('input'), rows = el('div', 'bd-rows'); drawer.hidden = true; q.placeholder = 'Search building, company or address'; drawer.append(q, rows); document.body.append(drawer);
 const PIN = 'M12 21c-4-5-6-8-6-11a6 6 0 1 1 12 0c0 3-2 6-6 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4';
   const row = (name: string, note: string, cls: string, f: () => void, kind = '') => { const r = el('button', cls), t = el('span', ''), i = iconFor(kind, name); t.append(el('b', '', name)); if (note && note !== name) t.append(el('em', '', note)); r.append(svg(i || PIN, 16, i ? iconClass(kind, name) : ''), t); r.title = name; r.onclick = f; return r; };
   const about = (b: B) => [home(b) ? '' : b.m?.[1] ?? b.g ?? '', b.a.startsWith(b.n) ? '' : b.a, !b.m && !b.g ? `${b.t.length} ${b.t.length === 1 ? 'company' : 'companies'}` : ''].filter(Boolean).join(' · ');
   const fill = () => {
     const t = q.value.trim();
-    const hit = t ? found(t).map((x) => x.b) : (list as unknown as B[]).slice().sort((a, b) => Number(!!b.m) - Number(!!a.m) || b.t.length - a.t.length || a.n.localeCompare(b.n)); // M Moser first, then the buildings with the most companies, then A to Z
-    rows.replaceChildren(...hit.map((b) => row(b.n, about(b), b.m ? 'mm' : b.g ? 'gn' : '', () => go(b), 'Office')));
+    const got = t ? found(t) : [], sure = got.some((x) => x.real), least = sure ? 1.9 : 0, hit = t ? got.map((x) => x.b) : (list as unknown as B[]).slice().sort((a, b) => Number(!!b.m) - Number(!!a.m) || b.t.length - a.t.length || a.n.localeCompare(b.n)); // M Moser first, then the buildings with the most companies, then A to Z
+    rows.replaceChildren(...(t ? got.map(({ b, who, note, mine }) => (who ? row(who, note, mine || '', () => go(b, who), 'Office') : row(b.n, about(b), b.m ? 'mm' : b.g ? 'gn' : '', () => go(b), 'Office'))) : hit.map((b) => row(b.n, about(b), b.m ? 'mm' : b.g ? 'gn' : '', () => go(b), 'Office'))));
     // stations, landmarks and streets from the map itself, the same ones the toolbar search knows
     if (t.length >= 2) {
       const app = (window as any).lb?.app, near: { n: string; s: string; w: number; x: number; z: number }[] = [], st = /^\d+[a-z]?\s+(.+)$/i.exec(t)?.[1] ?? t;
-      for (const p of (app?.poi ?? []) as { n: string; k: string; x: number; z: number; w: number }[]) { const w = Math.max(score(t, p.n), /station/i.test(p.k) ? score(t, p.n + ' station subway ttc') * 1.2 : 0); if (w > 0) near.push({ n: p.n, s: p.k, w: w * (1 + p.w * 0.4), x: p.x, z: p.z }); }
-      for (const r of (app?.streets ?? []) as [string, number, number][]) { const w = score(st, r[0]); if (w > 1) near.push({ n: r[0], s: 'Street', w: w * 0.8, x: r[1], z: r[2] }); }
-      const live = new Set<string>(); rows.append(...((app?.liveHits?.(t.toLowerCase()) ?? []) as { n: string; s: string; w: number; f: () => void }[]).sort((a, b) => b.w - a.w).filter((v) => !live.has(v.n) && live.add(v.n)).slice(0, 6).map((v) => row(v.n, v.s, '', () => { drawer.hidden = true; v.f(); }, v.s)));
+      for (const p of (app?.poi ?? []) as { n: string; k: string; x: number; z: number; w: number }[]) { const w = Math.max(score(t, p.n), /station/i.test(p.k) ? score(t, p.n + ' station subway ttc') * 1.2 : 0); if (w > least) near.push({ n: p.n, s: p.k, w: w * (1 + p.w * 0.4), x: p.x, z: p.z }); }
+      for (const r of (app?.streets ?? []) as [string, number, number][]) { const w = score(st, r[0]); if (w > Math.max(1, least)) near.push({ n: r[0], s: 'Street', w: w * 0.8, x: r[1], z: r[2] }); }
+      const live = new Set<string>(); rows.append(...((app?.liveHits?.(t.toLowerCase()) ?? []) as { n: string; s: string; w: number; f: () => void }[]).filter((v) => !sure || score(t, v.n) >= 2).sort((a, b) => b.w - a.w).filter((v) => !live.has(v.n) && live.add(v.n)).slice(0, 6).map((v) => row(v.n, v.s, '', () => { drawer.hidden = true; v.f(); }, v.s)));
       const once = new Set<string>(); rows.append(...near.sort((a, b) => b.w - a.w).filter((p) => !once.has(p.n + p.s) && once.add(p.n + p.s)).slice(0, 8).map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(p.x, p.z, p.n, undefined, p.s); }, p.s)));
     }
     if (t.length < 3) { if (t && !rows.childElementCount) rows.append(el('p', '', 'No match')); return; }
@@ -277,7 +284,8 @@ const PIN = 'M12 21c-4-5-6-8-6-11a6 6 0 1 1 12 0c0 3-2 6-6 11zM12 12a2 2 0 1 0 0
       if (q.value.trim() !== t) return;
       // an exact address goes to the top; anything looser follows the rest
       const listed = new Set(hit.flatMap((b) => [b.n.toLowerCase(), String(b.a ?? '').toLowerCase()])); // a listed building already answers its own address
-      rows[l[0]?.s.startsWith('Address') ? 'prepend' : 'append'](...l.filter((p) => !listed.has(p.n.toLowerCase())).map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(toX(p.lon), toZ(p.lat), p.n, undefined, p.k); }, p.k)));
+      const more = l.filter((p) => !listed.has(p.n.toLowerCase())).map((p) => row(p.n, p.s, '', () => { drawer.hidden = true; mark(toX(p.lon), toZ(p.lat), p.n, undefined, p.k); }, p.k));
+      const place = l[0]?.s.startsWith('Address') ? rows.children[sure ? got.length : 0] : null; if (place) place.before(...more); else rows.append(...more);
       if (!rows.childElementCount) rows.append(el('p', '', 'No match'));
     }, 400);
   };
@@ -328,7 +336,7 @@ const PIN = 'M12 21c-4-5-6-8-6-11a6 6 0 1 1 12 0c0 3-2 6-6 11zM12 12a2 2 0 1 0 0
     if (!b) {
       if (s.t === 'building' && s.shape && lit !== s) {
         lit = s; tint(s.shape); USE.uSelA.value = 0.6;
-        void addressAt(s.box, app.streets, (lon, lat) => [toX(lon), toZ(lat)], s.shape.has).catch(() => ({})).then((r) => { s.at = r; if (app.sel === s) app.refreshPanel(true); });
+        void addressAt(s.box, s.shape.has).catch(() => ({})).then((r) => { s.at = r; if (app.sel === s) app.refreshPanel(true); });
       }
       return;
     }

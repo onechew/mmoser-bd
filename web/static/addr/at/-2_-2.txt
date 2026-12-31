@@ -1,0 +1,4 @@
+British Columbia Rd|192,1898,30
+Saskatchewan Rd|536,1948,15
+Dufferin St|393,1960,10
+Prince Edward Island Cres|609,1758,50

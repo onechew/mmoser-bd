@@ -14,7 +14,10 @@ let bad = 0;
 for (const line of sh('git status --porcelain -uall').split('\n').filter(Boolean)) {
   const f = line.slice(3).replace(/^"|"$/g, ''); if (!fs.existsSync(f) || !/\.(m?[jt]sx?|json|html|css|md|txt|ya?ml)$/.test(f) || f === 'tools/news-seed.json') continue;
   let old = ''; try { old = sh(`git show "HEAD:${f}" 2>/dev/null`); } catch { /* a new file */ }
-  const now = fs.readFileSync(f, 'utf8'), c = shown.filter((n) => has(now, n) && !has(old, n)).length, both = [...places].some((a) => now.includes(a)) && [...names].some((n) => has(now, n) && !has(old, n));
+  const now = fs.readFileSync(f, 'utf8');
+  // the public address points: skipped only while every line is a street and its numbers, with room for nothing else
+  if (f.startsWith('web/static/addr/at/') && now.split('\n').every((l) => /^[^|,\d][^|]{1,60}(\|\d+,\d+,\d+[A-Z]?(,1)?)+$/.test(l) || /^\d+(st|nd|rd|th)?[^|]{0,60}(\|\d+,\d+,\d+[A-Z]?(,1)?)+$/i.test(l))) continue;
+  const c = shown.filter((n) => has(now, n) && !has(old, n)).length, both = [...places].some((a) => now.includes(a)) && [...names].some((n) => has(now, n) && !has(old, n));
   if (c || both) { bad++; console.log(`STOP  ${f}: ${c} private name(s)${both ? ', with an address' : ''}`); }
 }
 console.log(bad ? 'Do not push. Move this into private.enc first.' : 'Clean: nothing private in the changed files.'); process.exit(bad ? 1 : 0);

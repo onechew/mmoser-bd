@@ -132,20 +132,31 @@ export async function places(q: string): Promise<Place[]> {
 }
 
 /** The address of the building with this box, read from the address points on file: the one standing in it, or just outside its walls. `homes` when 40 or more units share it; `street` alone when no number is on file. */
-export async function addressAt(box: number[], streets: [string, number, number][], toXZ: (lon: number, lat: number) => [number, number], has: (x: number, z: number) => boolean = () => false): Promise<{ a?: string; homes?: boolean; street?: string }> {
+let ownFile: Promise<[number, number, string][]> | null = null;
+/** Buildings by name with their street address (Overture Maps places, release 2026-12-16.0): metres east and north of the map's centre. */
+const named = (): Promise<[number, number, string][]> => (ownFile ??= fetch('addr/named.json').then((r) => (r.ok ? r.json() : [])).catch(() => []));
+/** Every address point by where it stands (Overture Maps addresses, release 2026-12-16.0): one file for each square of two kilometres, one line for each street, "name|east,north,number", metres from the square's corner, with ",1" after a number shared by 40 or more units. */
+type Door = { x: number; z: number; a: string; s: string; big: boolean };
+const squares = new Map<string, Promise<Door[]>>();
+const square = (i: number, j: number) => {
+  const k = `${i}_${j}`; let q = squares.get(k);
+  if (!q) squares.set(k, (q = fetch(`addr/at/${k}.txt`).then((r) => (r.ok ? r.text() : '')).catch(() => '').then((t) => t.split('\n').filter((l) => l.includes('|')).flatMap((l) => { const [s, ...all] = l.split('|'); return all.map((p) => { const [e, n, num, big] = p.split(','); return { x: i * 2000 + +e, z: -(j * 2000 + +n), a: `${num} ${s}`, s, big: !!big }; }); }))));
+  return q;
+};
+/** The street address of a building: the point inside its walls, or the one at its door; failing that, the nearest address there is and its street. */
+export async function addressAt(box: number[], has: (x: number, z: number) => boolean = () => false): Promise<{ a?: string; homes?: boolean; street?: string; by?: string }> {
   const x0 = Math.min(box[0], box[2]), x1 = Math.max(box[0], box[2]), z0 = Math.min(box[1], box[3]), z1 = Math.max(box[1], box[3]), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-  const by = new Map<string, number>(); for (const [n, x, z] of streets) { const d = Math.hypot(x - cx, z - cz); if (d < 500 && d < (by.get(n) ?? 1e9)) by.set(n, d); }
-  const close = [...by].sort((a, b) => a[1] - b[1]).slice(0, 14).map(([n]) => n), keys = [...new Set(close.map((n) => words(n).join(' ')))].filter(Boolean);
-  let best: { a: string; homes: boolean; d: number } | null = null;
-  await Promise.all(keys.map(async (key) => {
-    const all = await book(/[a-z]/.test(key[0]) ? key[0] : '0');
-    for (const k of [key, key + ' w', key + ' e', key + ' n', key + ' s']) {
-      const it = all[k]; if (!it) continue;
-      for (const row of it[2].split('|')) {
-        const [num, e, n, , big] = row.split(','), [x, z] = toXZ(+e / 1e5 - 79.65, +n / 1e5 + 43.57), out = Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1)); if (out > 25) continue;
-        const d = (has(x, z) ? 0 : 60) + out * 6 + Math.hypot(x - cx, z - cz) - (big ? 15 : 0); if (!best || d < best.d) best = { a: `${num.toUpperCase()} ${it[0]}`, homes: !!big, d };
-      }
-    }
-  }));
-  const b = best as { a: string; homes: boolean } | null; return b ? { a: b.a, homes: b.homes } : { street: close.find((n) => !/expressway|highway|ramp|parkway/i.test(n)) };
+  // a landmark, a campus building or a tower whose own address the address points leave out
+  const near = Math.max(6, 0.12 * Math.max(x1 - x0, z1 - z0)), own = (await named()).map(([x, y, a]) => ({ a, d: Math.hypot(x - cx, -y - cz), in: x > x0 && x < x1 && -y > z0 && -y < z1 && (Math.hypot(x - cx, -y - cz) < near || has(x, -y)) })).filter((q) => q.in).sort((p, q) => p.d - q.d)[0];
+  let best: (Door & { d: number }) | null = null, next: (Door & { out: number }) | null = null;
+  for (const R of [400, 3000]) {
+  if (next) break;
+  const l: Promise<Door[]>[] = []; for (let i = Math.floor((x0 - R) / 2000); i <= Math.floor((x1 + R) / 2000); i++) for (let j = Math.floor((-z1 - R) / 2000); j <= Math.floor((-z0 + R) / 2000); j++) l.push(square(i, j));
+  for (const p of (await Promise.all(l)).flat()) {
+    const out = Math.hypot(Math.max(x0 - p.x, 0, p.x - x1), Math.max(z0 - p.z, 0, p.z - z1)); if (out > R) continue;
+    if (!next || out < next.out) next = { ...p, out }; if (out > 25) continue;
+    const d = (has(p.x, p.z) ? 0 : 60) + out * 6 + Math.hypot(p.x - cx, p.z - cz) - (p.big ? 15 : 0); if (!best || d < best.d) best = { ...p, d };
+  }
+  }
+  const b = best as Door | null, n = next as Door | null; if (own) return { a: own.a, homes: b?.big }; return b ? { a: b.a, homes: b.big } : n ? { street: n.s, by: n.a } : {};
 }

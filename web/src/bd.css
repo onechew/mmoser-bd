@@ -204,4 +204,4 @@ svg.transit{color:#4aaeee}svg.nature{color:#67b45a}svg.service{color:#929ade}svg
 /* the page header already shows the time and date on wide screens */
 @media (min-width:701px){html.embed .mast p:has(.clock){display:none}}
 
-.bd-marks{display:flex;flex-wrap:wrap;gap:0 14px;margin:2px 0 12px;font-size:12px;line-height:1.5;color:#b9b5ab}.bd-marks b{font-weight:600}.bd-marks .platinum,.bd-marks .aaa{color:#a9dcf5}.bd-marks .gold,.bd-marks .a{color:#f0c64b}.bd-marks .silver,.bd-marks .b{color:#c3c9d1}.bd-marks .certified,.bd-marks .bronze,.bd-marks .c{color:#cf946c}
+.bd-marks{display:flex;flex-wrap:wrap;gap:0 14px;margin:2px 0 12px;font-size:12px;line-height:1.5;color:#b9b5ab}.bd-marks b{font-weight:600}.bd-marks .platinum{color:#a9dcf5}.bd-marks .aaa,.bd-marks .gold,.bd-marks .a{color:#f0c64b}.bd-marks .silver,.bd-marks .b{color:#c3c9d1}.bd-marks .certified,.bd-marks .bronze,.bd-marks .c{color:#cf946c}
