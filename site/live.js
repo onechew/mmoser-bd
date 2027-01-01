@@ -16,7 +16,7 @@
   var SPAN = [[1, '1 天', '1D'], [7, '1 週', '1W'], [30, '1 個月', '1M'], [91, '3 個月', '3M'], [365, '1 年', '1Y']], span = 1;
   /* which currency the figure starts from: one US dollar in Canadian, or one Canadian dollar in US */
   var fromCad = false; try { fromCad = localStorage.getItem('fx') === 'cad'; } catch (e) {}
-  function short(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + (d.slice(0, 4) === String(new Date().getFullYear()) ? '' : lang === 'zh' ? '（' + d.slice(0, 4) + '）' : ', ' + d.slice(0, 4)); }
+  function short(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + (Math.abs(Date.now() - new Date(d + 'T12:00:00')) < 300 * 864e5 ? '' : lang === 'zh' ? '（' + d.slice(0, 4) + '）' : ', ' + d.slice(0, 4)); }
   function coin(us, v) { return '<span class="cu ' + (us ? 'us">US$' : 'ca">C$') + '</span><b>' + v + '</b><span class="lvk">' + (us ? z('美元', 'USD') : z('加幣', 'CAD')) + '</span>'; }
   function rates() {
     var r = D && D.rates; if (!r || !r.usdcad || r.usdcad.length < 2) return ''; var u = fromCad ? r.usdcad.map(function (x) { return [x[0], 1 / x[1]]; }) : r.usdcad, n = u[u.length - 1], i = u.length - 2, t = +new Date(n[0]) - span * 864e5;
