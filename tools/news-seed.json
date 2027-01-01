@@ -211,6 +211,26 @@
   }
  },
  {
+  "c": "move",
+  "t": "Robinhood opens new Canadian HQ in Toronto as Canada becomes a “priority” market",
+  "u": "https://betakit.com/robinhood-opens-new-canadian-hq-in-toronto-as-canada-becomes-a-priority-market/",
+  "s": "BetaKit",
+  "d": "2026-09-16T15:00:00.000Z",
+  "co": "Robinhood",
+  "w": "https://robinhood.com/",
+  "hq": {
+   "zh": "美國門洛帕克",
+   "en": "Menlo Park, USA"
+  },
+  "st": 3,
+  "n": {
+   "zh": "股票和加密貨幣交易平台，九月在市中心開了加拿大新總部。現在有 200 多人，新辦公室坐得下將近兩倍。",
+   "en": "Stock and crypto trading platform. Opened a new Canadian head office downtown in September. It has more than 200 people, and the office can hold nearly twice that."
+  },
+  "p": 200,
+  "pm": 1
+ },
+ {
   "c": "lease",
   "k": "team",
   "d": "2026-12-18T14:50:51.000Z",

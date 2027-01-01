@@ -17,6 +17,12 @@ for (const line of sh('git status --porcelain -uall').split('\n').filter(Boolean
   const now = fs.readFileSync(f, 'utf8');
   // the public address points: skipped only while every line is a street and its numbers, with room for nothing else
   if (f.startsWith('web/static/addr/at/') && now.split('\n').every((l) => /^[^|,\d][^|]{1,60}(\|\d+,\d+,\d+[A-Z]?(,1)?)+$/.test(l) || /^\d+(st|nd|rd|th)?[^|]{0,60}(\|\d+,\d+,\d+[A-Z]?(,1)?)+$/i.test(l))) continue;
+  // the public event calendar: dated events with a web page, and only the fields an event has; the venue is the organiser's own published address
+  if (f === 'site/events.json') {
+    const ok = new Set(['d', 'e', 'tm', 'n', 'org', 'place', 'cat', 'more', 'url', 'note', 'who', 'fee']), part = new Set(['w', 'n', 'y', 't', 'x']);
+    const l = JSON.parse(now).events, wrong = l.filter((e) => !/^\d{4}-\d\d-\d\d$/.test(e.d) || !/^https:/.test(e.url) || Object.keys(e).some((k) => !ok.has(k)) || Object.keys(e.who ?? {}).some((k) => !part.has(k)) || [...places].some((a) => JSON.stringify({ ...e, place: '' }).includes(a)));
+    if (wrong.length) { bad++; console.log(`STOP  ${f}: ${wrong.length} entry that is not a public event`); } continue;
+  }
   const c = shown.filter((n) => has(now, n) && !has(old, n)).length, both = [...places].some((a) => now.includes(a)) && [...names].some((n) => has(now, n) && !has(old, n));
   if (c || both) { bad++; console.log(`STOP  ${f}: ${c} private name(s)${both ? ', with an address' : ''}`); }
 }

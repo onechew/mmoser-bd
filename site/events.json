@@ -1,0 +1,775 @@
+{
+ "checked": "2026-12-31",
+ "events": [
+  {
+   "d": "2027-01-20",
+   "tm": "7:30–9 AM",
+   "n": {
+    "zh": "CoreNet Market Outlook 2027",
+    "en": "CoreNet Market Outlook 2027"
+   },
+   "org": "CoreNet Global Canadian Chapter",
+   "place": "EY, 100 Adelaide St W, Floor 40, Toronto",
+   "cat": {
+    "zh": "企業地產與辦公空間",
+    "en": "Corporate real estate and workplace"
+   },
+   "more": [
+    [
+     {
+      "zh": "2026 年票價",
+      "en": "2026 tickets"
+     },
+     {
+      "zh": "會員 $40，非會員 $80",
+      "en": "Members $40, others $80"
+     }
+    ],
+    [
+     {
+      "zh": "2026 年主題",
+      "en": "2026 topics"
+     },
+     {
+      "zh": "經濟、辦公、工業與零售地產",
+      "en": "Economy, office, industrial and retail"
+     }
+    ]
+   ],
+   "url": "https://corenetglobalcanadianchapter.wildapricot.org/event-6942590",
+   "who": {
+    "w": [
+     [
+      "Debbie Baxter",
+      "EY-Parthenon"
+     ],
+     [
+      "Pedram Berjis",
+      "EY-Parthenon"
+     ],
+     [
+      "Caitlin Lochead",
+      "EY-Parthenon"
+     ]
+    ]
+   }
+  },
+  {
+   "d": "2027-01-21",
+   "e": "2027-01-24",
+   "n": {
+    "zh": "IDS Toronto 室內設計展",
+    "en": "IDS Toronto (Interior Design Show)"
+   },
+   "org": "Informa Connect",
+   "place": "Metro Toronto Convention Centre, North Building",
+   "cat": {
+    "zh": "設計",
+    "en": "Design"
+   },
+   "url": "https://interiordesignshow.com/toronto/",
+   "note": {
+    "zh": "Jan 21–22 是專業日",
+    "en": "Trade days are Jan 21 to 22"
+   },
+   "who": {
+    "w": [
+     [
+      "Caitlin Turner",
+      "HOK"
+     ],
+     [
+      "Bridget Bedard",
+      "Kasian"
+     ],
+     [
+      "Colleen Baldwin",
+      "KPMB"
+     ],
+     [
+      "Jesse Klimitz",
+      "BDP Quadrangle"
+     ],
+     [
+      "Sabrina Ash",
+      "B+H"
+     ],
+     [
+      "Craig Applegath",
+      "DIALOG"
+     ],
+     [
+      "Heather Dubbeldam",
+      "Dubbeldam"
+     ],
+     [
+      "Mardi Najafi",
+      "SDI Design"
+     ]
+    ],
+    "t": [
+     "參展商 182 家",
+     "182 exhibitors"
+    ],
+    "x": [
+     [
+      "家具",
+      "Furniture",
+      "*Tayco Office Furnishings*, sohoConcept, Article, Gus + Stylegarage, Montauk Sofa, Roche Bobois, IKEA Canada"
+     ],
+     [
+      "隔音",
+      "Acoustics",
+      "*Hush Acoustics*, *Primacoustic*, O&G Acoustics, Marie Dooley Acoustic Art"
+     ],
+     [
+      "隔間與門",
+      "Partitions and doors",
+      "*SnapCab*, *Airwall Systems*, Trio Doors, United Glass"
+     ],
+     [
+      "燈具",
+      "Lighting",
+      "3P Lighting, BL Lighting, Feelux Canada, Omnify Lighting, Visual Comfort & Co."
+     ],
+     [
+      "地板與石材",
+      "Floors and stone",
+      "Torlys, Opus Floors Canada, Metropolitan Hardwood Floors, Anatolia, Ciot, Caesarstone, Vicostone"
+     ],
+     [
+      "油漆",
+      "Paint",
+      "Benjamin Moore, Sherwin-Williams, Cloverdale Paint"
+     ],
+     [
+      "五金與廚衛",
+      "Hardware and kitchen",
+      "Blum Canada, Hettich Canada, BLANCO Canada, Miele, Samsung"
+     ]
+    ]
+   },
+   "fee": [
+    "paid",
+    {
+     "zh": "收費 $10–$250",
+     "en": "Paid, $10–$250"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-25",
+   "tm": "5–6:45 PM",
+   "n": {
+    "zh": "ULI 2027 商業地產：工作型態與辦公需求",
+    "en": "ULI Commercial Real Estate 2027: The Changing Nature of Work"
+   },
+   "org": "ULI Toronto",
+   "place": "Rotman School of Management, 105 St George St, Toronto",
+   "cat": {
+    "zh": "商業地產",
+    "en": "Commercial real estate"
+   },
+   "url": "https://toronto.uli.org/events/detail/C73AEA2B-6141-4B35-8D44-D9EAF1C0989B",
+   "who": {
+    "w": [
+     [
+      "Derrick Lau",
+      "Dream"
+     ],
+     [
+      "Aliyah Mohamed",
+      "KingSett Capital"
+     ],
+     [
+      "Matt Whitty",
+      "BGRE"
+     ],
+     [
+      "Victor Couture",
+      "Rotman"
+     ]
+    ]
+   },
+   "fee": [
+    "paid",
+    {
+     "zh": "收費 $25–$50",
+     "en": "Paid, $25–$50"
+    }
+   ]
+  },
+  {
+   "d": "2027-01-28",
+   "tm": "7:30–9:30 AM",
+   "n": {
+    "zh": "CREDA 早餐會：The Road to 2030",
+    "en": "CREDA breakfast: The Road to 2030"
+   },
+   "org": "CREDA Greater Toronto (formerly NAIOP)",
+   "place": "Arcadian Court, 401 Bay St, Toronto",
+   "cat": {
+    "zh": "商業地產",
+    "en": "Commercial real estate"
+   },
+   "url": "https://credatoronto.wildapricot.org/widget/event-6932352",
+   "who": {
+    "w": [
+     [
+      "Benjamin Tal",
+      "CIBC Capital Markets"
+     ],
+     [
+      "Janice Lin",
+      "Blackstone"
+     ],
+     [
+      "Rael Diamond",
+      "Choice Properties"
+     ],
+     [
+      "Toby Wu",
+      "QuadReal"
+     ],
+     [
+      "Emily Hanna",
+      "Crown"
+     ]
+    ]
+   }
+  },
+  {
+   "d": "2027-02-10",
+   "tm": "9–10 AM",
+   "n": {
+    "zh": "BOMA 產業現況 State of the Industry",
+    "en": "BOMA State of the Industry"
+   },
+   "org": "BOMA Toronto",
+   "place": "BOMA Toronto",
+   "cat": {
+    "zh": "物業管理",
+    "en": "Property management"
+   },
+   "url": "https://www.bomatoronto.org/boma-events/event-description?CalendarEventKey=c8b337e7-6735-4dc0-a01e-01a209e4286e"
+  },
+  {
+   "d": "2027-02-17",
+   "tm": "5:30–8:30 PM",
+   "n": {
+    "zh": "ULI 冬季交流會",
+    "en": "ULI Winter Social"
+   },
+   "org": "ULI Toronto",
+   "place": "CN Tower, 290 Bremner Blvd, Toronto",
+   "cat": {
+    "zh": "交流",
+    "en": "Networking"
+   },
+   "url": "https://toronto.uli.org/events/detail/F726DDFC-D756-48EC-8E3C-CCE003D79799",
+   "who": {
+    "n": [
+     "上次近 600 人",
+     "Close to 600 guests last year"
+    ]
+   },
+   "fee": [
+    "paid",
+    {
+     "zh": "收費 $80–$120",
+     "en": "Paid, $80–$120"
+    }
+   ]
+  },
+  {
+   "d": "2027-02-23",
+   "n": {
+    "zh": "RealCapital 資本市場會議",
+    "en": "RealCapital conference"
+   },
+   "org": "Informa Connect",
+   "place": "Metro Toronto Convention Centre, North Building",
+   "cat": {
+    "zh": "商業地產",
+    "en": "Commercial real estate"
+   },
+   "url": "https://informaconnect.com/realcapital-conference",
+   "who": {
+    "w": [
+     [
+      "Tyler Seaman",
+      "Oxford Properties"
+     ],
+     [
+      "Marco Ding",
+      "Cadillac Fairview"
+     ],
+     [
+      "Aliyah Mohamed",
+      "KingSett Capital"
+     ],
+     [
+      "Andrew Black",
+      "QuadReal"
+     ],
+     [
+      "Simon Holmes",
+      "BGO"
+     ],
+     [
+      "Michael Tsourounis",
+      "Hazelview"
+     ],
+     [
+      "Julian Schonfeldt",
+      "Primaris REIT"
+     ],
+     [
+      "Peter Senst",
+      "CBRE"
+     ]
+    ],
+    "n": [
+     "750+ 人",
+     "750+ attendees"
+    ]
+   },
+   "fee": [
+    "paid",
+    {
+     "zh": "收費 $649–$849",
+     "en": "Paid, $649–$849"
+    }
+   ]
+  },
+  {
+   "d": "2027-03-02",
+   "e": "2027-03-04",
+   "n": {
+    "zh": "CoreNet Global Summit APAC",
+    "en": "CoreNet Global Summit APAC"
+   },
+   "org": "CoreNet Global",
+   "place": "The Kerry Hotel, Hong Kong",
+   "cat": {
+    "zh": "企業地產與辦公空間",
+    "en": "Corporate real estate and workplace"
+   },
+   "url": "https://www.corenetglobal.org/attend-summits-events/2027-corenet-global---apac-summit",
+   "who": {
+    "w": [
+     [
+      "Jia Jiang",
+      ""
+     ],
+     [
+      "Shivvy Jervis",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "d": "2027-04-15",
+   "n": {
+    "zh": "PM Springfest 物業管理展",
+    "en": "PM Springfest"
+   },
+   "org": "Informa Connect",
+   "place": "Toronto Congress Centre",
+   "cat": {
+    "zh": "物業管理",
+    "en": "Property management"
+   },
+   "url": "https://informaconnect.com/pm-springfest/",
+   "who": {
+    "n": [
+     "1,750+ 人，230+ 家參展",
+     "1,750+ attendees, 230+ exhibitors"
+    ],
+    "t": [
+     "2026 年贊助商",
+     "2026 sponsors"
+    ],
+    "x": [
+     [
+      "",
+      "",
+      "Yardi, Brown & Beattie, Dogwood Group, Metro Jet Wash, Xcel Construction, Enbridge, Engineering Link, Technology Support Services"
+     ]
+    ]
+   }
+  },
+  {
+   "d": "2027-05-11",
+   "e": "2027-05-13",
+   "n": {
+    "zh": "ULI Spring Meeting 2027",
+    "en": "ULI Spring Meeting 2027"
+   },
+   "org": "Urban Land Institute",
+   "place": "Seattle Convention Center, Seattle, USA",
+   "cat": {
+    "zh": "商業地產",
+    "en": "Commercial real estate"
+   },
+   "url": "https://fall.uli.org/future-meetings/"
+  },
+  {
+   "d": "2027-05-20",
+   "tm": "5–9 PM",
+   "n": {
+    "zh": "BOMA 年度頒獎晚宴",
+    "en": "BOMA Celebration of Excellence Gala"
+   },
+   "org": "BOMA Toronto",
+   "place": "BOMA Toronto",
+   "cat": {
+    "zh": "交流",
+    "en": "Networking"
+   },
+   "url": "https://www.bomatoronto.org/boma-events/event-description?CalendarEventKey=736e43b9-da7b-40bd-a2a9-01a209ee6d8c"
+  },
+  {
+   "d": "2027-06-10",
+   "n": {
+    "zh": "Land & Development 土地與開發",
+    "en": "Land & Development"
+   },
+   "org": "Informa Connect",
+   "place": "Metro Toronto Convention Centre, North Building",
+   "cat": {
+    "zh": "開發",
+    "en": "Development"
+   },
+   "url": "https://informaconnect.com/land-development/",
+   "who": {
+    "y": "2026",
+    "w": [
+     [
+      "Salima Rawji",
+      "York University Development Corporation"
+     ],
+     [
+      "Jennifer Arezes",
+      "First Capital REIT"
+     ],
+     [
+      "John-Bosco Agbasi",
+      "Fengate"
+     ],
+     [
+      "John Fox",
+      "Robins Appleby"
+     ]
+    ],
+    "n": [
+     "900+ 人",
+     "900+ attendees"
+    ],
+    "t": [
+     "2026 年參加單位",
+     "2026 organizations"
+    ],
+    "x": [
+     [
+      "",
+      "",
+      "*BGO*, Cameron Stephens, City of Hamilton, City of Toronto, CMHC, *Colliers*, CT REIT, Desjardins, Harbour Mortgage, RBC"
+     ]
+    ]
+   }
+  },
+  {
+   "d": "2027-06-14",
+   "e": "2027-06-16",
+   "n": {
+    "zh": "NeoCon 2027",
+    "en": "NeoCon 2027"
+   },
+   "org": "The Mart",
+   "place": "The Mart, Chicago, USA",
+   "cat": {
+    "zh": "設計",
+    "en": "Design"
+   },
+   "url": "https://neocon.com/about/show-info",
+   "note": {
+    "zh": "Jun 13 是預覽日",
+    "en": "Preview day is Jun 13"
+   },
+   "fee": [
+    "free",
+    {
+     "zh": "往年免費",
+     "en": "Free in past years"
+    }
+   ]
+  },
+  {
+   "d": "2027-06-21",
+   "tm": "7 AM–4 PM",
+   "n": {
+    "zh": "BOMA 高爾夫球賽",
+    "en": "BOMA Annual Golf Classic"
+   },
+   "org": "BOMA Toronto",
+   "place": "BOMA Toronto",
+   "cat": {
+    "zh": "交流",
+    "en": "Networking"
+   },
+   "url": "https://www.bomatoronto.org/boma-events/event-description?CalendarEventKey=8728f381-2a51-4c81-ab18-01a209ef25d2"
+  },
+  {
+   "d": "2027-09-20",
+   "e": "2027-09-22",
+   "n": {
+    "zh": "CoreNet Global Summit EMEA",
+    "en": "CoreNet Global Summit EMEA"
+   },
+   "org": "CoreNet Global",
+   "place": "London, UK",
+   "cat": {
+    "zh": "企業地產與辦公空間",
+    "en": "Corporate real estate and workplace"
+   },
+   "url": "https://www.corenetglobal.org/"
+  },
+  {
+   "d": "2027-09-20",
+   "n": {
+    "zh": "RealREIT 會議",
+    "en": "RealREIT conference"
+   },
+   "org": "Informa Connect",
+   "place": "Metro Toronto Convention Centre, North Building",
+   "cat": {
+    "zh": "商業地產",
+    "en": "Commercial real estate"
+   },
+   "url": "https://informaconnect.com/realreit-conference/",
+   "who": {
+    "y": "2026",
+    "w": [
+     [
+      "Alex Avery",
+      "Primaris REIT"
+     ],
+     [
+      "Stephen Sender",
+      "Allied Properties"
+     ],
+     [
+      "Mark Vrooman",
+      "EY"
+     ],
+     [
+      "Michael Brooks",
+      "REALPAC"
+     ]
+    ],
+    "n": [
+     "500+ 人",
+     "500+ attendees"
+    ]
+   },
+   "fee": [
+    "paid",
+    {
+     "zh": "收費 $699–$849",
+     "en": "Paid, $699–$849"
+    }
+   ]
+  },
+  {
+   "d": "2027-09-21",
+   "n": {
+    "zh": "Canadian Apartment Investment Conference",
+    "en": "Canadian Apartment Investment Conference"
+   },
+   "org": "Informa Connect",
+   "place": "Metro Toronto Convention Centre, North",
+   "cat": {
+    "zh": "住宅投資",
+    "en": "Multifamily"
+   },
+   "url": "https://informaconnect.com/canadian-apartment-investment-conference/overview/"
+  },
+  {
+   "d": "2027-10-13",
+   "e": "2027-10-15",
+   "n": {
+    "zh": "IFMA World Workplace 2027",
+    "en": "IFMA World Workplace 2027"
+   },
+   "org": "IFMA",
+   "place": "Kansas City, Missouri, USA",
+   "cat": {
+    "zh": "企業地產與辦公空間",
+    "en": "Corporate real estate and workplace"
+   },
+   "url": "https://worldworkplace.ifma.org/future-locations"
+  },
+  {
+   "d": "2027-10-18",
+   "e": "2027-10-20",
+   "n": {
+    "zh": "ULI Fall Meeting 2027",
+    "en": "ULI Fall Meeting 2027"
+   },
+   "org": "Urban Land Institute",
+   "place": "Pennsylvania Convention Center, Philadelphia, USA",
+   "cat": {
+    "zh": "商業地產",
+    "en": "Commercial real estate"
+   },
+   "url": "https://fall.uli.org/future-meetings/"
+  },
+  {
+   "d": "2027-11-08",
+   "e": "2027-11-10",
+   "n": {
+    "zh": "CoreNet Global Summit 北美 2027",
+    "en": "CoreNet Global Summit North America 2027"
+   },
+   "org": "CoreNet Global",
+   "place": "Walt Disney World Swan and Dolphin, Orlando, USA",
+   "cat": {
+    "zh": "企業地產與辦公空間",
+    "en": "Corporate real estate and workplace"
+   },
+   "url": "https://www.corenetglobal.org/attend-summits-events/2027-north-america-summit"
+  },
+  {
+   "d": "2027-12-01",
+   "e": "2027-12-02",
+   "n": {
+    "zh": "Toronto Real Estate Forum 2027",
+    "en": "Toronto Real Estate Forum 2027"
+   },
+   "org": "Informa Connect",
+   "place": "Metro Toronto Convention Centre, South Building",
+   "cat": {
+    "zh": "商業地產",
+    "en": "Commercial real estate"
+   },
+   "url": "https://informaconnect.com/toronto-real-estate-forum/",
+   "who": {
+    "y": "2026",
+    "w": [
+     [
+      "Rob Kumer",
+      "KingSett Capital"
+     ],
+     [
+      "Annie Houle",
+      "La Caisse"
+     ],
+     [
+      "Anthony Lanni",
+      "QuadReal"
+     ],
+     [
+      "Ailey Roberts",
+      "BGO"
+     ],
+     [
+      "Casey Gallagher",
+      "CBRE"
+     ],
+     [
+      "Cory Wosnack",
+      "Avison Young"
+     ]
+    ]
+   }
+  },
+  {
+   "d": "2028-05-01",
+   "e": "2028-05-03",
+   "n": {
+    "zh": "ULI Spring Meeting 2028",
+    "en": "ULI Spring Meeting 2028"
+   },
+   "org": "Urban Land Institute",
+   "place": "Atlanta Marriott Marquis, Atlanta, USA",
+   "cat": {
+    "zh": "商業地產",
+    "en": "Commercial real estate"
+   },
+   "url": "https://fall.uli.org/future-meetings/"
+  },
+  {
+   "d": "2028-06-12",
+   "e": "2028-06-14",
+   "n": {
+    "zh": "NeoCon 2028",
+    "en": "NeoCon 2028"
+   },
+   "org": "The Mart",
+   "place": "The Mart, Chicago, USA",
+   "cat": {
+    "zh": "設計",
+    "en": "Design"
+   },
+   "url": "https://neocon.com/about/show-info",
+   "note": {
+    "zh": "Jun 11 是預覽日",
+    "en": "Preview day is Jun 11"
+   },
+   "fee": [
+    "free",
+    {
+     "zh": "往年免費",
+     "en": "Free in past years"
+    }
+   ]
+  },
+  {
+   "d": "2028-10-02",
+   "e": "2028-10-05",
+   "n": {
+    "zh": "ULI Fall Meeting 2028",
+    "en": "ULI Fall Meeting 2028"
+   },
+   "org": "Urban Land Institute",
+   "place": "Boston Convention and Exhibition Center, Boston, USA",
+   "cat": {
+    "zh": "商業地產",
+    "en": "Commercial real estate"
+   },
+   "url": "https://fall.uli.org/future-meetings/"
+  },
+  {
+   "d": "2028-10-10",
+   "e": "2028-10-13",
+   "n": {
+    "zh": "ORGATEC 2028 辦公空間展",
+    "en": "ORGATEC 2028"
+   },
+   "org": "Koelnmesse",
+   "place": "Koelnmesse, Cologne, Germany",
+   "cat": {
+    "zh": "設計",
+    "en": "Design"
+   },
+   "url": "https://iba.online/en/about-us/orgatec/"
+  },
+  {
+   "d": "2028-10-25",
+   "e": "2028-10-27",
+   "n": {
+    "zh": "IFMA World Workplace 2028",
+    "en": "IFMA World Workplace 2028"
+   },
+   "org": "IFMA",
+   "place": "Columbus, Ohio, USA",
+   "cat": {
+    "zh": "企業地產與辦公空間",
+    "en": "Corporate real estate and workplace"
+   },
+   "url": "https://worldworkplace.ifma.org/future-locations"
+  }
+ ]
+}
